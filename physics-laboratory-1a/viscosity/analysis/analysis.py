@@ -88,10 +88,14 @@ SCALE = {1: 1.0, 2: 1.0, 3: 21.0, 4: 21.0, 5: 21.0, 6: 21.0}   # balls 3-6: y x 
 # the fit from that start to the end shows random scatter with no trend (staff guide p. 6), judged by
 # eye from the residuals over the whole track; jumps in the residuals (tracking errors) stay in; at
 # least MIN_POINTS points. Starts read by Claude, 2026-11-29: 1: 2.9 s, 2: 4.2 s, 4: 6.5 s, 5: 8.0 s,
-# 6: 10.3 s (after the +0.04 cm plateau); 3 unchanged. Replaces the 2026-11-24 3-sigma rule, which the
+# 6: 10.3 s (after the +0.04 cm plateau); 3: frame 106, moved later (user, 2026-11-29, "only ball 3"):
+# its first 6 residuals from the 100 start averaged +0.004 cm against a 0.003 cm scatter, the tail of
+# the slowing (frames 85-99 fall from +0.06 cm); 106 is where the zero rule (start at the first residual
+# <= 0, refit, repeat) lands. The zero rule was tested on all balls and not adopted for the others
+# (a single noisy point stops it early, a jump pulls it late: ball 2 would keep 52 points). Replaces the 2026-11-24 3-sigma rule, which the
 # over-estimated errors made blind to the slowing (todo 10b).
 VISUAL_REGIONS = {1: (40, 171), 2: (50, 206), 3: (100, 248), 4: (50, 300), 5: (45, 395), 6: (75, 500)}
-REGIONS = {1: (88, 171), 2: (127, 206), 3: (100, 248), 4: (196, 300), 5: (241, 395), 6: (310, 500)}
+REGIONS = {1: (88, 171), 2: (127, 206), 3: (106, 248), 4: (196, 300), 5: (241, 395), 6: (310, 500)}
 assert all(REGIONS[n][1] == VISUAL_REGIONS[n][1] for n in REGIONS)
 MIN_POINTS = 50              # instructor (via the user, 2026-11-22)
 
