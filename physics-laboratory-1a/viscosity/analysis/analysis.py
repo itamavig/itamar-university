@@ -80,15 +80,19 @@ G, DG = 981.0, 10.0          # cm/s^2, instructor (Ran, 2026-11-23)
 RULER_RES = 0.1              # cm, ruler resolution (user, 2026-11-22); dy = RULER_RES/sqrt(12) (Ran, 2026-11-22)
 FRAME_DT = 1 / 30            # s, frame interval; dt = FRAME_DT/sqrt(12) (user, 2026-11-23)
 SCALE = {1: 1.0, 2: 1.0, 3: 21.0, 4: 21.0, 5: 21.0, 6: 21.0}   # balls 3-6: y x 21 (Ran, 2026-11-21)
-# Fit region per ball, first and last frame index (inclusive), read by eye from the v(t) graph
-# (analysis/review/region-check.png); Claude's readings, adopted by the user 2026-11-23.
-# Starts of balls 4-6 moved later (user, 2026-11-24, after Ran: residuals up to 3 sigma are normal,
-# the speed is constant from some point on): while the first residuals of the fit are beyond 3 sigma
-# (sigma = sqrt(dy^2 + (a1 dt)^2)), the start moves past them and the fit is redone, until none are.
-# 4: 50 -> 53, 5: 45 -> 77 -> 95 -> 103 -> 106 -> 107, 6: 75 -> 96 -> 104 -> 108 -> 110.
-# check_regions() asserts the result, so the numbers cannot go stale.
-REGIONS = {1: (40, 171), 2: (50, 206), 3: (100, 248), 4: (53, 300), 5: (107, 395), 6: (110, 500)}
-VISUAL_STARTS = {1: 40, 2: 50, 3: 100, 4: 50, 5: 45, 6: 75}   # starts as first read by eye (reported in the results)
+# Fit region per ball, first and last frame index (inclusive).
+# VISUAL_REGIONS: first read by eye from the v(t) graph (analysis/review/region-check.png);
+# Claude's readings, adopted by the user 2026-11-23.
+# REGIONS: final (user, 2026-11-29, "apply"): the end stays at the visual end (Ran, 2026-11-24: the
+# speed is constant from some point until the end); the start moves later until the residual graph of
+# the fit from that start to the end shows random scatter with no trend (staff guide p. 6), judged by
+# eye from the residuals over the whole track; jumps in the residuals (tracking errors) stay in; at
+# least MIN_POINTS points. Starts read by Claude, 2026-11-29: 1: 2.9 s, 2: 4.2 s, 4: 6.5 s, 5: 8.0 s,
+# 6: 10.3 s (after the +0.04 cm plateau); 3 unchanged. Replaces the 2026-11-24 3-sigma rule, which the
+# over-estimated errors made blind to the slowing (todo 10b).
+VISUAL_REGIONS = {1: (40, 171), 2: (50, 206), 3: (100, 248), 4: (50, 300), 5: (45, 395), 6: (75, 500)}
+REGIONS = {1: (88, 171), 2: (127, 206), 3: (100, 248), 4: (196, 300), 5: (241, 395), 6: (310, 500)}
+assert all(REGIONS[n][1] == VISUAL_REGIONS[n][1] for n in REGIONS)
 MIN_POINTS = 50              # instructor (via the user, 2026-11-22)
 
 
@@ -259,22 +263,31 @@ def plot_track(n, track, region, path):
     ax.grid(True); ax.legend(); fig.tight_layout(); fig.savefig(path); plt.close(fig)
 
 
-def plot_track_residuals(n, track, b, path):
-    """Residuals of the whole track from the region's fit line, extended over all frames
-    (user, 2026-11-24), with the fit region shaded."""
+def region_fit(n, track, region):
+    """Fit (10) of y against t over a frame region, with the errors of part_b_ball. Returns params."""
     t = np.asarray(track["t"], float); t = t - t[0]
     y = np.asarray(track["y"], float) * SCALE[n]
-    i0, i1 = b["region"]
-    r = y - linear(b["fit"]["params"], t)
+    i0, i1 = region
+    x, yy = t[i0:i1 + 1], y[i0:i1 + 1]
+    slope0 = float((yy[-1] - yy[0]) / (x[-1] - x[0]))
+    dy, dt = RULER_RES / SQRT12, FRAME_DT / SQRT12
+    return run_fit(linear, [float(yy[0] - slope0 * x[0]), slope0], x, np.full_like(x, dt), yy, np.full_like(yy, dy))["params"]
+
+
+def plot_track_residuals(n, track, params, region, title, ylim, path):
+    """Residuals of the whole track from a fit line, extended over all frames (user, 2026-11-24),
+    with the fit region shaded. The region-choice trail (user, 2026-11-29): once from the fit over
+    the first, visual region and once from the fit over the final region, on the same y-axis."""
+    t = np.asarray(track["t"], float); t = t - t[0]
+    y = np.asarray(track["y"], float) * SCALE[n]
+    i0, i1 = region
+    r = y - linear(params, t)
     fig, ax = plt.subplots(figsize=(5.5, 3.6))
     ax.axvspan(t[i0], t[i1], color="orange", alpha=0.2, label="fit region")
     ax.plot(t, r, ".b", ms=2, label="residuals")
     ax.axhline(0, color="r", ls="dashed")
-    # y-axis: the residual range inside the region, padded by that range on each side, so the
-    # entry frames (residuals up to ~10 cm) do not flatten the rest; they run off the top.
-    rin = r[i0:i1 + 1]; span = rin.max() - rin.min()
-    ax.set_ylim(rin.min() - span, rin.max() + span)
-    ax.set_title(f"Ball {n}: full-track residuals"); ax.set_xlabel(r"$t$ [s]"); ax.set_ylabel(r"$y - f(t)$ [cm]")
+    ax.set_ylim(*ylim)   # entry frames (residuals up to ~10 cm) run off the top
+    ax.set_title(title); ax.set_xlabel(r"$t$ [s]"); ax.set_ylabel(r"$y - f(t)$ [cm]")
     ax.grid(True); ax.legend(); fig.tight_layout(); fig.savefig(path); plt.close(fig)
 
 
@@ -295,10 +308,6 @@ def macros(results):
     out["NSigma"] = tex_number(round_2sf(v["n_sigma"]))
     out["ReadErrCP"] = f"{READ_ERR_CP:.0f}"
     out["TGly"] = tex_pm(T_GLYCERIN, DT_GLYCERIN)
-    out["VisStartFour"], out["StartFour"] = str(VISUAL_STARTS[4]), str(REGIONS[4][0])
-    out["VisStartFive"], out["StartFive"] = str(VISUAL_STARTS[5]), str(REGIONS[5][0])
-    out["VisStartSix"], out["StartSix"] = str(VISUAL_STARTS[6]), str(REGIONS[6][0])
-    assert [n for n in REGIONS if REGIONS[n][0] != VISUAL_STARTS[n]] == [4, 5, 6], "moved starts changed: revise the results text"
     out["TGlyRel"] = tex_rel(T_GLYCERIN, DT_GLYCERIN)
     out["GValue"] = tex_pm(G, DG)
     # Group 1's mass error stands out in the density fit (user, 2026-11-23): report it against the
@@ -352,6 +361,7 @@ def main():
                    FIGURES / "density-res.pdf")
     balls = {n: part_b_ball(n, tracks[n]) for n in range(1, N_TRACKS + 1)}
     check_regions(balls)
+    assert all(b["fit"]["p"] > 0.95 for b in balls.values()), "a ball p-value <= 0.95: revise the results text"
     rho_b, drho_b = dens["params"][1], dens["errors"][1]
     visc = viscosity_fit(groups, balls, rho_b, drho_b, rho_l, drho_l)
     eta_th = theory_eta_cp(T_GLYCERIN, draw_to=FIGURES / "eta-reading.png") / 100   # P
@@ -364,7 +374,17 @@ def main():
                    r"$v_f - f(r^2)$ [cm/s]", FIGURES / "vf-res.pdf")
     for n, b in balls.items():
         plot_track(n, tracks[n], b["region"], FIGURES / f"ball{n}-track.pdf")
-        plot_track_residuals(n, tracks[n], b, FIGURES / f"ball{n}-track-res.pdf")
+        # y-axis of both trail graphs: the residual range inside the visual region, padded by that
+        # range on each side, so the entry frames do not flatten the rest.
+        tt = np.asarray(tracks[n]["t"], float); tt = tt - tt[0]
+        yv = np.asarray(tracks[n]["y"], float) * SCALE[n]
+        pv = region_fit(n, tracks[n], VISUAL_REGIONS[n])
+        rin = (yv - linear(pv, tt))[VISUAL_REGIONS[n][0]:VISUAL_REGIONS[n][1] + 1]
+        span = rin.max() - rin.min(); ylim = (rin.min() - span, rin.max() + span)
+        plot_track_residuals(n, tracks[n], pv, VISUAL_REGIONS[n], f"Ball {n}: residuals, first region",
+                             ylim, FIGURES / f"ball{n}-track-res-first.pdf")
+        plot_track_residuals(n, tracks[n], b["fit"]["params"], b["region"], f"Ball {n}: residuals, final region",
+                             ylim, FIGURES / f"ball{n}-track-res.pdf")
         plot_fit(b["fit"], f"Ball {n}: height vs time (fit region)", r"$t$ [s]", r"$y$ [cm]", FIGURES / f"ball{n}-fit.pdf")
         plot_residuals(b["fit"], f"Ball {n}: residuals", r"$t$ [s]", r"$y - f(t)$ [cm]", FIGURES / f"ball{n}-res.pdf")
     results = {"part_a": A, "groups": groups, "density_fit": dens,
