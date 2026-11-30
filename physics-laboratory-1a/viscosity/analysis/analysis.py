@@ -328,7 +328,10 @@ def macros(results):
     rest = np.delete(dx, big)
     assert dx[big] > rest.max(), "the largest ball's r^2 error is no longer the largest: revise the results text"
     out["DrSqRatioMin"] = tex_number(round_2sf(dx[big] / rest.max()))
-    out["DrSqRatioMax"] = tex_number(round_2sf(dx[big] / rest.min()))
+    # The text gives the cause: group 1's diameter error (the spread of its three balls, its third ball
+    # being smaller, see DmGroupOne), not its larger r. Keep that true if the data change.
+    dr = np.array([g[n]["dr"] for n in sorted(g, key=int)])
+    assert big == 0 and dr[0] > 3 * np.delete(dr, 0).max(), "group 1's r error no longer dominates: revise the results text"
     return out
 
 
