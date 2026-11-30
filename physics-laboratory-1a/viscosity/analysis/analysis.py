@@ -333,6 +333,18 @@ def macros(results):
     assert v["params"][1] > 0, "a1 no longer positive: revise the results text"
     assert abs(v["params"][0]) > 3 * v["errors"][0], "a0 no longer far from zero: revise the results text"
     assert v["deta"] / v["eta"] < 0.05, "eta's relative error no longer below 5%: revise the results text"
+    # Discussion (user, 2026-11-30, "draft the skeleton"):
+    # - Delta eta_lit against Delta eta: which error sets the N_sigma denominator.
+    ratio = v["deta_th"] / v["deta"]
+    assert ratio > 2, "eta_lit's error no longer dominates: revise the discussion"
+    out["EtaErrRatio"] = tex_number(round_2sf(ratio))
+    # - tau of formula (4) with the extracted eta, largest ball, against the frame interval; and the
+    #   time the fit regions start at (the slowing lasts seconds).
+    tau = max(2 * d["params"][1] * g[n]["r"] ** 2 / (9 * v["eta"]) for n in g)
+    assert tau < FRAME_DT, "tau no longer below one frame interval: revise the discussion"
+    out["TauMax"] = tex_number(round_2sf(tau))
+    starts = [b["t_region"][0] for b in results["balls"].values()]
+    out["StartMin"], out["StartMax"] = (tex_number(round_2sf(s)) for s in (min(starts), max(starts)))
     # The text gives the cause: group 1's diameter error (the spread of its three balls, its third ball
     # being smaller, see DmGroupOne), not its larger r. Keep that true if the data change.
     dr = np.array([g[n]["dr"] for n in sorted(g, key=int)])
