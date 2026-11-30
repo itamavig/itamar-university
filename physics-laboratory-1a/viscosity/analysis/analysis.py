@@ -343,6 +343,11 @@ def macros(results):
     tau = max(2 * d["params"][1] * g[n]["r"] ** 2 / (9 * v["eta"]) for n in g)
     assert tau < FRAME_DT, "tau no longer below one frame interval: revise the discussion"
     out["TauMax"] = tex_number(round_2sf(tau))
+    # - the two largest balls' distance below the v_f-r^2 line (user, 2026-11-30): grows with size.
+    order = np.argsort(x)[::-1]
+    r_big, r_second = (np.asarray(v["residuals"])[i] for i in order[:2])
+    assert r_big < r_second < 0, "the two largest balls are no longer below the line, farthest first: revise the discussion"
+    out["ResBig"], out["ResSecond"] = (tex_number(round_2sf(-r)) for r in (r_big, r_second))
     starts = [b["t_region"][0] for b in results["balls"].values()]
     out["StartMin"], out["StartMax"] = (tex_number(round_2sf(s)) for s in (min(starts), max(starts)))
     # The text gives the cause: group 1's diameter error (the spread of its three balls, its third ball
