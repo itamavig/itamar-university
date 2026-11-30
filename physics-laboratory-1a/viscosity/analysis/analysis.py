@@ -321,6 +321,14 @@ def macros(results):
     assert g[1]["dm"] > 2 * others, "group 1's mass error no longer stands out: revise the results text"
     out["DmGroupOne"] = tex_number(round_2sf(g[1]["dm"]))
     out["DmOthersMax"] = tex_number(round_2sf(others))
+    # The largest ball's r^2 error against the others' (user, 2026-11-30): the guide (G p. 6) asks to
+    # note when a point that looks off in y has a large x error; ODR then gives it less weight.
+    x, dx = np.asarray(v["x"]), np.asarray(v["dx"])
+    big = int(np.argmax(x))
+    rest = np.delete(dx, big)
+    assert dx[big] > rest.max(), "the largest ball's r^2 error is no longer the largest: revise the results text"
+    out["DrSqRatioMin"] = tex_number(round_2sf(dx[big] / rest.max()))
+    out["DrSqRatioMax"] = tex_number(round_2sf(dx[big] / rest.min()))
     return out
 
 
