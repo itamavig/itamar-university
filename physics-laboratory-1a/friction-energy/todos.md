@@ -25,7 +25,7 @@ Lab done 2026-11-30. Deadline: not checked yet (viscosity's was two weeks after 
   - Part 1: cart mass; hanger + weights mass (scale resolution); zero-point reading on the track ruler; per height (≥ 8): pulled-back position reading, 6 speeds + fit errors; pulley radius if 3c says so
   - Part 2: sled material; sled + weights mass; sonar sample rate; number of runs; exported CSV per run; which points were marked as parabolic
   - All parts: Capstone exports (or screenshots of the fit tables); photos of the setup for the system figure
-- [ ] 5. Commit the scaffold
+- [x] 5. Scaffold committed and pushed on main (14ecdff, 2026-11-30)
 
 ## Writing the report (each step waits for the user's go)
 - [ ] 6. Raw data into this folder; set `DATA` in the Makefile and `XLSX` in analysis/analysis.py
