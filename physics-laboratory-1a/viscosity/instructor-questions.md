@@ -165,3 +165,22 @@ Sent by the user (2026-11-23, 12:28), as worded: "באיזה ערך של g על�
 
 תודה,
 איתמר
+
+---
+
+## Seventh email (drafted 2026-11-30, not sent yet)
+
+- Time gap between frames (todo 11b, user 2026-11-30: "phrase an email to ran that asks about this difference. I don't remember the right size he said."). In the lab Ran said the real gap between frames differs from the 1/30 s frame interval (note 11b recorded "closer to 1/10 s"; the user does not remember the value, so the email gives none). The plan takes Δt as a resolution error, D(28), with resolution = frame interval 1/30 s.
+
+**נושא:** דוח צמיגות – הפרש הזמנים בין פריימים
+
+היי רן,
+
+במעבדה הזכרת שהפרש הזמנים האמיתי בין פריימים בסרטון שונה ממרווח הפריימים של 1/30 שנייה, אבל אני לא זוכר את הערך שאמרת.
+כרגע שגיאת הזמן בדוח היא שגיאת רזולוציה לפי נוסחה (28) בחוברת, והרזולוציה היא מרווח הפריימים, 1/30 שנייה.
+
+1. מה הפרש הזמנים בין פריימים שאמרת?
+2. האם לקחת אותו כרזולוציית הזמן במקום 1/30 שנייה, או רק להתייחס אליו בדיון?
+
+תודה,
+איתמר
