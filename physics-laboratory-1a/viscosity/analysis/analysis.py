@@ -328,6 +328,11 @@ def macros(results):
     rest = np.delete(dx, big)
     assert dx[big] > rest.max(), "the largest ball's r^2 error is no longer the largest: revise the results text"
     out["DrSqRatioMin"] = tex_number(round_2sf(dx[big] / rest.max()))
+    # Results text (user, 2026-11-30): a1 > 0 as expected, a0 far from zero (0 outside its error),
+    # eta's relative error below the booklet's 5% "small" threshold (next to formula (25)).
+    assert v["params"][1] > 0, "a1 no longer positive: revise the results text"
+    assert abs(v["params"][0]) > 3 * v["errors"][0], "a0 no longer far from zero: revise the results text"
+    assert v["deta"] / v["eta"] < 0.05, "eta's relative error no longer below 5%: revise the results text"
     # The text gives the cause: group 1's diameter error (the spread of its three balls, its third ball
     # being smaller, see DmGroupOne), not its larger r. Keep that true if the data change.
     dr = np.array([g[n]["dr"] for n in sorted(g, key=int)])
