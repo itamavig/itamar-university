@@ -348,6 +348,32 @@ def macros(results):
     r_big, r_second = (np.asarray(v["residuals"])[i] for i in order[:2])
     assert r_big < r_second < 0, "the two largest balls are no longer below the line, farthest first: revise the discussion"
     out["ResBig"], out["ResSecond"] = (tex_number(round_2sf(-r)) for r in (r_big, r_second))
+    # - Check fit without the two largest balls (user, 2026-12-01: test the hypothesis that the two
+    #   largest balls spoil the fit; an approved exception to the no-refits rule). Same fit (10),
+    #   same errors, only the four smallest r^2. Discussion only: the reported fit stays the 6-ball one.
+    small = np.sort(order[2:])
+    xs, dxs = x[small], dx[small]
+    ys, dys = np.asarray(v["y"])[small], np.asarray(v["dy"])[small]
+    chk = run_fit(linear, [0.0, float(ys.sum() / xs.sum())], xs, dxs, ys, dys)
+    assert chk["p"] < 0.05 and abs(chk["params"][0]) > 3 * chk["errors"][0], \
+        "the 4-ball fit is no longer bad: revise the discussion (hypothesis disproof)"
+    out["SmallChi"] = tex_number(round_2sf(chk["chi2_red"]))
+    out["SmallP"] = tex_number(round_2sf(chk["p"]))
+    out["SmallAZero"] = tex_pm(chk["params"][0], chk["errors"][0])
+    # - Delta v_f against the length-scale error (user, 2026-12-01; the user placed Tracker's
+    #   calibration stick on the 21 cm markers in every video separately, so each ball has its own
+    #   scale error). The 21 cm was measured with the ruler: resolution error (28). Its relative size,
+    #   carried to v_f, against the small balls' distance from the 6-ball line and the large balls'.
+    vf, dvf = np.asarray(v["y"]), np.asarray(v["dy"])
+    scale_rel = RULER_RES / SQRT12 / 21.0
+    out["DvfRelMax"] = tex_rel(vf[np.argmax(dvf / vf)], dvf[np.argmax(dvf / vf)])
+    out["ScaleRel"] = tex_rel(21.0, RULER_RES / SQRT12)
+    out["ScaleVfMax"] = tex_number(round_2sf(scale_rel * vf[small].max()))
+    res_small = np.abs(np.asarray(v["residuals"])[small]).max()
+    out["SmallResMax"] = tex_number(round_2sf(res_small))
+    assert (dvf / vf).max() < scale_rel / 3, "Delta v_f no longer well below the scale error: revise"
+    assert res_small < 3 * scale_rel * vf[small].max() < -r_second, \
+        "scale error no longer matches the small balls' distances but not the large ones': revise"
     starts = [b["t_region"][0] for b in results["balls"].values()]
     out["StartMin"], out["StartMax"] = (tex_number(round_2sf(s)) for s in (min(starts), max(starts)))
     # The text gives the cause: group 1's diameter error (the spread of its three balls, its third ball
