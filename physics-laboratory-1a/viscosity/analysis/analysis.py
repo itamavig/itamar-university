@@ -411,6 +411,23 @@ def macros(results):
     assert min(decay) * FRAME_DT > 10 * tau, "the decay is no longer far longer than tau: revise the discussion"
     out["EntryMin"], out["EntryMax"] = (tex_number(round_2sf(r)) for r in (min(ratios), max(ratios)))
     out["DecayMin"], out["DecayMax"] = str(min(decay)), str(max(decay))
+    # - Speed variation inside the fit regions (user, 2026-12-01, "the broad option"; replaces the
+    #   eye-chosen segments of ball 6 with a fixed rule): each region split into four equal quarters,
+    #   mean v_i (12) per quarter, spread = (fastest - slowest) / v_f. Ball 3 is the clean one.
+    #   Temperature equivalent of ball 6's smooth spread from the literature graph's slope near T.
+    spread = {}
+    for n, b in results["balls"].items():
+        i0, i1 = b["region"]
+        q = [x.mean() for x in np.array_split(np.asarray(b["v"])[i0 - 1:i1], 4)]   # v index k = frame k+1
+        spread[int(n)] = (max(q) - min(q)) / b["vf"]
+    others = [spread[n] for n in spread if n != 3]
+    assert spread[3] < min(others) / 2, "ball 3 is no longer the clean one: revise the discussion"
+    out["QuartMin"], out["QuartMax"] = (tex_number(round_2sf(100 * s)) + r"\%" for s in (min(others), max(others)))
+    out["QuartThree"] = tex_number(round_2sf(100 * spread[3])) + r"\%"
+    out["QuartSix"] = tex_number(round_2sf(100 * spread[6])) + r"\%"
+    slope = (np.log(theory_eta_cp(T_GLYCERIN - 1)) - np.log(theory_eta_cp(T_GLYCERIN + 1))) / 2   # per degC
+    out["EtaPerDeg"] = tex_number(round_2sf(100 * slope)) + r"\%"
+    out["DTSix"] = tex_number(round_2sf(spread[6] / slope))
     starts = [b["t_region"][0] for b in results["balls"].values()]
     out["StartMin"], out["StartMax"] = (tex_number(round_2sf(s)) for s in (min(starts), max(starts)))
     # The text gives the cause: group 1's diameter error (the spread of its three balls, its third ball
