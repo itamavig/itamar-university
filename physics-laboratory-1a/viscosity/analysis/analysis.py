@@ -371,6 +371,7 @@ def macros(results):
     out["SmallChi"] = tex_number(round_2sf(chk["chi2_red"]))
     out["SmallP"] = tex_number(round_2sf(chk["p"]))
     out["SmallAZero"] = tex_pm(chk["params"][0], chk["errors"][0])
+    out["SmallAOne"] = tex_pm(chk["params"][1], chk["errors"][1])   # appendix E table (user, 2026-12-01)
     # Goal 1 (user, 2026-12-01): the slope barely depends on the two largest balls.
     assert abs(chk["params"][1] - v["params"][1]) < min(chk["errors"][1], v["errors"][1]), \
         "dropping the two largest balls now shifts the slope by more than its error: revise goal 1"
