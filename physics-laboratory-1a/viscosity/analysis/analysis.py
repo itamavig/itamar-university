@@ -393,6 +393,9 @@ def macros(results):
     out["ResBigRel"] = tex_number(round_2sf(100 * rel_big)) + r"\%"
     out["ResSecondRel"] = tex_number(round_2sf(100 * rel_second)) + r"\%"
     assert d3 < d_ok and m3 < m_ok, "group 1's third ball is no longer the smaller one: revise"
+    # Discussion (user, 2026-12-01): the 2.2% is below the booklet's 5% but orders above Delta v_f.
+    dvf_rel = (np.asarray(v["dy"]) / vf).max()
+    assert dvf_rel < (1 - (d3 / d_ok) ** 2) / 10, "Delta v_f no longer orders below the odd ball's effect: revise"
     assert rel_second / 3 < 1 - (d3 / d_ok) ** 2 < 3 * rel_big, \
         "the odd ball's r^2 effect is no longer the same order as the large balls' deviation: revise"
     starts = [b["t_region"][0] for b in results["balls"].values()]
