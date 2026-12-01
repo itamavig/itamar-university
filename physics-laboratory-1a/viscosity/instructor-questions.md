@@ -184,3 +184,25 @@ Sent by the user (2026-11-23, 12:28), as worded: "באיזה ערך של g על�
 
 תודה,
 איתמר
+
+---
+
+## Eighth email (drafted 2026-12-01, not sent yet; includes the 7th email's question, so only one email needs sending)
+
+- Discussion length (user, 2026-12-01: "write an email to ran about the discussion length"): guide p. 7 says ½-1 page; ours is ~1.3 pages after the hypothesis test (todo 13i-13k). The checklist checks only the total page limit.
+- Length-scale error (user: "I wonder if we should also ask him about the scale of height as a possible factor of the poor fit"): discussion error source 1 (todo 13i). Not a repeat of the 4th email (p-values of the per-ball fits).
+- Time gap between frames: the 7th email's question, folded in.
+
+**נושא:** דוח צמיגות – אורך הדיון, שגיאת קנה המידה והפרש הזמנים בין פריימים
+
+היי רן,
+
+1. במדריך לכתיבת דוח כתוב שהדיון צריך להיות בין חצי עמוד לעמוד. אצלנו הוא יוצא בערך עמוד ורבע, בעיקר בגלל בדיקה של השערה לגבי ההתאמה של המהירות הסופית לריבוע הרדיוס. האם אפשר לחרוג מעט, או שעדיף לקצר?
+
+2. בהתאמה של המהירות הסופית לריבוע הרדיוס יצא $\chi^2_{red} \approx 41$. שגיאות המהירות הסופית הן שגיאות השיפוע מההתאמות של הגובה לזמן, והן קטנות מאוד (עד 0.02%). את קנה המידה של הגובה קבענו בכל סרטון בנפרד, בהצבת מקל הכיול של Tracker על סמני הגובה, שהמרחק ביניהם (21 ס״מ) נמדד בסרגל. שגיאה זו לא נכללת בשגיאת המהירות הסופית, והיא גדולה ממנה: רק שגיאת הרזולוציה של הסרגל היא כ-0.14% מהמרחק.
+   האם נכון להתייחס אליה בדיון כגורם אפשרי ל-$\chi^2_{red}$ הגבוה?
+
+3. במעבדה הזכרת שהפרש הזמנים האמיתי בין פריימים בסרטון שונה ממרווח הפריימים של 1/30 שנייה, אבל אני לא זוכר את הערך שאמרת. כרגע שגיאת הזמן בדוח היא שגיאת רזולוציה לפי נוסחה (28) בחוברת, עם מרווח הפריימים כרזולוציה. מה הערך, והאם לקחת אותו כרזולוציית הזמן או רק להתייחס אליו בדיון?
+
+תודה,
+איתמר
