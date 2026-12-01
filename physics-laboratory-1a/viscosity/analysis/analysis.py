@@ -398,6 +398,19 @@ def macros(results):
     assert dvf_rel < (1 - (d3 / d_ok) ** 2) / 10, "Delta v_f no longer orders below the odd ball's effect: revise"
     assert rel_second / 3 < 1 - (d3 / d_ok) ** 2 < 3 * rel_big, \
         "the odd ball's r^2 effect is no longer the same order as the large balls' deviation: revise"
+    # - Entry speed and decay (user, 2026-12-01: compare from the first frame, not the fit region).
+    #   Entry speed = median v_i (12) of the first 5 velocities (robust to the noisy entry frames of
+    #   ball 2); decay = frames until v_i stays below v_f + 10% of the entry excess for 5 frames.
+    ratios, decay = [], []
+    for b in results["balls"].values():
+        vv, vfb = np.asarray(b["v"]), b["vf"]
+        entry = np.median(vv[:5])
+        thr = vfb + 0.1 * (entry - vfb)
+        k = next(k for k in range(len(vv) - 5) if (vv[k:k + 5] < thr).all())
+        ratios.append(entry / vfb); decay.append(k + 1)
+    assert min(decay) * FRAME_DT > 10 * tau, "the decay is no longer far longer than tau: revise the discussion"
+    out["EntryMin"], out["EntryMax"] = (tex_number(round_2sf(r)) for r in (min(ratios), max(ratios)))
+    out["DecayMin"], out["DecayMax"] = str(min(decay)), str(max(decay))
     starts = [b["t_region"][0] for b in results["balls"].values()]
     out["StartMin"], out["StartMax"] = (tex_number(round_2sf(s)) for s in (min(starts), max(starts)))
     # The text gives the cause: group 1's diameter error (the spread of its three balls, its third ball
