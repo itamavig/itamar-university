@@ -374,20 +374,26 @@ def macros(results):
     # Goal 1 (user, 2026-12-01): the slope barely depends on the two largest balls.
     assert abs(chk["params"][1] - v["params"][1]) < min(chk["errors"][1], v["errors"][1]), \
         "dropping the two largest balls now shifts the slope by more than its error: revise goal 1"
-    # - Delta v_f against the length-scale error (user, 2026-12-01; the user placed Tracker's
-    #   calibration stick on the 21 cm markers in every video separately, so each ball has its own
-    #   scale error). The 21 cm was measured with the ruler: resolution error (28). Its relative size,
-    #   carried to v_f, against the small balls' distance from the 6-ball line and the large balls'.
-    vf, dvf = np.asarray(v["y"]), np.asarray(v["dy"])
-    scale_rel = RULER_RES / SQRT12 / 21.0
-    out["DvfRelMax"] = tex_rel(vf[np.argmax(dvf / vf)], dvf[np.argmax(dvf / vf)])
-    out["ScaleRel"] = tex_rel(21.0, RULER_RES / SQRT12)
-    out["ScaleVfMax"] = tex_number(round_2sf(scale_rel * vf[small].max()))
-    res_small = np.abs(np.asarray(v["residuals"])[small]).max()
-    out["SmallResMax"] = tex_number(round_2sf(res_small))
-    assert (dvf / vf).max() < scale_rel / 3, "Delta v_f no longer well below the scale error: revise"
-    assert res_small < 3 * scale_rel * vf[small].max() < -r_second, \
-        "scale error no longer matches the small balls' distances but not the large ones': revise"
+    # - The small balls' largest distance from the 6-ball line (goal 2: they only look on the line).
+    vf = np.asarray(v["y"])
+    out["SmallResMax"] = tex_number(round_2sf(np.abs(np.asarray(v["residuals"])[small]).max()))
+    # - The dropped balls' radius was never measured (user, 2026-12-01: the category sorting is prone
+    #   to human error; replaces the length-scale error source, which the user dropped). The odd ball
+    #   in the data: group 1's third, against the mean of the other two, in diameter and in mass; its
+    #   effect on r^2, so on v_f by formula (3); against the two largest balls' distance below the line,
+    #   relative to their v_f.
+    c1 = results["part_a"]["categories"][1]
+    d_ok, m_ok = np.mean([b["d"] for b in c1[:2]]), np.mean([b["mass"] for b in c1[:2]])
+    d3, m3 = c1[2]["d"], c1[2]["mass"]
+    out["OddDiamRel"] = tex_number(round_2sf(100 * (1 - d3 / d_ok))) + r"\%"
+    out["OddMassRel"] = tex_number(round_2sf(100 * (1 - m3 / m_ok))) + r"\%"
+    out["OddRsqRel"] = tex_number(round_2sf(100 * (1 - (d3 / d_ok) ** 2))) + r"\%"
+    rel_big, rel_second = -r_big / vf[order[0]], -r_second / vf[order[1]]
+    out["ResBigRel"] = tex_number(round_2sf(100 * rel_big)) + r"\%"
+    out["ResSecondRel"] = tex_number(round_2sf(100 * rel_second)) + r"\%"
+    assert d3 < d_ok and m3 < m_ok, "group 1's third ball is no longer the smaller one: revise"
+    assert rel_second / 3 < 1 - (d3 / d_ok) ** 2 < 3 * rel_big, \
+        "the odd ball's r^2 effect is no longer the same order as the large balls' deviation: revise"
     starts = [b["t_region"][0] for b in results["balls"].values()]
     out["StartMin"], out["StartMax"] = (tex_number(round_2sf(s)) for s in (min(starts), max(starts)))
     # The text gives the cause: group 1's diameter error (the spread of its three balls, its third ball
