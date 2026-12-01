@@ -182,6 +182,19 @@ def viscosity_fit(groups, balls, rho_b, drho_b, rho_l, drho_l):
     return res
 
 
+def check_fit(visc):
+    """Fit (10) of v_f against r^2 over the four smallest balls only, same errors (user, 2026-12-01:
+    test of the hypothesis that the two largest balls spoil the fit; an approved exception to the
+    no-refits rule, discussion only, graphs in appendix E)."""
+    x = np.asarray(visc["x"])
+    small = np.sort(np.argsort(x)[:-2])
+    xs, dxs = x[small], np.asarray(visc["dx"])[small]
+    ys, dys = np.asarray(visc["y"])[small], np.asarray(visc["dy"])[small]
+    res = run_fit(linear, [0.0, float(ys.sum() / xs.sum())], xs, dxs, ys, dys)
+    res.update(x=xs.tolist(), dx=dxs.tolist(), y=ys.tolist(), dy=dys.tolist(), small=small.tolist())
+    return res
+
+
 T_GLYCERIN, DT_GLYCERIN = 23.116, 0.031     # deg C, group member's Capstone mean (approved by Ran)
 BRIEFING = ROOT / "תדריך עבודה צמיגות תשפז.pdf"
 # Reading error of eta_th: a direct estimate, not a resolution. Ran, 2026-11-25: draw straight lines
@@ -351,10 +364,8 @@ def macros(results):
     # - Check fit without the two largest balls (user, 2026-12-01: test the hypothesis that the two
     #   largest balls spoil the fit; an approved exception to the no-refits rule). Same fit (10),
     #   same errors, only the four smallest r^2. Discussion only: the reported fit stays the 6-ball one.
-    small = np.sort(order[2:])
-    xs, dxs = x[small], dx[small]
-    ys, dys = np.asarray(v["y"])[small], np.asarray(v["dy"])[small]
-    chk = run_fit(linear, [0.0, float(ys.sum() / xs.sum())], xs, dxs, ys, dys)
+    chk = results["check_fit"]
+    small = np.asarray(chk["small"])
     assert chk["p"] < 0.05 and abs(chk["params"][0]) > 3 * chk["errors"][0], \
         "the 4-ball fit is no longer bad: revise the discussion (hypothesis disproof)"
     out["SmallChi"] = tex_number(round_2sf(chk["chi2_red"]))
@@ -435,6 +446,10 @@ def main():
     plot_fit(visc, "Terminal velocity vs radius squared", r"$r^2$ [cm$^2$]", r"$v_f$ [cm/s]", FIGURES / "vf-fit.pdf")
     plot_residuals(visc, "Residuals: terminal velocity vs radius squared", r"$r^2$ [cm$^2$]",
                    r"$v_f - f(r^2)$ [cm/s]", FIGURES / "vf-res.pdf")
+    chk = check_fit(visc)
+    plot_fit(chk, "Check fit: four smallest balls", r"$r^2$ [cm$^2$]", r"$v_f$ [cm/s]", FIGURES / "vf-check-fit.pdf")
+    plot_residuals(chk, "Residuals: check fit, four smallest balls", r"$r^2$ [cm$^2$]",
+                   r"$v_f - f(r^2)$ [cm/s]", FIGURES / "vf-check-res.pdf")
     for n, b in balls.items():
         plot_track(n, tracks[n], b["region"], FIGURES / f"ball{n}-track.pdf")
         # y-axis of both trail graphs: the residual range inside the visual region, padded by that
@@ -451,7 +466,7 @@ def main():
         plot_fit(b["fit"], f"Ball {n}: height vs time (fit region)", r"$t$ [s]", r"$y$ [cm]", FIGURES / f"ball{n}-fit.pdf")
         plot_residuals(b["fit"], f"Ball {n}: residuals", r"$t$ [s]", r"$y - f(t)$ [cm]", FIGURES / f"ball{n}-res.pdf")
     results = {"part_a": A, "groups": groups, "density_fit": dens,
-               "rho_l": rho_l, "drho_l": drho_l, "balls": balls, "viscosity_fit": visc,
+               "rho_l": rho_l, "drho_l": drho_l, "balls": balls, "viscosity_fit": visc, "check_fit": chk,
                "tracks_n_rows": {n: len(t["t"]) for n, t in tracks.items()}}
     write_numbers(macros(results), REPORT / "numbers.tex")
     write_ball_table(balls, REPORT / "ball_table.tex")

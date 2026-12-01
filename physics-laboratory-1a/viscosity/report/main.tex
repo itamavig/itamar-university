@@ -462,7 +462,7 @@ x = r^2 \pm 2r\,\Delta r
   \begin{itemize}
     \item \added{ה-\textenglish{p-value} של ההתאמה קטן מ-0.05 ו-$a_0$ אינו תואם לאפס. בגרף השארים בולטים שני הכדורים הגדולים: הכדור השני בגודלו נמצא $\ResSecond\U{cm/s}$ מתחת לקו, והגדול ביותר $\ResBig\U{cm/s}$ מתחתיו.}
     \item \added{מכאן עולה ההשערה ששני הכדורים הגדולים הם שגורמים להתאמה הגרועה. השערה זו מתאימה לגבולות התקפות של חוק סטוקס: לפי הרקע התיאורטי, החוק נכון רק לזורם בעל ממדים אינסופיים ביחס לגוף הנע, ולמהירויות נמוכות מהמהירות הקריטית, וככל שהכדור גדול ומהיר יותר, שני התנאים מתקיימים פחות.}
-    \item \added{עם זאת, ההשערה שהם הסיבה היחידה נשללת: בהתאמה לפי נוסחה \eqref{eq:linfit} לארבעת הכדורים הקטנים בלבד, ה-\textenglish{p-value} הוא ${\SmallP}$, קטן מ-0.05 ($\chi^2_{red} = \SmallChi$), ו-$a_0 = \SmallAZero\U{cm/s}$ עדיין אינו תואם לאפס. בגרף השארים ארבעת הכדורים הקטנים רק נראים על קו האפס: מרחקם ממנו, עד $\SmallResMax\U{cm/s}$, גדול בהרבה משגיאותיהם.}
+    \item \added{עם זאת, ההשערה שהם הסיבה היחידה נשללת: בהתאמה לפי נוסחה \eqref{eq:linfit} לארבעת הכדורים הקטנים בלבד (איורים~\ref{fig:vf-check-fit} ו-\ref{fig:vf-check-res} בנספחים), ה-\textenglish{p-value} הוא ${\SmallP}$, קטן מ-0.05 ($\chi^2_{red} = \SmallChi$), ו-$a_0 = \SmallAZero\U{cm/s}$ עדיין אינו תואם לאפס. בגרף השארים של ההתאמה לששת הכדורים (איור~\ref{fig:vf-res}) ארבעת הכדורים הקטנים רק נראים על קו האפס: מרחקם ממנו, עד $\SmallResMax\U{cm/s}$, גדול בהרבה משגיאותיהם.}
     \item \added{מכאן שחלק מהסטייה נובע משגיאות $v_f$, שכנראה הוערכו בחסר, כמתואר במקורות השגיאה.}
     \item \added{לכן מהמדידות לא ניתן לאמת את הקשר הלינארי. עם זאת, הסטייה של שני הכדורים הגדולים גדולה בסדר גודל משגיאת קנה המידה, ולכן ייתכן שהיא בכל זאת נובעת מגבולות התקפות של חוק סטוקס.}
   \end{itemize}
@@ -745,6 +745,24 @@ x = r^2 \pm 2r\,\Delta r
   \includegraphics[width=0.75\textwidth]{figures/eta-reading.png}
   \caption{\added{גרף הצמיגות של גליצרין כתלות בטמפרטורה, שממנו נקרא הערך התיאורטי. ציר ה-$x$ הוא הטמפרטורה במעלות צלזיוס, וציר ה-$y$ הוא הצמיגות ב-\textenglish{centipoise}. הקווים האדומים: מהטמפרטורה $T$ אל העקומה, ומשם אל ציר הצמיגות.}}
   \label{fig:eta-reading}
+\end{figure}
+
+\subsection*{נספח ה׳ -- \added{התאמת הבדיקה לארבעת הכדורים הקטנים}}
+\begin{figure}[H]
+  \centering
+  % RTL: the first minipage lands on the right, so the fit (read first) comes first.
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/vf-check-fit.pdf}
+    \caption{\added{המהירות הסופית $v_f$ בסנטימטרים לשנייה כתלות בריבוע רדיוס הכדור $r^2$ בסנטימטרים בריבוע, לארבעת הכדורים הקטנים בלבד, וההתאמה הלינארית של נוסחה \eqref{eq:vf} לפי נוסחה \eqref{eq:linfit}.}}
+    \label{fig:vf-check-fit}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/vf-check-res.pdf}
+    \caption{\added{גרף השארים של התאמת הבדיקה: ההפרש בין המהירות הסופית לבין ערך פונקציית ההתאמה, בסנטימטרים לשנייה, כתלות ב-$r^2$ בסנטימטרים בריבוע.}}
+    \label{fig:vf-check-res}
+  \end{minipage}
 \end{figure}
 
 \end{document}
