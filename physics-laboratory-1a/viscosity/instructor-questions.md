@@ -187,20 +187,24 @@ Sent by the user (2026-11-23, 12:28), as worded: "באיזה ערך של g על�
 
 ---
 
-## Eighth email (drafted 2026-12-01, revised the same day, not sent yet)
+## Eighth email (revised 2026-12-03, not sent yet; repeats the 7th email's questions)
 
-- Discussion length (user, 2026-12-01): guide p. 7 says ½-1 page; ours is ~1.3 pages after the hypothesis test (todo 13i-13k). The checklist checks only the total page limit.
-- The ×21 scaling (user, 2026-12-01: "I talked about the scaling of x21 to the videos without the correct scale"): balls 3-6 were scaled ×21 per Ran's 2026-11-21 ruling; the two balls far from the line (1, 2) are the two not scaled. Not a repeat of the 4th email (per-ball p-values).
-- The time-gap question was removed: the user already sent the 7th email.
+- The 7th email was sent 2026-11-30 (screenshot from the user, 2026-12-03) with no reply yet. The user (2026-12-03): "repeat these questions in the new email, mention I repeat them in case the previous email was lost, and ask for swift response since the due date is thursday".
+- Adds: the discussion length (guide p. 7: ½-1 page; measured 2026-12-03: ≈2.4 pages incl. limitations, body within the 10-page limit) and the ×21 scaling of balls 3-6.
 
-**נושא:** דוח צמיגות – אורך הדיון וההמרה ב-21
+**נושא:** דוח צמיגות – שאלות לפני ההגשה
 
 היי רן,
 
-1. במדריך לכתיבת דוח כתוב שהדיון צריך להיות בין חצי עמוד לעמוד. אצלנו הוא יוצא בערך עמוד ורבע, בעיקר בגלל בדיקה של השערה לגבי ההתאמה של המהירות הסופית לריבוע הרדיוס. האם אפשר לחרוג מעט, או שעדיף לקצר?
+אני חוזר על השאלה מהמייל הקודם (30.11), למקרה שהוא לא הגיע, ומוסיף עוד שתיים. ההגשה ביום חמישי, אז אשמח לתשובה מהירה אם אפשר.
 
-2. בסרטונים של כדורים 3–6 קנה המידה ב-Tracker נשאר 1 מ׳ במקום 21 ס״מ, ולפי ההנחיה שלך הכפלנו את הגובה שלהם ב-21. בהתאמה של המהירות הסופית לריבוע הרדיוס יצא $\chi^2_{red} \approx 41$, והכדורים שרחוקים ביותר מהקו הם דווקא 1 ו-2, שבהם קנה המידה נקבע ב-Tracker כמו שצריך.
-   האם ייתכן שההמרה ב-21 היא גורם להתאמה הגרועה? ואם כן, איך להעריך את השגיאה שהיא מוסיפה?
+1. במעבדה הזכרת שהפרש הזמנים האמיתי בין פריימים בסרטון שונה ממרווח הפריימים של 1/30 שנייה, אבל אני לא זוכר את הערך שאמרת. כרגע שגיאת הזמן בדוח היא שגיאת רזולוציה לפי נוסחה (28) בחוברת, והרזולוציה היא מרווח הפריימים, 1/30 שנייה.
+   א. מה הפרש הזמנים בין פריימים שאמרת?
+   ב. האם לקחת אותו כרזולוציית הזמן במקום 1/30 שנייה, או רק להתייחס אליו בדיון?
+
+2. במדריך לכתיבת דוח כתוב שהדיון צריך להיות בין חצי עמוד לעמוד. אצלנו הוא יוצא כשניים וחצי עמודים, בעיקר בגלל בדיקה של השערה לגבי ההתאמה של המהירות הסופית לריבוע הרדיוס, והדוח כולו בתוך מגבלת 10 העמודים. האם אפשר להשאיר את הדיון באורך הזה, או שעדיף לקצר?
+
+3. בסרטונים של כדורים 3–6 קנה המידה ב-Tracker נשאר 1 מ׳ במקום 21 ס״מ, ולפי ההנחיה שלך הכפלנו את הגובה שלהם ב-21. בהתאמה של המהירות הסופית לריבוע הרדיוס יצא χ²_red ≈ 41, והכדורים שרחוקים ביותר מהקו הם דווקא 1 ו-2, שבהם קנה המידה נקבע ב-Tracker כמו שצריך. האם ייתכן שההמרה ב-21 היא גורם להתאמה הגרועה? ואם כן, איך להעריך את השגיאה שהיא מוסיפה?
 
 תודה,
 איתמר
