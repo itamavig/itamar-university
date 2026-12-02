@@ -137,6 +137,7 @@ Same rules: units, captions, rounding. Only raw-data tables may stay unrounded. 
 9. Tables: full borders, all columns centered (user, 2026-10-26). Units go in the value cells, never in the parameter/row name (user, 2026-10-26; G allows this — headers are only "a common way"). Exception (user, 2026-10-29): long data tables where a whole column shares one unit (e.g. raw data) put the unit once in the column header, wrapped in `\textenglish{}` so `t [s]` keeps LTR order.
 10. Captions (figures and tables) at 9pt; G only sets body text to 10 (user, 2026-10-26).
 11. Figures and tables never float away from their text: `[H]` placement (float package) (user, 2026-10-30).
+12. Invisible error bars (user, 2026-12-03): if every error bar along one axis is too small to see, the caption says so for that axis ("צלבי השגיאה האנכיים/האופקיים קטנים מכדי להיראות"). If every bar on both axes is invisible, say it without naming an axis ("צלבי השגיאה קטנים מכדי להיראות"). If some bars on an axis are visible, say nothing about that axis.
 
 ## 7. Tables (G)
 1. Caption **below**, numbered, no title above: "טבלה 1: …".
