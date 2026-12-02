@@ -268,13 +268,13 @@ def plot_residuals(res, title, xlabel, ylabel, path):
 
 
 # Appendix C region shading (user, 2026-12-03): first (visual) region orange, final region light green.
-FIRST_COLOR, FINAL_COLOR = "orange", "limegreen"
+FIRST_COLOR, FINAL_COLOR = "darkorange", "limegreen"
 
 
 def mark_regions(ax, t, n):
     """Both regions on one graph (user, 2026-12-03): the first (visual) region's start as a dashed
     orange line, the final region shaded green. Both end on the same frame (asserted at REGIONS)."""
-    ax.axvline(t[VISUAL_REGIONS[n][0]], color=FIRST_COLOR, ls="--", lw=1.5, label="first region start")
+    ax.axvline(t[VISUAL_REGIONS[n][0]], color=FIRST_COLOR, ls="--", lw=2.5, zorder=4, label="first region start")
     ax.axvspan(t[REGIONS[n][0]], t[REGIONS[n][1]], color=FINAL_COLOR, alpha=0.25, label="final fit region")
 
 
