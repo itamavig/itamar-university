@@ -187,7 +187,7 @@ Sent by the user (2026-11-23, 12:28), as worded: "באיזה ערך של g על�
 
 ---
 
-## Eighth email (revised 2026-12-03, not sent yet; repeats the 7th email's questions)
+## Eighth email (sent by the user 2026-12-03; repeats the 7th email's questions; no reply yet)
 
 - The 7th email was sent 2026-11-30 (screenshot from the user, 2026-12-03) with no reply yet. The user (2026-12-03): "repeat these questions in the new email, mention I repeat them in case the previous email was lost, and ask for swift response since the due date is thursday".
 - Adds: the discussion length (guide p. 7: ½-1 page; measured 2026-12-03: ≈2.4 pages incl. limitations, body within the 10-page limit) and the ×21 scaling of balls 3-6.
