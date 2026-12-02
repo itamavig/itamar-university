@@ -30,6 +30,11 @@
 % Paragraphs: no first-line indent, small gap between paragraphs (Word-like, as in the guide).
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt plus 1pt}
+% Space around in-place figures and captions (user, 2026-12-03: fit the 10-page limit without
+% cutting content; the gaps came from [H] figure pairs pushed to the next page).
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{0pt}
 
 % Review colours (general rules §2.4c-d): blue = text Claude wrote, until approved; green = edits on
 % the partner's suggestions, until approved. Off for submission: \reviewfalse turns both black,

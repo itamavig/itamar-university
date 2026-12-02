@@ -250,7 +250,7 @@ def theory_eta_cp(T, draw_to=None):
 
 def plot_fit(res, title, xlabel, ylabel, path):
     x, dx, y, dy = (np.asarray(res[k]) for k in ("x", "dx", "y", "dy"))
-    fig, ax = plt.subplots(figsize=(5.5, 3.6))
+    fig, ax = plt.subplots(figsize=(5.5, 3.1))
     x_fit = np.linspace(min(x), max(x), 200)
     ax.errorbar(x, y, xerr=dx, yerr=dy, fmt=".b", ecolor="gray", label="data")
     ax.plot(x_fit, linear(res["params"], x_fit), c="r", alpha=0.6, label="linear fit")
@@ -260,7 +260,7 @@ def plot_fit(res, title, xlabel, ylabel, path):
 
 def plot_residuals(res, title, xlabel, ylabel, path):
     x, dx, dy = (np.asarray(res[k]) for k in ("x", "dx", "dy"))
-    fig, ax = plt.subplots(figsize=(5.5, 3.6))
+    fig, ax = plt.subplots(figsize=(5.5, 3.1))
     ax.errorbar(x, res["residuals"], xerr=dx, yerr=dy, fmt=".b", ecolor="gray", label="residuals")
     ax.hlines(0, min(x), max(x), colors="r", linestyles="dashed")
     ax.set_title(title); ax.set_xlabel(xlabel); ax.set_ylabel(ylabel)
@@ -273,7 +273,7 @@ def plot_track(n, track, region, path):
     t = np.asarray(track["t"], float); t = t - t[0]
     y = np.asarray(track["y"], float) * SCALE[n]
     i0, i1 = region
-    fig, ax = plt.subplots(figsize=(5.5, 3.6))
+    fig, ax = plt.subplots(figsize=(5.5, 3.1))
     ax.axvspan(t[i0], t[i1], color="orange", alpha=0.2, label="fit region")
     ax.plot(t, y, ".b", ms=2, label="all frames")
     ax.set_title(f"Ball {n}: full track"); ax.set_xlabel(r"$t$ [s]"); ax.set_ylabel(r"$y$ [cm]")
@@ -299,7 +299,7 @@ def plot_track_residuals(n, track, params, region, title, ylim, path):
     y = np.asarray(track["y"], float) * SCALE[n]
     i0, i1 = region
     r = y - linear(params, t)
-    fig, ax = plt.subplots(figsize=(5.5, 3.6))
+    fig, ax = plt.subplots(figsize=(5.5, 3.1))
     ax.axvspan(t[i0], t[i1], color="orange", alpha=0.2, label="fit region")
     ax.plot(t, r, ".b", ms=2, label="residuals")
     ax.axhline(0, color="r", ls="dashed")
