@@ -213,7 +213,18 @@ def draw_reading(pix, x_T, y_curve, y_zero, path):
     d = ImageDraw.Draw(img)
     d.line([(x_T, y_zero), (x_T, y_curve)], fill=(220, 0, 0), width=5)
     d.line([(x_T, y_curve), (AXIS_X, y_curve)], fill=(220, 0, 0), width=5)
-    img.crop(GRAPH_CROP).save(path)
+    # Title inside the plot and axis titles with units (rules 6.1, 6.3; user, 2026-12-03): the
+    # briefing graph has tick numbers but no titles, so they are added around the cropped image.
+    from matplotlib.lines import Line2D
+    fig, ax = plt.subplots(figsize=(6, 5.6))
+    ax.imshow(np.asarray(img.crop(GRAPH_CROP)))
+    ax.set_xticks([]); ax.set_yticks([])
+    for side in ax.spines.values():
+        side.set_visible(False)
+    ax.set_title("Glycerin viscosity vs temperature (briefing, appendix A)")
+    ax.set_xlabel(r"$T$ [$^\circ$C]"); ax.set_ylabel(r"$\eta$ [cP]")
+    ax.legend([Line2D([0], [0], color=(220 / 255, 0, 0), lw=2)], ["reading at the glycerin temperature"], loc="upper right")
+    fig.tight_layout(); fig.savefig(path, dpi=200); plt.close(fig)
 
 
 def theory_eta_cp(T, draw_to=None):
