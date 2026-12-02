@@ -267,6 +267,10 @@ def plot_residuals(res, title, xlabel, ylabel, path):
     ax.grid(True); ax.legend(); fig.tight_layout(); fig.savefig(path); plt.close(fig)
 
 
+# Appendix C region shading (user, 2026-12-03): first (visual) region orange, final region light green.
+FIRST_COLOR, FINAL_COLOR = "orange", "limegreen"
+
+
 def plot_track(n, track, region, path):
     """Whole track of ball n, first frame to last (user, 2026-11-24), with the fit region shaded.
     Same units as the fits: t from the first frame, y in cm (balls 3-6 scaled)."""
@@ -274,7 +278,7 @@ def plot_track(n, track, region, path):
     y = np.asarray(track["y"], float) * SCALE[n]
     i0, i1 = region
     fig, ax = plt.subplots(figsize=(5.5, 3.1))
-    ax.axvspan(t[i0], t[i1], color="orange", alpha=0.2, label="fit region")
+    ax.axvspan(t[i0], t[i1], color=FINAL_COLOR, alpha=0.25, label="final fit region")
     ax.plot(t, y, ".b", ms=2, label="all frames")
     ax.set_title(f"Ball {n}: full track"); ax.set_xlabel(r"$t$ [s]"); ax.set_ylabel(r"$y$ [cm]")
     ax.grid(True); ax.legend(); fig.tight_layout(); fig.savefig(path); plt.close(fig)
@@ -291,7 +295,7 @@ def region_fit(n, track, region):
     return run_fit(linear, [float(yy[0] - slope0 * x[0]), slope0], x, np.full_like(x, dt), yy, np.full_like(yy, dy))["params"]
 
 
-def plot_track_residuals(n, track, params, region, title, ylim, path):
+def plot_track_residuals(n, track, params, region, title, ylim, path, color, label):
     """Residuals of the whole track from a fit line, extended over all frames (user, 2026-11-24),
     with the fit region shaded. The region-choice trail (user, 2026-11-29): once from the fit over
     the first, visual region and once from the fit over the final region, on the same y-axis."""
@@ -300,7 +304,7 @@ def plot_track_residuals(n, track, params, region, title, ylim, path):
     i0, i1 = region
     r = y - linear(params, t)
     fig, ax = plt.subplots(figsize=(5.5, 3.1))
-    ax.axvspan(t[i0], t[i1], color="orange", alpha=0.2, label="fit region")
+    ax.axvspan(t[i0], t[i1], color=color, alpha=0.25, label=label)
     ax.plot(t, r, ".b", ms=2, label="residuals")
     ax.axhline(0, color="r", ls="dashed")
     ax.set_ylim(*ylim)   # entry frames (residuals up to ~10 cm) run off the top
@@ -533,9 +537,9 @@ def main():
         rin = (yv - linear(pv, tt))[VISUAL_REGIONS[n][0]:VISUAL_REGIONS[n][1] + 1]
         span = rin.max() - rin.min(); ylim = (rin.min() - span, rin.max() + span)
         plot_track_residuals(n, tracks[n], pv, VISUAL_REGIONS[n], f"Ball {n}: residuals, first region",
-                             ylim, FIGURES / f"ball{n}-track-res-first.pdf")
+                             ylim, FIGURES / f"ball{n}-track-res-first.pdf", FIRST_COLOR, "first fit region")
         plot_track_residuals(n, tracks[n], b["fit"]["params"], b["region"], f"Ball {n}: residuals, final region",
-                             ylim, FIGURES / f"ball{n}-track-res.pdf")
+                             ylim, FIGURES / f"ball{n}-track-res.pdf", FINAL_COLOR, "final fit region")
         plot_fit(b["fit"], f"Ball {n}: height vs time (fit region)", r"$t$ [s]", r"$y$ [cm]", FIGURES / f"ball{n}-fit.pdf")
         plot_residuals(b["fit"], f"Ball {n}: residuals", r"$t$ [s]", r"$y - f(t)$ [cm]", FIGURES / f"ball{n}-res.pdf")
     results = {"part_a": A, "groups": groups, "density_fit": dens,
