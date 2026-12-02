@@ -418,6 +418,8 @@ def macros(results):
     quarters = quarter_speeds(results["balls"])
     spread = {n: max(q) - min(q) for n, q in quarters.items()}
     assert int(np.argmin(quarters[1])) == 3, "ball 1's change is no longer in its last quarter: revise"
+    res_std = {int(n): np.std(b["fit"]["residuals"]) for n, b in results["balls"].items()}
+    assert min(res_std, key=res_std.get) == 3, "ball 3 no longer has the smallest residuals: revise the wave bullet"
     others = [spread[n] for n in spread if n != 3]
     assert spread[3] < min(others) / 2, "ball 3 is no longer the clean one: revise the discussion"
     out["QuartMin"], out["QuartMax"] = (tex_number(round_2sf(100 * s)) + r"\%" for s in (min(others), max(others)))
