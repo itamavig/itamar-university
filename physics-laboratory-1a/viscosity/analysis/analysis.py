@@ -418,6 +418,13 @@ def macros(results):
     quarters = quarter_speeds(results["balls"])
     spread = {n: max(q) - min(q) for n, q in quarters.items()}
     assert int(np.argmin(quarters[1])) == 3, "ball 1's change is no longer in its last quarter: revise"
+    # Ball 6's wave in position (same quarters rule, on the residuals) against its diameter: the size
+    # of the tracked point's drift that would explain it (user, 2026-12-02: "why is it true").
+    rq = [x.mean() for x in np.array_split(np.asarray(results["balls"][6]["fit"]["residuals"]), 4)]
+    wave = max(rq) - min(rq)
+    out["WaveMM"] = tex_number(round_2sf(10 * wave))
+    out["WaveDiamRel"] = tex_number(round_2sf(100 * wave / g[6]["d"])) + r"\%"
+    assert wave < 0.1 * g[6]["d"], "ball 6's wave is no longer a small fraction of its diameter: revise"
     res_std = {int(n): np.std(b["fit"]["residuals"]) for n, b in results["balls"].items()}
     assert min(res_std, key=res_std.get) == 3, "ball 3 no longer has the smallest residuals: revise the wave bullet"
     others = [spread[n] for n in spread if n != 3]
