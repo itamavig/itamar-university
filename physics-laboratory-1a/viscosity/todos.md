@@ -169,3 +169,4 @@ eviewfalse. In viscosity + _template (template also got hyperref hidelinks). Tes
   - 15c. Rule 6.9 (units in value cells; exception: long data tables): table 5 (group means, 6 rows) has units in the headers. Approved earlier; borderline.
   - 15d. Rule 4.6 (discussion ½-1 page): ≈2.4 pages; asked Ran (8th email).
   - 15e. Briefing p. 7 prompt "דונו: מה היתרונות והחסרונות בשיטה זו לחילוץ ערך הצמיגות?" not answered explicitly anywhere.
+  - 15a/15b fixed (user, 2026-12-03, "Yes, fix both"): number lists as one math block with commas in 4 places (plan i-1, i+1; error source 1.8%, 3.2%; appendix ו 22.1, 24.1 °C and 1240, 1039 cP); table 7 rounded to 2 significant figures (sig() in write_quarter_table). Body still ends on page 10.
