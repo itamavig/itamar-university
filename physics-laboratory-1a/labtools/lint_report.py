@@ -29,7 +29,7 @@ Checks (rule numbers from report-rules.md):
   limit         3.1   numbered formulas outside the theory section <= --limit
   briefing-cite (user 2026-11-22) the briefing is cited in a footnote, never inline
   footnote-mark (user 2026-11-23) footnote marker after punctuation (standard convention)
-  colours       2.4c  with --final: no \\added, \\TODO, \\flagged, \\partner left
+  colours       2.4c  with --final: no \\added, \\TODO, \\flagged, \\partner, \\insmark, \\delmark left
 """
 import argparse
 import re
@@ -121,7 +121,7 @@ def lint(path, limit, final):
             check_formula(span, i, err)
 
         if final:
-            for cmd in ("added", "TODO", "flagged", "partner"):
+            for cmd in ("added", "TODO", "flagged", "partner", "insmark", "delmark"):
                 if "\\" + cmd + "{" in text:
                     err(i, "colours", f"\\{cmd}{{...}} left in the final report")
 
