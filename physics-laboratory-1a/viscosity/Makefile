@@ -1,4 +1,4 @@
-# `make` reruns the analysis (numbers.tex, figures), then builds report/main.pdf.
+# `make` reruns the analysis (numbers.tex, figures), checks it against the course template, then builds report/main.pdf.
 # Made from ../_template/ (2026-11-21).
 include ../common.mk
 .DEFAULT_GOAL := report/main.pdf
@@ -17,11 +17,11 @@ report/main.pdf: report/numbers.tex report/ball_table.tex report/group_table.tex
 
 # Every file analysis.py writes besides numbers.tex (tables, raw_*.tex) goes here as well:
 # report/raw_a.tex: report/numbers.tex   -- and into main.pdf's prerequisites.
-# Once there is a Colab check, add analysis/verify_colab.py as a prerequisite and a third line
-# `$(PY) analysis/verify_colab.py` (see ../freefall/ and ../heat-conduction/).
-report/numbers.tex: analysis/analysis.py $(LABTOOLS) $(DATA)
+# Colab check (2026-12-03): verify_colab.py compares every printed value with the course template's.
+report/numbers.tex: analysis/analysis.py analysis/verify_colab.py $(LABTOOLS) colab/colab_outputs.json $(DATA)
 	cd $(LAB_ROOT) && $(PY) -m labtools.test_rounding
 	$(PY) analysis/analysis.py
+	$(PY) analysis/verify_colab.py
 
 clean:
 	cd report && latexmk -C main.tex
