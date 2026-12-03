@@ -126,6 +126,8 @@ Precedence: no fixed order. When two sources conflict (briefing, instructor, M, 
 4. `[staff]` (D) Scientific notation allowed when it helps.
 5. `[staff]` (D) Relative error < 5% counts as small in this course (D).
 6. `[user]`; relative-error column in tables: `[staff]` (G) **Presentation of relative errors (user, 2026-10-26):** in running text, every value that has a relative error gets it in parentheses after the error — `g = 1002.5 ± 1.6 cm/s² (0.16%)`. In tables, relative error is its own column (G table 1 style).
+7. `[staff]` (Tamir, heat-conduction grading, −3) **Every fit parameter is shown with its error and its relative error** — intercepts and slopes alike, whatever their symbol (a₀, b₀, …), even a parameter with no physical meaning. The same for any derived value the report prints (e.g. an input power).
+8. `[staff]` (Tamir, heat-conduction grading, −1) **Theoretical and given constants are written rounded** by these rules, not to all the digits they are known to.
 
 ## 6. Figures (G, C)
 1. `[staff]` (Tamir took points; G for the caption) **Every graph has a title inside the plot** (the Colab template's `ax.set_title`), **plus** a numbered caption **below** the figure: "איור 3: גובה הנפילה במטרים כתלות בזמן הנפילה בשניות". Overrides G p. 1/p. 5 ("לאיור אין כותרת מעליו"): the instructor (Tamir) took −2 per graph for "אין כותרות לגרפים" in the graded free-fall report (feedback PDF, 2026-11-14; user, 2026-11-14). Use the graphs as the Colab template draws them (incl. horizontal error bars on residual graphs) — Tamir recommended working with the graphs exported from the notebook.
