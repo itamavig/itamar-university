@@ -187,24 +187,37 @@ Sent by the user (2026-11-23, 12:28), as worded: "באיזה ערך של g על�
 
 ---
 
-## Eighth email (sent by the user 2026-12-03; repeats the 7th email's questions; no reply yet)
+## Eighth email (sent by the user 2026-12-03, answered by Ran the same day)
 
-- The 7th email was sent 2026-11-30 (screenshot from the user, 2026-12-03) with no reply yet. The user (2026-12-03): "repeat these questions in the new email, mention I repeat them in case the previous email was lost, and ask for swift response since the due date is thursday".
-- Adds: the discussion length (guide p. 7: ½-1 page; measured 2026-12-03: ≈2.4 pages incl. limitations, body within the 10-page limit) and the ×21 scaling of balls 3-6.
+- Repeats the 7th email's question (sent 2026-11-30, unanswered), adds the discussion length and the ×21 scaling. The user reworded the opening before sending; the text below is as sent (from the user's screenshot, 2026-12-03).
+
+### As sent
 
 **נושא:** דוח צמיגות – שאלות לפני ההגשה
 
 היי רן,
 
-אני חוזר על השאלה מהמייל הקודם (30.11), למקרה שהוא לא הגיע, ומוסיף עוד שתיים. ההגשה ביום חמישי, אז אשמח לתשובה מהירה אם אפשר.
+אני חוזר על השאלה מהמייל הקודם (30.11), למקרה שהוא לא הגיע, ומוסיף עוד שתיים.
+
+ההגשה שאישרת היא ביום חמישי, אשמח לעזרתך במענה על השאלות על מנת שאוכל להגיש את הדוח ברמה הגבוהה ביותר.
 
 1. במעבדה הזכרת שהפרש הזמנים האמיתי בין פריימים בסרטון שונה ממרווח הפריימים של 1/30 שנייה, אבל אני לא זוכר את הערך שאמרת. כרגע שגיאת הזמן בדוח היא שגיאת רזולוציה לפי נוסחה (28) בחוברת, והרזולוציה היא מרווח הפריימים, 1/30 שנייה.
    א. מה הפרש הזמנים בין פריימים שאמרת?
    ב. האם לקחת אותו כרזולוציית הזמן במקום 1/30 שנייה, או רק להתייחס אליו בדיון?
-
 2. במדריך לכתיבת דוח כתוב שהדיון צריך להיות בין חצי עמוד לעמוד. אצלנו הוא יוצא כשניים וחצי עמודים, בעיקר בגלל בדיקה של השערה לגבי ההתאמה של המהירות הסופית לריבוע הרדיוס, והדוח כולו בתוך מגבלת 10 העמודים. האם אפשר להשאיר את הדיון באורך הזה, או שעדיף לקצר?
-
 3. בסרטונים של כדורים 3–6 קנה המידה ב-Tracker נשאר 1 מ׳ במקום 21 ס״מ, ולפי ההנחיה שלך הכפלנו את הגובה שלהם ב-21. בהתאמה של המהירות הסופית לריבוע הרדיוס יצא χ²_red ≈ 41, והכדורים שרחוקים ביותר מהקו הם דווקא 1 ו-2, שבהם קנה המידה נקבע ב-Tracker כמו שצריך. האם ייתכן שההמרה ב-21 היא גורם להתאמה הגרועה? ואם כן, איך להעריך את השגיאה שהיא מוסיפה?
 
 תודה,
 איתמר
+
+### Ran's reply (2026-12-03), verbatim (from the user's screenshot)
+
+> היי,
+> 1.זאת הייתה הערת אגב אינו צורך להתייחס אליה בדוח כלל. לגבי הזמן האמיתי בין הפריימים אבל תתייחס לשגיאת הזמן כשגיאת רזולוציה לפי רזולוציה של 1/30 שנייה.
+> 2.כדאי לקצר את חלק הדיון ושהוא לא יהיה עמוס מדי, המטרה שלו היא לסקור בקצרה את התוצאות והאם עמדנו/לא עמדנו במטרה, ולרשום דיון תכליתי בדומה למדריך. בכל מקרה אתחשב באורך הדוח במידה ויחרוג בעמוד 1.
+> 3.קודם כל בהמרה בין 1מ' ל21 ס"מ צריך לחלק ביחס בינהם (בערך 4.762) שים לב שהמהירויות שקיבלת יוצאות בסדר גודל הגיוני והגיוניות להתנהגות הכדורים. זאת המרה מתמטית נטו של הכיול (כל פריים נספר באורך X במקום X/4.762 את השגיאה אנחנו מחשבים בנפרד ולא כתלות בתוכנה ובהמרה שהיא עושה. יכולים להיות גורמי שגיאה נוספים שגורמים להתאמות לא לצאת טוב שאתה יכול לנסות לשער אותם ולהתייחס אליהם בדיון(מבחינת התאמות ומתמטית יש צורך להתייחס רק לשגיאת הסרגל ושגיאת הפריימים, ובהתאמה של חילוץ הצמיגות השגיאה של מהירויות היא נובעת רק משגיאת השיפוע שהתקבלה בהתאמות הקודמות)
+
+### Outcome (user decisions, 2026-12-03)
+1. Time gap: nothing to add; the red time-error line was removed (the report already uses the 1/30 s resolution error).
+2. Discussion length: a lightened version (≈1.8 pages) was drafted and rejected by the user ("keep the original"); the body fits 10 pages, and Ran tolerates one page over.
+3. ×21: checked equivalent to Ran's ÷4.762 (raw × 0.21 m = raw × 21 cm); no change. He confirms the error method: ruler and frame errors only, v_f's error from the slope error only; extra causes may be guessed in the discussion.
