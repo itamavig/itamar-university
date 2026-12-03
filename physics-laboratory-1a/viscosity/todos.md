@@ -170,3 +170,4 @@ eviewfalse. In viscosity + _template (template also got hyperref hidelinks). Tes
   - 15d. Rule 4.6 (discussion ½-1 page): ≈2.4 pages; asked Ran (8th email).
   - 15e. Briefing p. 7 prompt "דונו: מה היתרונות והחסרונות בשיטה זו לחילוץ ערך הצמיגות?" not answered explicitly anywhere.
   - 15a/15b fixed (user, 2026-12-03, "Yes, fix both"): number lists as one math block with commas in 4 places (plan i-1, i+1; error source 1.8%, 3.2%; appendix ו 22.1, 24.1 °C and 1240, 1039 cP); table 7 rounded to 2 significant figures (sig() in write_quarter_table). Body still ends on page 10.
+  - 15f. Review marking (user, 2026-12-03: "restore the go to first blue button so I could review the changes"): the 15a/15b changes were made in black, so the cover button had no target; they are now blue (4 number lists in main.tex, table 7 cells via QUARTER_TABLE_REVIEW = True in analysis.py, to flip to False on approval). Cover link checked present.
