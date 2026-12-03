@@ -5,7 +5,7 @@ this card holds the judgement rules, and `labtools/lint_report.py` (run by `make
 pattern rules: semicolons, "p-value", first person, slash fractions, written-out booklet formulas,
 booklet citations, briefing citations in footnotes, footnote marker after punctuation, forward references, formula limit, colours (`make FINAL=1`). Fix lint failures,
 don't suppress them without the user's yes (`% lint-ok: <check> (why)`).
-Read a section of `report-rules.md` only when writing something this card doesn't cover.
+Read a section of `report-rules.md` only when writing something this card doesn't cover. Each rule there is tagged `[staff]` (a course requirement, can cost points) or `[user]` (the user's own convention).
 
 **Sources.** Staff files (theory, briefing, theory-format docx), the instructor's replies, and the user.
 Never the Moodle forum. Rules outrank past reports as templates. Where sources or rules conflict, ask the user (C4).
