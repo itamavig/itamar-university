@@ -504,7 +504,7 @@ def quarter_speeds(balls):
 
 
 # Table 7 values in blue until the user approves the 2 s.f. rounding (2026-12-03); set False then.
-QUARTER_TABLE_REVIEW = True
+QUARTER_TABLE_REVIEW = False
 
 
 def write_quarter_table(balls, path):
