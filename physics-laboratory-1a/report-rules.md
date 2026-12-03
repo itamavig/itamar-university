@@ -38,7 +38,7 @@ Precedence: no fixed order. When two sources conflict (briefing, instructor, M, 
 4d. `[user]` **Edits made on the partner's suggestions are green** (`\partner{…}`), until reviewed (user, 2026-10-30).
 4e. `[user]` Sub-list labels are (א), (ב)…; in running text a sub-item is referenced as parent number + letter, e.g. "תת-מטרה 1ב" (user, 2026-10-30).
 5. `[staff]` (G) Units in text: no brackets — `0.51 MeV`. Units on graph axes and table headers: square brackets — `t [s]`.
-6. `[user]` Lists of numbers in Hebrew text: one math block with commas, no Hebrew joiner like "ו-" before the last item — it splits the block and reads incoherently in RTL (user, 2026-10-28). Symbols or indices are not a list of numbers: "הפריימים $i-1$ ו-$i+1$" keeps its "ו-" (user, 2026-12-03).
+6. `[user]` Lists of numbers in Hebrew text: one math block with commas, no Hebrew joiner like "ו-" before the last item — it splits the block and reads incoherently in RTL (user, 2026-10-28). Applies to lists of three or more. A pair keeps its "ו-", for numbers and symbols alike ("1.8% ו-3.2%", "הפריימים $i-1$ ו-$i+1$"): the comma version read as unreadable (user, 2026-12-03).
 
 ## 3. Formulas (G 6–8, G "which formulas", C, M)
 1. `[staff]` (Moodle, G) Numbered-formula limit per experiment (Moodle). Excludes theory-background formulas (G p.1: "לא כולל הנוסחאות מהרקע התאורטי"; conflict C2 closed 2026-11-22). **Only explicitly written formulas count — citing a D number does not (M 3).**
