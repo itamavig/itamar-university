@@ -16,26 +16,26 @@ Lab done 2026-11-30. Deadline: not checked yet (viscosity's was two weeks after 
   - Prep questions: T pp.2–4, B pp.2–3 (0.1.1–0.1.3, 1.1.1–1.1.3). Not yet known whether any of them belong in the report
 - [ ] 3. Open questions — for the user, or for the instructor in the lab today
   - [ ] 3a. Moodle: numbered-formula limit, page limit, deadline
-  - [ ] 3b. Part 1 second fit: parabolic h–v or linear E_p–E_k? B leaves it to the instructor (1.4.3)
-  - [ ] 3c. Pulleys in the energy balance? B lists I but no pulley radius; T prep question 2 asks for the energy of a rotating body. Including ½·3I·(v/r)² needs the pulley radius, measured today. This is Claude's reasoning, not B's — ask the instructor whether the model includes the pulleys
-  - [ ] 3d. Part 2: how many runs, and what analysis (B gives none)? An N from the instructor gets cited in the procedure
-  - [ ] 3e. Cover details: instructor's full name, partner, group/sub-group/station → report/details.tex (gitignored)
+  - [x] 3b. Part 1 second fit = linear U_g vs E_k, expected slope 1 (lab notes, 5a; B 1.4.3 leaves the choice to the instructor, so no conflict). Which g goes into U_g is still open → 5a Q5
+  - [x] 3c. (2026-12-06) Lab notes: the pulleys' moment of inertia is raised only in the discussion, to explain a mismatch in the first fit; not in the model. No conflict with B. Old question: Pulleys in the energy balance? B lists I but no pulley radius; T prep question 2 asks for the energy of a rotating body. Including ½·3I·(v/r)² needs the pulley radius, measured today. This is Claude's reasoning, not B's — ask the instructor whether the model includes the pulleys
+  - [x] 3d. Part 2 (2026-12-06, lab notes + user): 3 sonar runs; parabolic fit per run → a; μ = (M/M₀ + 1)·a/g with M = cart, M₀ = sled (+ weights?); mean of the 3. One fit in the body, two in an appendix (user: "sounds right"). B gives no N or analysis, so no conflict. Sled material and what 85.83 g includes: from the Excel (todo 6)
+  - [ ] 3e. Cover details. Known 2026-12-06: instructor = שחף רותם; the user did this experiment ALONE (no partner) → the cover needs one student, not two (cover.tex change, at todo 7). Still missing: group/sub-group/station, submission date
 - [ ] 4. Lab-day record list (from B; what the report will need) — tick in the lab
   - Part 0: level checked; picket spacing: how it was measured, the reading(s), ruler resolution; distance between the gates + resolution; 4 runs × 2 speeds with their Capstone fit errors
   - Part 1: cart mass; hanger + weights mass (scale resolution); zero-point reading on the track ruler; per height (≥ 8): pulled-back position reading, 6 speeds + fit errors; pulley radius if 3c says so
   - Part 2: sled material; sled + weights mass; sonar sample rate; number of runs; exported CSV per run; which points were marked as parabolic
   - All parts: Capstone exports (or screenshots of the fit tables); photos of the setup for the system figure
 - [x] 5. Scaffold committed and pushed on main (14ecdff, 2026-11-30)
-- [ ] 5a. Student summary `~/Downloads/ניסוי חיכוך ואנרגיה.pdf` (Google Docs, 4 pp., author שחף רותם), given by the user 2026-12-06. NOT a source until the user says which parts are their group's data / the instructor's words (CLAUDE.md: sources = staff files, instructor, user). Questions:
-  - [ ] Q1. Whose summary? Are the numbers in it this group's measurements (L_mark 12 cm / 12 teeth, gates 80 cm, hanger 123.36 g, cart 519.8 g, zero 84 cm, 4 cm steps × 8 heights, sled 85.83 g, cart 499.409 g)? Are the "הערות על כתיבת הדו״ח" and the instructor question the instructor's words?
-  - [ ] Q2. Two cart masses: 519.8 g (part ב, res 0.01 g) vs 499.409 g (part ג, res 0.001 g). Same cart? Different scale? Does 519.8 include something (fence, holder)?
-  - [ ] Q3. 12 cm over 12 teeth → 1 cm: 12 spacings, or 12 teeth (= 11 spacings → 1.09 cm)?
-  - [ ] Q4. Part ב model: the summary puts μMgh in the energy balance; B goal 1 says friction work is neglected. Which does the instructor want? (answers part of 3c too: summary says pulleys only in the discussion)
-  - [ ] Q5. Second fit (answers 3b?): summary = linear U_g vs E_k, slope 1, U_g computed with g from fit 1. B 1.4.4–1.4.5 = g from EACH fit, compared with 9.81 ± 0.10. Conflict → user decides (C4)
-  - [ ] Q6. Part ג: 3 runs, parabolic fit, μ = (M/M₀ + 1)·a/g, one fit in the body and two in an appendix — instructor's instruction? (answers 3d) Which sled material, how many weights on it (85.83 g = sled + weights?)
-  - [ ] Q7. Raw data: where are the Excel (parts א, ב) and the sonar CSVs (part ג, "sent to the instructor")? Also the 8 pulled-back position readings → todo 6
-  - [ ] Q8. Instructor name and cover details still missing (3e)
-  - Instructor question for the report (if Q1 confirms): "does the flag spacing parameter affect the velocity error, and how?"
+- [ ] 5a. Lab notes `~/Downloads/ניסוי חיכוך ואנרגיה.pdf` (Google Docs, 4 pp.), given by the user 2026-12-06. Written by a member of the user's lab group (not a partner: the user worked alone); שחף רותם, named at the top, is the instructor. Status (user, 2026-12-06): usable where it does not contradict the staff files; where it does, the point becomes a question to שחף (instructor-questions.md), not a choice made from the notes. Answers:
+  - [x] Q1. Group member's notes; שחף = instructor (see above). The numbers are the group's measurements; the user is sending the Excel (todo 6)
+  - [x] Q2. Two different carts: part ב (energy) cart 519.8 g (res 0.01 g); part ג (sled) cart 499.409 g (res 0.001 g)
+  - [x] Q3. 12 black–transparent couples over 12 cm → L_mark = 1 cm. Notes' error: ΔL_mark = √2·δ/(√12·N) = √2·0.1/(√12·12) ≈ 0.0034 cm (two ruler readings, δ = 0.1 cm)
+  - [x] Q4. User: friction is MEASURED in the first part (μ of the cart, B part 0) and NEGLECTED in the energy part. The notes agree: they write mgh = ½(M+m)v² + μMgh, then h = (m/M+1)/(2g(m/M−μ))·v² and note m/M ≫ μ (123.36/519.8 = 0.237 vs μ ≈ 10⁻³). No conflict → no question to שחף
+  - [ ] Q5. Which g goes into U_g = mgh in the U_g–E_k fit? Notes: g from the first fit (h vs v²). Claude's check 2026-12-06 (synthetic data, labtools.odr_fit): with g from fit 1 the slope is 1 BY CONSTRUCTION (0.9999999 on data generated with g = 9.6, any data); with g = 9.81 the slope = 9.81/g_fit1 (1.021 there). The user didn't follow the first phrasing of this question; rephrased in chat. Draft question to שחף in instructor-questions.md, not sent
+  - [x] Q6. 1 fit in the body + 2 in an appendix (user). Sled material / weights: from the Excel
+  - [ ] Q7. Raw data: "coming soon" (user, 2026-12-06) → todo 6
+  - [x] Q8. Instructor = שחף רותם → 3e
+  - Instructor question for the report ("שאלת מדריך" in the notes): does the flag-spacing parameter affect the velocity error, and how? → answered in the report like heat-conduction's (todo 10 or a section of its own, to be decided)
 
 ## Writing the report (each step waits for the user's go)
 - [ ] 6. Raw data into this folder; set `DATA` in the Makefile and `XLSX` in analysis/analysis.py
