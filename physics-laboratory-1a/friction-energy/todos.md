@@ -26,6 +26,16 @@ Lab done 2026-11-30. Deadline: not checked yet (viscosity's was two weeks after 
   - Part 2: sled material; sled + weights mass; sonar sample rate; number of runs; exported CSV per run; which points were marked as parabolic
   - All parts: Capstone exports (or screenshots of the fit tables); photos of the setup for the system figure
 - [x] 5. Scaffold committed and pushed on main (14ecdff, 2026-11-30)
+- [ ] 5a. Student summary `~/Downloads/ניסוי חיכוך ואנרגיה.pdf` (Google Docs, 4 pp., author שחף רותם), given by the user 2026-12-06. NOT a source until the user says which parts are their group's data / the instructor's words (CLAUDE.md: sources = staff files, instructor, user). Questions:
+  - [ ] Q1. Whose summary? Are the numbers in it this group's measurements (L_mark 12 cm / 12 teeth, gates 80 cm, hanger 123.36 g, cart 519.8 g, zero 84 cm, 4 cm steps × 8 heights, sled 85.83 g, cart 499.409 g)? Are the "הערות על כתיבת הדו״ח" and the instructor question the instructor's words?
+  - [ ] Q2. Two cart masses: 519.8 g (part ב, res 0.01 g) vs 499.409 g (part ג, res 0.001 g). Same cart? Different scale? Does 519.8 include something (fence, holder)?
+  - [ ] Q3. 12 cm over 12 teeth → 1 cm: 12 spacings, or 12 teeth (= 11 spacings → 1.09 cm)?
+  - [ ] Q4. Part ב model: the summary puts μMgh in the energy balance; B goal 1 says friction work is neglected. Which does the instructor want? (answers part of 3c too: summary says pulleys only in the discussion)
+  - [ ] Q5. Second fit (answers 3b?): summary = linear U_g vs E_k, slope 1, U_g computed with g from fit 1. B 1.4.4–1.4.5 = g from EACH fit, compared with 9.81 ± 0.10. Conflict → user decides (C4)
+  - [ ] Q6. Part ג: 3 runs, parabolic fit, μ = (M/M₀ + 1)·a/g, one fit in the body and two in an appendix — instructor's instruction? (answers 3d) Which sled material, how many weights on it (85.83 g = sled + weights?)
+  - [ ] Q7. Raw data: where are the Excel (parts א, ב) and the sonar CSVs (part ג, "sent to the instructor")? Also the 8 pulled-back position readings → todo 6
+  - [ ] Q8. Instructor name and cover details still missing (3e)
+  - Instructor question for the report (if Q1 confirms): "does the flag spacing parameter affect the velocity error, and how?"
 
 ## Writing the report (each step waits for the user's go)
 - [ ] 6. Raw data into this folder; set `DATA` in the Makefile and `XLSX` in analysis/analysis.py
