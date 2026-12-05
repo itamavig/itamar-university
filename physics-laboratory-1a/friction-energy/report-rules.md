@@ -15,6 +15,9 @@ Sources (staff, Moodle — copied from ~/Downloads 2026-11-30):
 - Lab notes `ניסוי חיכוך ואנרגיה.pdf` (in ~/Downloads, not copied here): written by a member of the user's lab group, from the instructor שחף רותם's explanations. Usable where they don't contradict T/B/F. Where they do, the point is a question to שחף (instructor-questions.md), not something decided from the notes.
 - The user did this experiment alone: one student on the cover.
 
+## 2a. Instructor rulings (שחף, in the lab, as reported by the user 2026-12-06)
+- U_g in the U_g–E_k fit uses g from the experiment (fit 1, h vs v²), not the literature value. The experimental g is compared with the literature value (9.81 ± 0.10 m/s², B p.5) by Nσ.
+
 ## 3. User decisions (2026-12-06)
 - First part (B part 0): the cart's friction coefficient is measured. Energy part (B part 1): friction work is neglected (m/M ≈ 0.24 ≫ μ ≈ 10⁻³).
 - Two carts: energy part 519.8 g, sled part 499.409 g.

@@ -2,7 +2,7 @@
 
 Drafts. Nothing here is sent until the user says so; the user sends it.
 
-## Draft 1 — 2026-12-06, not sent (todos.md 5a Q5)
+## Draft 1 — 2026-12-06, WITHDRAWN, never sent (todos.md 5a Q5): שחף had already said in the lab to use g from the experiment
 
 שלום שחף,
 
