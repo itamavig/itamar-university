@@ -4,7 +4,7 @@ Rules: [../report-rules.md](../report-rules.md) (general) + [report-rules.md](re
 Lab done 2026-11-30. Deadline: not checked yet (viscosity's was two weeks after the lab → would be 2026-12-14; confirm on Moodle, todo 3a).
 
 ## Setup
-- [x] 0. Folder scaffolded from ../_template/ (2026-11-30). Experiment name and date set in report/details.example.tex. `DATA` in the Makefile is empty until todo 6; `FORMULA_LIMIT` empty until todo 3a
+- [x] 0. Folder scaffolded from ../_template/ (2026-11-30). Experiment name and date set in report/details.example.tex. `DATA` in the Makefile is empty until todo 6; `FORMULA_LIMIT` empty until todo 3a (set to 15 on 2026-12-06)
 - [x] 1. Staff files copied from ~/Downloads (2026-11-30; originals left there): `חיכוך ואנרגיה רקע תאורטי.pdf` (416,907 B, 4 pp.), `חיכוך ואנרגיה תדריך 311225.pdf` (1,562,287 B, 14 pp.), `חיכוך ואנרגיה פורמט רקע תיאורטי.docx` (16,421 B; saved as `theory-background-format.docx`, as in the other experiments). Letters: T = theory PDF, B = briefing, F = format docx
 - [x] 2. Staff files read (2026-11-30)
   - Goals (B p.1): (1) measure the dynamic friction coefficient and neglect the friction work relative to the total energy; (2) test energy conservation and estimate g; (3) measure the dynamic friction coefficient with a friction sled
@@ -15,7 +15,7 @@ Lab done 2026-11-30. Deadline: not checked yet (viscosity's was two weeks after 
   - Part 2 (B p.6): friction sled + at least one weight on it; mass of sled + weights; sonar (cart mode, 50 Hz, zeroed per appendix ה); push the cart toward the sonar, mark the parabolic points, export. "How many measurements?" is left to us. B gives NO analysis instructions for part 2
   - Prep questions: T pp.2–4, B pp.2–3 (0.1.1–0.1.3, 1.1.1–1.1.3). Not yet known whether any of them belong in the report
 - [ ] 3. Open questions — for the user, or for the instructor in the lab today
-  - [ ] 3a. Moodle: numbered-formula limit, page limit, deadline
+  - [ ] 3a. Moodle: page limit 10, formula limit 15 (user, 2026-12-06; Makefile FORMULA_LIMIT = 15). Deadline still unknown
   - [x] 3b. Part 1 second fit = linear U_g vs E_k, expected slope 1 (lab notes, 5a; B 1.4.3 leaves the choice to the instructor, so no conflict). Which g goes into U_g is still open → 5a Q5
   - [x] 3c. (2026-12-06) Lab notes: the pulleys' moment of inertia is raised only in the discussion, to explain a mismatch in the first fit; not in the model. No conflict with B. Old question: Pulleys in the energy balance? B lists I but no pulley radius; T prep question 2 asks for the energy of a rotating body. Including ½·3I·(v/r)² needs the pulley radius, measured today. This is Claude's reasoning, not B's — ask the instructor whether the model includes the pulleys
   - [x] 3d. Part 2 (2026-12-06, lab notes + user): 3 sonar runs; parabolic fit per run → a; μ = (M/M₀ + 1)·a/g with M = cart, M₀ = sled (+ weights?); mean of the 3. One fit in the body, two in an appendix (user: "sounds right"). B gives no N or analysis, so no conflict. Sled material and what the sled mass includes: todo 6a

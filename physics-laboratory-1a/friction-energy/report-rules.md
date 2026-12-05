@@ -9,7 +9,7 @@ Sources (staff, Moodle — copied from ~/Downloads 2026-11-30):
 - Raw data: [friction.xlsx](friction.xlsx) (from the user 2026-12-06). Layout: todos.md, todo 6.
 
 ## 1. Limits
-- Numbered-formula limit: unknown (todos.md, todo 3a).
+- (Moodle, via the user 2026-12-06) At most 10 pages, cover and appendices excluded (root rules 1.1). At most 15 numbered formulas, theory formulas excluded (root rules 3.1).
 
 ## 2. Sources besides the staff files (user, 2026-12-06)
 - Lab notes `ניסוי חיכוך ואנרגיה.pdf` (in ~/Downloads, not copied here): written by a member of the user's lab group, from the instructor שחף רותם's explanations. Usable where they don't contradict T/B/F. Where they do, the point is a question to שחף (instructor-questions.md), not something decided from the notes.

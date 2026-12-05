@@ -4,8 +4,7 @@ include ../common.mk
 .DEFAULT_GOAL := report/main.pdf
 
 # Numbered-formula limit from Moodle (theory formulas excluded, rules 3.1). Checked by $(LINT).
-FORMULA_LIMIT := 
-# ^ unknown yet: todos.md, todo 3a.
+FORMULA_LIMIT := 15
 
 # Raw data as exported in the lab. Escape spaces with a backslash: my\ data.xlsx
 # From the user, 2026-12-06 (todos.md, todo 6).
