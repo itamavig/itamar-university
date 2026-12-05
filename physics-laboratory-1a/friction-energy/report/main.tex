@@ -73,18 +73,188 @@
 \setcounter{page}{1}
 
 \section*{מטרות הניסוי}
-\TODO{מטרות}
+% Staff goals (briefing p.1): (1) "מדידת מקדם החיכוך הדינאמי והזנחת עבודת כוח החיכוך ביחס לאנרגיה הכוללת
+% במערכת", (2) "בדיקת חוק שימור האנרגיה והערכת תאוצת הכובד g", (3) "מדידת מקדם החיכוך הדינאמי עם נגרר חיכוך".
+% Turned into falsifiable goals, one sentence each (general rules §4.1), in the viscosity goals' style
+% (approved 2026-11-22). Goal 1's criterion mu << m/M: lab notes (todos 5a Q4, user 2026-12-06). Goal 3's
+% falsifiable part (constant deceleration) is Claude's: the sled material is unknown, so there is no
+% reference value for mu. Claude's wording, 2026-12-06: blue until approved.
+\added{בניסוי זה נבדוק את חוק שימור האנרגיה במערכת של קרונית ומשקולת, ונמדוד את מקדם החיכוך הקינטי בשתי מערכות:}
+\begin{enumerate}
+  \item \added{נמדוד את מקדם החיכוך הקינטי בין הקרונית למסילה, ונראה שהוא קטן בהרבה מהיחס בין מסת המשקולת למסת הקרונית, כך שניתן להזניח את עבודת כוח החיכוך ביחס לאנרגיה הכוללת במערכת.}
+  \item \added{נבדוק את חוק שימור האנרגיה במעבר מאנרגיה פוטנציאלית כובדית של המשקולת לאנרגיה קינטית של המערכת, נעריך ממנו את תאוצת הכובד, ונראה שהיא תואמת לערך הספרותי בטווח הטעות המקובל.}
+  \item \added{נמדוד את מקדם החיכוך הקינטי בין נגרר חיכוך למסילה, ונראה שתנועת הקרונית עם הנגרר היא בתאוטה קבועה, כפי שצפוי מכוח חיכוך קינטי שגודלו קבוע.}
+\end{enumerate}
 
 \section*{רקע תיאורטי}
-\TODO{רקע תיאורטי}
+% Verbatim from ../theory-background-format.docx (F, the staff's theory-format file), 2026-12-06.
+% Text unchanged except whitespace. Math retyped from the docx's equations, same numbering (1)-(5).
+% The integral W = ∫F·dr is inline and unnumbered in F, kept so. Spelling slips in F (נשמר, אינטרגציה,
+% ניטון) kept verbatim, as in viscosity (user, 2026-11-22: "keep theory as is").
+% F's Δx in (5) is a distance, not an error (rules 3.4b reserve Δ for errors): verbatim staff text, so kept.
+% Later sections name the distance with its own symbol.
+אנרגיה מכנית- אנרגיה מכנית הינו גודל סקאלרי (מתייחס לגודל שנשאר קבוע בכל מערכות הייחוס. למשל אורך של וקטור יישאר קבוע גם אם נסובב את מערכת הייחוס שלנו) מאוד שימושי בפיסיקה, במיוחד במקרים בהם מעניין אותנו הקשר בין מיקום גוף למהירותו ללא תלות בזמן.
+
+אנרגיה קינטית- אנרגיה קינטית של גוף נקודתי $E_k$ תלוי רק במהירות $v$ ובמסתו $m$:
+\begin{equation}\label{eq:Ek}
+E_k = \frac{1}{2}mv^2
+\end{equation}
+אנרגיה פוטנציאלית- אנרגיה פוטנציאלית של גוף תלוי במיקומו בלבד. אנרגיה פוטנציאלית כובדית של גוף בכל מסה $m$ שמרכז מסתו בגובה $h$ מעל נקודת הייחוס:
+\begin{equation}\label{eq:Ep}
+E_p = mgh
+\end{equation}
+כאשר $g$ הינו תאוצת הכובד קרוב לקרקע, ערכו לפי תדריך הניסוי הינו: $g = 9.81 \pm 0.10\U{m/s^2}$.
+
+חיכוך הינו כימות פנומנולוגי של האפקט המאקרוסקופי הכולל הנוצר ע"י הכוחות המיקרוסקופיים שפועלים בין אטומים השייכים לשני משטחים שונים הצמודים אחד ע"י כוח נורמל (מאונך למשטח) $N$. האפקט הכולל מתנהג שונה במצב סטטי (ללא תנועה יחסית בין המשטחים) ובמצב קינטי. בשני המקרים מדובר בכוח שמקביל למשטח בכיוונו.
+
+במצב הסטטי יפעל כוח שכיוונו הפוך לכוח חיצוני ושווה בגודלו (כלומר ימנע התחלה של תנועה) כל עוד הכוח חיצוני קטן מערך מקסימום הפרופורציונלי למקדם החיכוך הסטטי $\mu_s$ ולכוח הנורמל $N$.
+\begin{equation}\label{eq:fs}
+f_{max} = \mu_s N
+\end{equation}
+במקרה של תנועה יחסית בין המשטחים נקבל כוח הקבוע בגודלו שפרופורציונלי למקדם החיכוך הקינטי $\mu_k$ ולכוח הנורמל $N$.
+\begin{equation}\label{eq:fk}
+f = \mu_k N
+\end{equation}
+תוצאה ישירה של חוקי ניוטון הינה שללא כוחות חיצוניים האנרגיה המכנית הכוללת נשמר. בנוכחות כוח חיצוני $\vec{F}$ נהוג לכנות את השינוי הכולל באנרגיה של המערכת כתוצאה מהכוח החיצוני "עבודה" ולסמנה $W$. אינטרגציה על חוק ניטון השני נותן את הביטוי עבודה: $W = \int \vec{F} \cdot d\vec{r}$
+
+במקרה שבו הכוח הוא קבוע לאורך המסלול, והוא פועל במקביל לכיוון התנועה, נקבל:
+\begin{equation}\label{eq:W}
+W = F\Delta x
+\end{equation}
+כאשר $|F|$ הוא גודל הכוח $F$ ו-$\Delta x$ הינו מרחק ההתקדמות.
 
 \section*{מהלך הניסוי}
+% Two components (guide p. 2-3): the system (description, equipment list with every instrument's
+% resolution, schematic figure numbered like the list) and the procedure (reproducible from this
+% section alone). Sources: briefing B (equipment p.1, stages pp.2-6, appendices), the data file
+% friction.xlsx (positions, masses, resolutions, repetitions, sonar time step), the user's answers
+% 2026-12-06 (todos.md 5a, 6a). The lab notes' numbers are another station's and are not used.
+% Everything here is Claude's wording: blue until the user approves (written 2026-12-06).
+% Part letters א/ב/ג follow the data file and the lab notes; B numbers the same parts 0/1/2.
 \subsection*{מערכת הניסוי}
-\TODO{מערכת הניסוי}
+\added{מערכת הניסוי מתוארת באיור~\ref{fig:system}. קרונית נעה על מסילת אלומיניום אופקית שלאורכה סרגל מיקום מובנה. על הקרונית של חלקים א׳ ו-ב׳ מותקנת גדר אופטית: לוח שקוף שעליו פסים שחורים במרווחים שווים. השער האופטי שולח קרן אור אל גלאי, והגדר עוברת ביניהם. בכל פעם שפס שחור חוצה את הקרן, תוכנת \textenglish{Capstone} רושמת את הזמן, ומהמרווח הידוע בין הפסים היא מחשבת את מיקום הקרונית כתלות בזמן.}
+
+\added{בחלק א׳ הקרונית נעה בחופשיות דרך שני שערים אופטיים. בחלק ב׳ הקרונית מחוברת בחוט לא אלסטי, דרך שלוש גלגלות שעל מגדל העברת האנרגיה שבקצה המסילה, למנשא ועליו משקולות, התלוי לצד המגדל מעל השולחן. משקולת היורדת לשולחן מאיצה את הקרונית, ומהירות הקרונית נמדדת בשער אופטי אחד. בחלק ג׳ השערים והמגדל מוסרים מהמסילה, לקרונית אחרת מחובר נגרר חיכוך, ומיקום הקרונית נמדד בסונאר (חיישן תנועה אולטרה-סוני) המוצב בקצה המסילה.}
+
 \subsection*{רשימת ציוד}
-\TODO{רשימת ציוד}
+% Numbers match the labels in figure 1. Resolutions: friction.xlsx (fence ruler 1 mm; velocities 0.0001 m/s;
+% masses: last decimal shown, user's rule 2026-12-06, 0.01 g part ב and 0.001 g part ג); track ruler 1 mm (user,
+% 2026-12-06, todo 6a); sonar: positions to 0.01 m and 0.05 s steps in the part c sheet (the same last-decimal rule).
+% Pulley inertia: B p.1. Not listed: the sled weights and their holder (B item 4), unused (user, 2026-12-06).
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+  \item \added{מסילת אלומיניום באורך $222\U{cm}$ עם סרגל מיקום מובנה, ברזולוציה של $1\U{mm}$.}
+  \item \added{קרונית עם גדר אופטית (\textenglish{picket fence}), לחלקים א׳ ו-ב׳.} \TODO{אותה קרונית בחלקים א׳ ו-ב׳?}
+  \item \added{קרונית נוספת, לחלק ג׳.}
+  \item \added{מנשא ועליו משקולות.}
+  \item \added{שני שערים אופטיים על מעמדים. המהירות המתקבלת מהם בתוכנת \textenglish{Capstone} ברזולוציה של $0.0001\U{m/s}$.}
+  \item \added{מגדל העברת אנרגיה ועליו שלוש גלגלות, שלכל אחת מהן מומנט התמד $I = 1.8\cdot10^{-6}\U{kg\cdot m^2}$.\footnote{תדריך הניסוי, עמ׳ 1.}}
+  \item \added{חוט לא אלסטי.}
+  \item \added{מעצור לקרונית.}
+  \item \added{פלס.}
+  \item \added{נגרר חיכוך.}
+  \item \added{מאזניים אלקטרוניים: ברזולוציה של $0.01\U{g}$ בחלק ב׳, וברזולוציה של $0.001\U{g}$ בחלק ג׳.}
+  \item \added{סונאר (חיישן תנועה אולטרה-סוני), המודד את מיקום הקרונית ברזולוציה של $0.01\U{m}$ כל $0.05\U{s}$.}
+  \item \added{סרגל, ברזולוציה של $1\U{mm}$, למדידת המרווח בין פסי הגדר האופטית.} \TODO{סרגל נפרד, או סרגל המסילה?}
+  \item \added{מחשב עם תוכנת \textenglish{Capstone}, שאליו מחוברים השערים האופטיים והסונאר.}
+\end{enumerate}
+
+% Schematic, Claude's drawing after the briefing's photo (B p.5, part 2 setup). Side views, not to scale.
+% Top: parts א/ב (both gates drawn: part א uses two, part ב one). Bottom: part ג. LTR blocks: under RTL
+% the x axis is mirrored.
+\newcommand{\eqlabel}[3]{\node[draw, circle, fill=white, inner sep=1pt, font=\scriptsize] at (#1,#2) {#3};}
+\begin{figure}[H]
+  \centering
+  \begin{otherlanguage}{english}
+  \begin{tikzpicture}[x=1cm, y=1cm]
+    % table and track
+    \draw[gray] (0,0.6) -- (12.4,0.6);
+    \fill[gray!25] (0.4,0.6) rectangle (10.6,0.85); \draw (0.4,0.6) rectangle (10.6,0.85);
+    \foreach \t in {0.8,1.6,...,10.4} \draw (\t,0.85) -- (\t,0.75);
+    % stopper
+    \fill[black!60] (0.45,0.85) rectangle (0.65,1.25);
+    % cart with picket fence
+    \fill[blue!15] (2.0,0.95) rectangle (3.3,1.35); \draw (2.0,0.95) rectangle (3.3,1.35);
+    \fill (2.25,0.9) circle (0.06); \fill (3.05,0.9) circle (0.06);
+    \draw (2.3,1.35) rectangle (3.0,2.0);
+    \foreach \s in {2.35,2.5,...,2.95} \fill[black] (\s,1.45) rectangle (\s+0.06,1.95);
+    % two photogates (part א: both, part ב: one)
+    \foreach \g in {5.0,7.6} {
+      \draw[thick] (\g-0.35,0.85) -- (\g-0.35,2.4) -- (\g+0.35,2.4) -- (\g+0.35,0.85);
+      \draw[red, dashed] (\g-0.35,1.7) -- (\g+0.35,1.7); }
+    % tower with three pulleys, string, hanger
+    \fill[gray!50] (10.0,0.6) rectangle (10.2,4.2);
+    \draw (9.85,1.15) circle (0.12); \draw (10.1,4.0) circle (0.15); \draw (10.75,4.0) circle (0.15);
+    \draw[brown, thick] (3.3,1.15) -- (9.85,1.15) -- (9.95,1.15);
+    \draw[brown, thick] (9.97,1.2) -- (9.97,4.0);
+    \draw[brown, thick] (10.1,4.15) -- (10.75,4.15);
+    \draw[brown, thick] (10.9,4.0) -- (10.9,2.3);
+    \fill[black!70] (10.7,1.9) rectangle (11.1,2.3);
+    \draw[<->] (11.4,0.6) -- (11.4,1.9); \node[right, font=\scriptsize] at (11.4,1.25) {$h$};
+    \draw[->, thick] (3.4,1.55) -- (4.1,1.55); \node[above, font=\scriptsize] at (3.75,1.55) {$v$};
+    % labels (numbers = equipment list)
+    \eqlabel{1.5}{0.3}{1} \eqlabel{2.65}{2.35}{2} \eqlabel{10.9}{1.6}{4} \eqlabel{5.0}{2.75}{5} \eqlabel{7.6}{2.75}{5}
+    \eqlabel{10.4}{4.5}{6} \eqlabel{6.4}{1.45}{7} \eqlabel{0.55}{1.6}{8}
+  \end{tikzpicture}
+
+  \vspace{0.4cm}
+  \begin{tikzpicture}[x=1cm, y=1cm]
+    \draw[gray] (0,0.6) -- (12.4,0.6);
+    \fill[gray!25] (0.4,0.6) rectangle (10.6,0.85); \draw (0.4,0.6) rectangle (10.6,0.85);
+    \foreach \t in {0.8,1.6,...,10.4} \draw (\t,0.85) -- (\t,0.75);
+    % sonar at the end of the track
+    \fill[gray!70] (0.45,0.85) rectangle (1.05,1.65); \draw (1.05,1.0) -- (1.05,1.5);
+    \draw[gray, dashed] (1.05,1.25) -- (4.6,1.25);
+    % cart and sled
+    \fill[green!15] (4.6,0.95) rectangle (5.9,1.35); \draw (4.6,0.95) rectangle (5.9,1.35);
+    \fill (4.85,0.9) circle (0.06); \fill (5.65,0.9) circle (0.06);
+    \draw[thick] (5.9,1.1) -- (6.4,1.1);
+    \fill[orange!40] (6.4,0.85) rectangle (7.5,1.2); \draw (6.4,0.85) rectangle (7.5,1.2);
+    \draw[->, thick] (4.5,1.6) -- (3.8,1.6); \node[above, font=\scriptsize] at (4.15,1.6) {$v$};
+    \eqlabel{1.5}{0.3}{1} \eqlabel{5.25}{1.75}{3} \eqlabel{6.95}{1.6}{10} \eqlabel{0.75}{2.05}{12}
+  \end{tikzpicture}
+  \end{otherlanguage}
+  \caption{\added{תרשים סכמטי של מערכת הניסוי, מבט מהצד (לא בקנה מידה). למעלה, חלקים א׳ ו-ב׳: הקרונית עם הגדר האופטית על המסילה, השערים האופטיים (בחלק א׳ שניים, בחלק ב׳ אחד), והחוט העובר דרך הגלגלות שעל המגדל אל המנשא, המורם לגובה $h$ מעל השולחן. למטה, חלק ג׳: הקרונית עם נגרר החיכוך נעה לעבר הסונאר. המספור תואם לרשימת הציוד.}}
+  \label{fig:system}
+\end{figure}
+
 \subsection*{שלבי הניסוי}
-\TODO{שלבי הניסוי}
+\subsubsection*{\added{חלק א׳ -- מדידת מקדם החיכוך בין הקרונית למסילה}}
+% Steps 1-3 and 5-6 follow B pp.2-3 (part 0); values from the "parts a,b" sheet. Step 2's "top row" is B's
+% instruction (B p.2), the 120 mm over 12 couples is the user's (todos 5a Q3, sheet A2). Gate distance reason:
+% Claude's, in line with the lab notes' advice to set the gates far apart.
+\begin{enumerate}
+  \item \added{המסילה פולסה באמצעות הפלס, כך ששיפוע המסילה לא ישנה את מהירות הקרונית.}
+  \item \added{המרווח בין פסי הגדר האופטית נמדד בסרגל על פני 12 זוגות של פס שחור ופס שקוף בשורת הפסים העליונה, ונמצא $120\U{mm}$, כלומר מרווח של $1\U{cm}$ בין פס לפס. מדידה של 12 מרווחים יחד, במקום מרווח בודד, מקטינה פי 12 את השגיאה במרווח הנובעת מרזולוציית הסרגל.}
+  \item \added{המרווח הוזן לתוכנת \textenglish{Capstone} כמרווח השנתות (\textenglish{flag spacing}) של שני השערים האופטיים.}
+  \item \added{שני השערים הוצבו על המסילה במיקומים $50\U{cm}$ ו-$170\U{cm}$ לפי סרגל המסילה, כלומר במרחק $120\U{cm}$ זה מזה. מרחק גדול בין השערים מגדיל את ההפרש בין מהירויות הקרונית בשני השערים, שממנו מחושב מקדם החיכוך.}
+  \item \added{הקרונית נדחפה ביד ועברה דרך שני השערים. לכל שער רשמה תוכנת \textenglish{Capstone} את מיקום הקרונית כתלות בזמן, ובתוכנה בוצעה לכל שער התאמה לינארית, ששיפועה ושגיאתו הם מהירות הקרונית בשער ושגיאתה.}
+  \item \added{המדידה בוצעה 4 פעמים, במהירויות התחלתיות שונות.\footnote{תדריך הניסוי, עמ׳ 3.}}
+\end{enumerate}
+
+\subsubsection*{\added{חלק ב׳ -- שימור אנרגיה במעבר מאנרגיה פוטנציאלית לאנרגיה קינטית}}
+% B pp.3-4 (part 1); values from the "parts a,b" sheet (E35 zero, rows 37-91). h = distance pulled back
+% (B p.4, 1.3.1). Release positions in order as in the sheet (67 cm last).
+\begin{enumerate}
+  \item \added{מסת המנשא עם המשקולות ומסת הקרונית נמדדו במאזניים, כל אחת 4 פעמים.} \TODO{מדוע 4 פעמים?}
+  \item \added{הקרונית חוברה בחוט, דרך שלוש הגלגלות שעל המגדל, למנשא שעליו המשקולות.}
+  \item \added{מיקום האפס נקבע כך: הקרונית נמשכה לאחור עד שהחוט נמתח, כשהמנשא עדיין מונח על השולחן. מיקום הקרונית בנקודה זו לפי סרגל המסילה הוא $79.6\U{cm}$.}
+  \item \added{הקרונית נמשכה לאחור ממיקום האפס ונעצרה ביד במיקום השחרור. מאחר שהחוט אינו אלסטי, המנשא התרומם מעל השולחן לגובה $h$ השווה למרחק בין מיקום האפס למיקום השחרור.}
+  \item \added{השער האופטי הוצב} \TODO{היכן הוצב השער?}\added{. הקרונית שוחררה ממנוחה, המנשא ירד לשולחן, והקרונית עברה דרך השער. מהירות הקרונית בשער ושגיאתה התקבלו מהתאמה לינארית בתוכנת \textenglish{Capstone}, כמו בחלק א׳.}
+  \item \added{אחרי כל מעבר הקרונית נתפסה והוחזרה למקומה בלי לעבור שוב דרך השער, כדי שלא תירשם מדידה נוספת, ושוחררה שוב מאותו מיקום. מכל מיקום שחרור בוצעו 6 מעברים.\footnote{תדריך הניסוי, עמ׳ 4.}}
+  \item \added{המדידה בוצעה מ-8 מיקומי שחרור,\footnote{תדריך הניסוי, עמ׳ 4.} לפי הסדר $75, 70, 65, 60, 55, 50, 45\U{cm}$ על סרגל המסילה, ולבסוף מ-$67\U{cm}$.} \TODO{מדוע מרווחים של 5 ס״מ, ומדוע נוסף מיקום 67 ס״מ בסוף?}
+\end{enumerate}
+
+\subsubsection*{\added{חלק ג׳ -- מדידת מקדם החיכוך בין נגרר החיכוך למסילה}}
+% B p.6 (part 2) and appendix ה; values from A95-A96 and the "part c" sheet. The sonar was set up and run by the
+% instructor (user, 2026-12-06); 20 Hz vs B's 50 Hz is a question to him (instructor-questions.md, draft 2).
+% No weights on the sled (user, 2026-12-06), unlike B 2.1.1. N = 3: source still open.
+\begin{enumerate}
+  \item \added{השערים האופטיים והמגדל הוסרו מהמסילה, והסונאר הוצב בקצה המסילה. הסונאר הוגדר והופעל על ידי מדריך הניסוי, ומדד את מיקום הקרונית כל $0.05\U{s}$.}
+  \item \added{מסת הקרונית ומסת נגרר החיכוך נמדדו במאזניים, כל אחת פעם אחת.}
+  \item \added{נגרר החיכוך חובר לקרונית, ללא משקולות נוספות.}
+  \item \added{הקרונית נדחפה ביד לעבר הסונאר ושוחררה, ונעה עם הנגרר עד שנעצרה. הסונאר רשם את מיקום הקרונית כתלות בזמן לאורך כל התנועה.}
+  \item \added{המדידה בוצעה 3 פעמים, ונתוני המיקום כתלות בזמן יוצאו מתוכנת \textenglish{Capstone} לקובץ \textenglish{Excel}.} \TODO{מקור למספר המדידות 3}
+\end{enumerate}
 
 \section*{תכנון עיבוד התוצאות}
 \TODO{תכנון עיבוד התוצאות}
