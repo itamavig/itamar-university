@@ -17,9 +17,13 @@ Sources (staff, Moodle — copied from ~/Downloads 2026-11-30):
 
 ## 2a. Instructor rulings (שחף, in the lab, as reported by the user 2026-12-06)
 - U_g in the U_g–E_k fit uses g from the experiment (fit 1, h vs v²), not the literature value. The experimental g is compared with the literature value (9.81 ± 0.10 m/s², B p.5) by Nσ.
+- Cart friction coefficient μ ≈ 0.0075 (about 7× B's "order of 10⁻³", B p.3 0.3): approved by שחף in the lab (user, 2026-12-06).
 
 ## 3. User decisions (2026-12-06)
 - First part (B part 0): the cart's friction coefficient is measured. Energy part (B part 1): friction work is neglected (m/M = 123.17/529.36 ≈ 0.23 ≫ μ).
 - Two carts (user). Masses from friction.xlsx: energy part 529.36 g (4 readings), sled part 500.931 g; sled 95.465 g. The lab notes' numbers (519.8 / 499.409 / 85.83 g, 80 cm, 84 cm …) are not this data: the Excel is the user's (user, 2026-12-06). Never take a number from the notes.
 - Picket-fence spacing L_mark = 1 cm: 12 black–transparent couples over 12 cm.
 - Sled part: one parabolic fit in the body, the other two in an appendix.
+- Height error: 3 mm, the user's estimate for a hand-held release (ruler res 1 mm). The report states it as the user's estimate, with the reason.
+- Mass resolution = the last decimal shown in the Excel (part ב 0.01 g, part ג 0.001 g).
+- Part ג: cart + sled only, no weights on the sled (B 2.1.1 asks for at least one).

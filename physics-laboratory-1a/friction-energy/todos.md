@@ -37,16 +37,19 @@ Lab done 2026-11-30. Deadline: not checked yet (viscosity's was two weeks after 
   - [x] Q8. Instructor = שחף רותם → 3e
   - Instructor question for the report ("שאלת מדריך" in the notes): does the flag-spacing parameter affect the velocity error, and how? → answered in the report like heat-conduction's (todo 10 or a section of its own, to be decided)
 
+## Notes for the discussion (picked up at todo 10)
+- [ ] D1. The cart is magnetic (user, 2026-12-06): the electronic scale may have been affected, so the cart masses may carry an error beyond the scale's resolution. Which results this reaches: g (energy part, via M) and μ (sled part, via M/M₀)
+
 ## Writing the report (each step waits for the user's go)
 - [x] 6. (2026-12-06) `friction.xlsx` (16,648 B, from the user) in this folder; `DATA` in the Makefile and `XLSX` in analysis/analysis.py set. `make FORMULA_LIMIT=99` reruns analysis.py when the xlsx changes and builds (nothing reads the data yet). Layout:
   - Sheet "parts a,b": A2 picket fence 120 mm over 12 fences, ruler res 1 mm. Gates at 50 and 170 cm (res 1 cm) → 120 cm apart. Rows 12–15: 4 runs × (gate 1 v, fit error, res 0.0001; gate 2 v, error, res) in m/s. Rows 22–25: hanger mass 4 readings (123.25, 122.93, 123.28, 123.23 g; res 0.01). Rows 29–32: cart 4 readings (529.36 ×3, 529.35 g). E35: zero location 79.6 cm. Rows 37–91: 8 blocks of 6 (location cm, "resolution (mm)" 3, v, error, res 0.0001) at 75, 70, 65, 60, 55, 50, 45, 67 cm → h = 4.6 … 34.6 cm (67 measured last). A95 part-c cart 500.931 g, A96 "draggy mass" 95.465 g
   - Sheet "part c": 3 sonar runs, time (s) + position (m), 0.05 s steps (20 Hz, not B's 50 Hz), positions to 0.01 m; full recordings (rest–motion–rest), so a fit region must be chosen per run. Run 1 has a glitch at t = 0.05 s (0.83 m among 1.38–1.42), outside the motion
-  - Quick look, not analysis: part-a μ per run = (v₁² − v₂²)/(2gL) with L = 1.20 m: 0.0073, 0.0077, 0.0077, 0.0076 — about 7× B's "order of 10⁻³" (B p.3 0.3 says then check the calculation, the string on the pulleys and the fence setting)
+  - Quick look, not analysis: part-a μ per run = (v₁² − v₂²)/(2gL) with L = 1.20 m: 0.0073, 0.0077, 0.0077, 0.0076 — about 7× B's "order of 10⁻³" (B p.3 0.3 says then check the calculation, the string on the pulleys and the fence setting). User 2026-12-06: שחף approved these values in the lab
 - [ ] 6a. Questions from the Excel (2026-12-06), for the user:
   - [x] (user 2026-12-06: "Excel is mine" — the Excel is the user's data, the notes' numbers are not used) Every measured number differs from the lab notes (gates 120 vs 80 cm, hanger 123.17 vs 123.36 g, cart 529.36 vs 519.8 g, zero 79.6 vs 84 cm, 5 vs 4 cm steps, part-c cart 500.931 vs 499.409 g, sled 95.465 vs 85.83 g). So the notes' numbers are another station's, and the Excel is the user's? report-rules §3 masses taken from the Excel
-  - [ ] Height "resolution (mm) 3": what is the 3 mm (ruler res is 1 mm)? And the zero reading 79.6 cm: its error?
-  - [ ] Part c: scale resolution for 500.931 / 95.465 g? Sled material, and is 95.465 g sled + weights?
-  - [ ] Part c: sample rate was 20 Hz (B appendix ה says 50 Hz) — known / intended?
+  - [x] Height "resolution (mm) 3" (user 2026-12-06): the cart was released by hand and could not be held steady to 1 mm; 3 mm is the user's estimate of the hand's resolution, ruler included. It is the user's own estimate, not a booklet value → the report must say so and why. [ ] Still open: the zero reading 79.6 cm — same 3 mm, or the ruler's 1 mm?
+  - [x] Part c scale resolution = the last decimal shown (user rule: read the resolution off the number of decimals) → 0.001 g for 500.931 and 95.465 g. No weights on the sled: just the cart and the sled (user) — B p.6 2.1.1 says to add at least one weight, so the procedure says what was actually done. [ ] Sled material still unknown (B: each sled is a different material) — needed only if the system description names it
+  - [x] 20 Hz vs B's 50 Hz: שחף operated the sonar → question to him (instructor-questions.md, draft 2, not sent)
 - [ ] 7. Draft goals, theory (copy of F), system, equipment, stages (blue)
 - [ ] 8. Analysis plan
   - [ ] 8a. Before writing the U_g–E_k fit into the plan: ask שחף about the slope coming out 1 by construction when U_g uses g from fit 1 (5a Q5). Draft the question in instructor-questions.md; the user sends it
