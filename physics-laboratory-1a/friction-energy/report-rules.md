@@ -6,7 +6,7 @@ Sources (staff, Moodle — copied from ~/Downloads 2026-11-30):
 - T = [חיכוך ואנרגיה רקע תאורטי.pdf](חיכוך%20ואנרגיה%20רקע%20תאורטי.pdf) — staff theory background (תשע"ד, 4 pp.)
 - B = [חיכוך ואנרגיה תדריך 311225.pdf](חיכוך%20ואנרגיה%20תדריך%20311225.pdf) — briefing (dated 31/12/2025, 14 pp.)
 - F = [theory-background-format.docx](theory-background-format.docx) — theory section to copy into the report (formulas (1)–(5))
-- Raw data: none yet (lab on 2026-11-30).
+- Raw data: [friction.xlsx](friction.xlsx) (from the user 2026-12-06). Layout: todos.md, todo 6.
 
 ## 1. Limits
 - Numbered-formula limit: unknown (todos.md, todo 3a).
@@ -19,7 +19,7 @@ Sources (staff, Moodle — copied from ~/Downloads 2026-11-30):
 - U_g in the U_g–E_k fit uses g from the experiment (fit 1, h vs v²), not the literature value. The experimental g is compared with the literature value (9.81 ± 0.10 m/s², B p.5) by Nσ.
 
 ## 3. User decisions (2026-12-06)
-- First part (B part 0): the cart's friction coefficient is measured. Energy part (B part 1): friction work is neglected (m/M ≈ 0.24 ≫ μ ≈ 10⁻³).
-- Two carts: energy part 519.8 g, sled part 499.409 g.
+- First part (B part 0): the cart's friction coefficient is measured. Energy part (B part 1): friction work is neglected (m/M = 123.17/529.36 ≈ 0.23 ≫ μ).
+- Two carts (user). Masses from friction.xlsx: energy part 529.36 g (4 readings), sled part 500.931 g; sled 95.465 g. The lab notes' 519.8 / 499.409 / 85.83 g are not this data (todos 6a, pending the user's confirmation).
 - Picket-fence spacing L_mark = 1 cm: 12 black–transparent couples over 12 cm.
 - Sled part: one parabolic fit in the body, the other two in an appendix.

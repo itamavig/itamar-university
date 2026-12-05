@@ -16,7 +16,7 @@ from labtools.rounding import round_2sf, tex_number, tex_pm, tex_rel, write_numb
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-XLSX = ROOT / "measurements.xlsx"  # raw data as exported in the lab (same file as DATA in ../Makefile)
+XLSX = ROOT / "friction.xlsx"  # raw data as exported in the lab (same file as DATA in ../Makefile)
 REPORT = ROOT / "report"
 FIGURES = REPORT / "figures"
 

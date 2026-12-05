@@ -18,7 +18,7 @@ Lab done 2026-11-30. Deadline: not checked yet (viscosity's was two weeks after 
   - [ ] 3a. Moodle: numbered-formula limit, page limit, deadline
   - [x] 3b. Part 1 second fit = linear U_g vs E_k, expected slope 1 (lab notes, 5a; B 1.4.3 leaves the choice to the instructor, so no conflict). Which g goes into U_g is still open → 5a Q5
   - [x] 3c. (2026-12-06) Lab notes: the pulleys' moment of inertia is raised only in the discussion, to explain a mismatch in the first fit; not in the model. No conflict with B. Old question: Pulleys in the energy balance? B lists I but no pulley radius; T prep question 2 asks for the energy of a rotating body. Including ½·3I·(v/r)² needs the pulley radius, measured today. This is Claude's reasoning, not B's — ask the instructor whether the model includes the pulleys
-  - [x] 3d. Part 2 (2026-12-06, lab notes + user): 3 sonar runs; parabolic fit per run → a; μ = (M/M₀ + 1)·a/g with M = cart, M₀ = sled (+ weights?); mean of the 3. One fit in the body, two in an appendix (user: "sounds right"). B gives no N or analysis, so no conflict. Sled material and what 85.83 g includes: from the Excel (todo 6)
+  - [x] 3d. Part 2 (2026-12-06, lab notes + user): 3 sonar runs; parabolic fit per run → a; μ = (M/M₀ + 1)·a/g with M = cart, M₀ = sled (+ weights?); mean of the 3. One fit in the body, two in an appendix (user: "sounds right"). B gives no N or analysis, so no conflict. Sled material and what the sled mass includes: todo 6a
   - [ ] 3e. Cover details. Known 2026-12-06: instructor = שחף רותם; the user did this experiment ALONE (no partner) → the cover needs one student, not two (cover.tex change, at todo 7). Still missing: group/sub-group/station, submission date
 - [ ] 4. Lab-day record list (from B; what the report will need) — tick in the lab
   - Part 0: level checked; picket spacing: how it was measured, the reading(s), ruler resolution; distance between the gates + resolution; 4 runs × 2 speeds with their Capstone fit errors
@@ -27,7 +27,7 @@ Lab done 2026-11-30. Deadline: not checked yet (viscosity's was two weeks after 
   - All parts: Capstone exports (or screenshots of the fit tables); photos of the setup for the system figure
 - [x] 5. Scaffold committed and pushed on main (14ecdff, 2026-11-30)
 - [ ] 5a. Lab notes `~/Downloads/ניסוי חיכוך ואנרגיה.pdf` (Google Docs, 4 pp.), given by the user 2026-12-06. Written by a member of the user's lab group (not a partner: the user worked alone); שחף רותם, named at the top, is the instructor. Status (user, 2026-12-06): usable where it does not contradict the staff files; where it does, the point becomes a question to שחף (instructor-questions.md), not a choice made from the notes. Answers:
-  - [x] Q1. Group member's notes; שחף = instructor (see above). The numbers are the group's measurements; the user is sending the Excel (todo 6)
+  - [x] Q1. Group member's notes; שחף = instructor (see above). Correction 2026-12-06: the notes' numbers do NOT match the user's Excel (todo 6a), so they are not used; the data is friction.xlsx
   - [x] Q2. Two different carts: part ב (energy) cart 519.8 g (res 0.01 g); part ג (sled) cart 499.409 g (res 0.001 g)
   - [x] Q3. 12 black–transparent couples over 12 cm → L_mark = 1 cm. Notes' error: ΔL_mark = √2·δ/(√12·N) = √2·0.1/(√12·12) ≈ 0.0034 cm (two ruler readings, δ = 0.1 cm)
   - [x] Q4. User: friction is MEASURED in the first part (μ of the cart, B part 0) and NEGLECTED in the energy part. The notes agree: they write mgh = ½(M+m)v² + μMgh, then h = (m/M+1)/(2g(m/M−μ))·v² and note m/M ≫ μ (123.36/519.8 = 0.237 vs μ ≈ 10⁻³). No conflict → no question to שחף
@@ -38,7 +38,15 @@ Lab done 2026-11-30. Deadline: not checked yet (viscosity's was two weeks after 
   - Instructor question for the report ("שאלת מדריך" in the notes): does the flag-spacing parameter affect the velocity error, and how? → answered in the report like heat-conduction's (todo 10 or a section of its own, to be decided)
 
 ## Writing the report (each step waits for the user's go)
-- [ ] 6. Raw data into this folder; set `DATA` in the Makefile and `XLSX` in analysis/analysis.py
+- [x] 6. (2026-12-06) `friction.xlsx` (16,648 B, from the user) in this folder; `DATA` in the Makefile and `XLSX` in analysis/analysis.py set. `make FORMULA_LIMIT=99` reruns analysis.py when the xlsx changes and builds (nothing reads the data yet). Layout:
+  - Sheet "parts a,b": A2 picket fence 120 mm over 12 fences, ruler res 1 mm. Gates at 50 and 170 cm (res 1 cm) → 120 cm apart. Rows 12–15: 4 runs × (gate 1 v, fit error, res 0.0001; gate 2 v, error, res) in m/s. Rows 22–25: hanger mass 4 readings (123.25, 122.93, 123.28, 123.23 g; res 0.01). Rows 29–32: cart 4 readings (529.36 ×3, 529.35 g). E35: zero location 79.6 cm. Rows 37–91: 8 blocks of 6 (location cm, "resolution (mm)" 3, v, error, res 0.0001) at 75, 70, 65, 60, 55, 50, 45, 67 cm → h = 4.6 … 34.6 cm (67 measured last). A95 part-c cart 500.931 g, A96 "draggy mass" 95.465 g
+  - Sheet "part c": 3 sonar runs, time (s) + position (m), 0.05 s steps (20 Hz, not B's 50 Hz), positions to 0.01 m; full recordings (rest–motion–rest), so a fit region must be chosen per run. Run 1 has a glitch at t = 0.05 s (0.83 m among 1.38–1.42), outside the motion
+  - Quick look, not analysis: part-a μ per run = (v₁² − v₂²)/(2gL) with L = 1.20 m: 0.0073, 0.0077, 0.0077, 0.0076 — about 7× B's "order of 10⁻³" (B p.3 0.3 says then check the calculation, the string on the pulleys and the fence setting)
+- [ ] 6a. Questions from the Excel (2026-12-06), for the user:
+  - [ ] Every measured number differs from the lab notes (gates 120 vs 80 cm, hanger 123.17 vs 123.36 g, cart 529.36 vs 519.8 g, zero 79.6 vs 84 cm, 5 vs 4 cm steps, part-c cart 500.931 vs 499.409 g, sled 95.465 vs 85.83 g). So the notes' numbers are another station's, and the Excel is the user's? report-rules §3 masses corrected to the Excel, pending this
+  - [ ] Height "resolution (mm) 3": what is the 3 mm (ruler res is 1 mm)? And the zero reading 79.6 cm: its error?
+  - [ ] Part c: scale resolution for 500.931 / 95.465 g? Sled material, and is 95.465 g sled + weights?
+  - [ ] Part c: sample rate was 20 Hz (B appendix ה says 50 Hz) — known / intended?
 - [ ] 7. Draft goals, theory (copy of F), system, equipment, stages (blue)
 - [ ] 8. Analysis plan
   - [ ] 8a. Before writing the U_g–E_k fit into the plan: ask שחף about the slope coming out 1 by construction when U_g uses g from fit 1 (5a Q5). Draft the question in instructor-questions.md; the user sends it

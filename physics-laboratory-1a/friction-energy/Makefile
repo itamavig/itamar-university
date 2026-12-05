@@ -8,8 +8,8 @@ FORMULA_LIMIT :=
 # ^ unknown yet: todos.md, todo 3a.
 
 # Raw data as exported in the lab. Escape spaces with a backslash: my\ data.xlsx
-# Empty until the lab data is in the folder (todos.md, todo 6).
-DATA :=
+# From the user, 2026-12-06 (todos.md, todo 6).
+DATA := friction.xlsx
 
 report/main.pdf: report/numbers.tex report/*.tex
 	cd $(LAB_ROOT) && $(LINT)
