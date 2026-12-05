@@ -24,6 +24,6 @@ Sources (staff, Moodle — copied from ~/Downloads 2026-11-30):
 - Two carts (user). Masses from friction.xlsx: energy part 529.36 g (4 readings), sled part 500.931 g; sled 95.465 g. The lab notes' numbers (519.8 / 499.409 / 85.83 g, 80 cm, 84 cm …) are not this data: the Excel is the user's (user, 2026-12-06). Never take a number from the notes.
 - Picket-fence spacing L_mark = 1 cm: 12 black–transparent couples over 12 cm.
 - Sled part: one parabolic fit in the body, the other two in an appendix.
-- Height error: 3 mm, the user's estimate for a hand-held release (ruler res 1 mm). The report states it as the user's estimate, with the reason.
+- Height error: 3 mm on both the zero reading (79.6 cm) and each release position, the user's estimate for a hand-held release (ruler res 1 mm). The report states it as the user's estimate, with the reason.
 - Mass resolution = the last decimal shown in the Excel (part ב 0.01 g, part ג 0.001 g).
-- Part ג: cart + sled only, no weights on the sled (B 2.1.1 asks for at least one).
+- Part ג: cart + sled only, no weights on the sled (B 2.1.1 asks for at least one). Sled material unknown: not named in the report.
