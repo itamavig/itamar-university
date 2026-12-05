@@ -31,7 +31,7 @@ Lab done 2026-11-30. Deadline: not checked yet (viscosity's was two weeks after 
   - [x] Q2. Two different carts: part ב (energy) cart 519.8 g (res 0.01 g); part ג (sled) cart 499.409 g (res 0.001 g)
   - [x] Q3. 12 black–transparent couples over 12 cm → L_mark = 1 cm. Notes' error: ΔL_mark = √2·δ/(√12·N) = √2·0.1/(√12·12) ≈ 0.0034 cm (two ruler readings, δ = 0.1 cm)
   - [x] Q4. User: friction is MEASURED in the first part (μ of the cart, B part 0) and NEGLECTED in the energy part. The notes agree: they write mgh = ½(M+m)v² + μMgh, then h = (m/M+1)/(2g(m/M−μ))·v² and note m/M ≫ μ (123.36/519.8 = 0.237 vs μ ≈ 10⁻³). No conflict → no question to שחף
-  - [x] Q5. Answered by the user 2026-12-06 from שחף's explicit instruction in the lab: U_g uses the g from the experiment (fit 1), not the literature value; the experimental g is compared with the literature value by Nσ. Draft question to שחף withdrawn (instructor-questions.md). Fact found on the way (Claude, synthetic data with labtools.odr_fit, 3 data sets): with g from fit 1 the U_g–E_k slope comes out 1 whatever the data — exactly 1 when ΔU = mgΔh, 0.9987–1.0003 when Δg is included (vs slope errors 0.009–0.016). Whether to raise this with שחף or mention it in the report: user's call, open
+  - [x] Q5. Answered by the user 2026-12-06 from שחף's explicit instruction in the lab: U_g uses the g from the experiment (fit 1), not the literature value; the experimental g is compared with the literature value by Nσ. Draft question to שחף withdrawn (instructor-questions.md). Fact found on the way (Claude, synthetic data with labtools.odr_fit, 3 data sets): with g from fit 1 the U_g–E_k slope comes out 1 whatever the data — exactly 1 when ΔU = mgΔh, 0.9987–1.0003 when Δg is included (vs slope errors 0.009–0.016). User 2026-12-06: ask שחף when we get to it → todo 8a
   - [x] Q6. 1 fit in the body + 2 in an appendix (user). Sled material / weights: from the Excel
   - [x] Q7. Raw data: `friction.xlsx` (16,648 B) in this folder, 2026-12-06 → todo 6
   - [x] Q8. Instructor = שחף רותם → 3e
@@ -41,6 +41,7 @@ Lab done 2026-11-30. Deadline: not checked yet (viscosity's was two weeks after 
 - [ ] 6. Raw data into this folder; set `DATA` in the Makefile and `XLSX` in analysis/analysis.py
 - [ ] 7. Draft goals, theory (copy of F), system, equipment, stages (blue)
 - [ ] 8. Analysis plan
+  - [ ] 8a. Before writing the U_g–E_k fit into the plan: ask שחף about the slope coming out 1 by construction when U_g uses g from fit 1 (5a Q5). Draft the question in instructor-questions.md; the user sends it
 - [ ] 9. Results
 - [ ] 10. Discussion
 - [ ] 11. Checklist pass (../checklist.pdf), cover dates, `make FINAL=1`, submit
