@@ -190,11 +190,11 @@ W = F\Delta x
     \track \fencecart \gate{6.4} \panel{ב}
     % tower with three pulleys, string, hanger
     \fill[gray!50] (10.0,0.6) rectangle (10.2,4.2);
-    \draw (9.85,1.15) circle (0.12); \draw (10.1,4.0) circle (0.15); \draw (10.75,4.0) circle (0.15);
-    \draw[brown, thick] (3.3,1.15) -- (9.85,1.15) -- (9.95,1.15);
-    \draw[brown, thick] (9.97,1.2) -- (9.97,4.0);
-    \draw[brown, thick] (10.1,4.15) -- (10.75,4.15);
-    \draw[brown, thick] (10.9,4.0) -- (10.9,2.3);
+    \draw (9.85,1.27) circle (0.12); \draw (10.12,4.0) circle (0.15); \draw (10.75,4.0) circle (0.15);
+    % one string: under the first pulley, up its far side, over the two top pulleys, down to the hanger
+    \draw[brown, thick] (3.3,1.15) -- (9.85,1.15) arc[start angle=-90, end angle=0, radius=0.12]
+      -- (9.97,4.0) arc[start angle=180, end angle=90, radius=0.15] -- (10.75,4.15)
+      arc[start angle=90, end angle=0, radius=0.15] -- (10.9,2.3);
     \fill[black!70] (10.7,1.9) rectangle (11.1,2.3);
     \draw[<->] (11.4,0.6) -- (11.4,1.9); \node[right, font=\scriptsize] at (11.4,1.25) {$h$};
     \eqlabel{1.5}{0.3}{1} \eqlabel{2.65}{2.35}{3} \eqlabel{10.9}{1.6}{5} \eqlabel{6.4}{2.75}{6}
