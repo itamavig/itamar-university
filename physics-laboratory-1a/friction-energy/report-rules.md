@@ -21,6 +21,13 @@ Sources (staff, Moodle — copied from ~/Downloads 2026-11-30):
 - Part ג: 3 sonar runs, decided by שחף (B p.6 gives no number; user, 2026-12-06).
 - Part ב gate position: שחף said in the lab it doesn't matter. Zero set a bit before the gate so the hanger lands before the fence reaches it. The position was not recorded (user, 2026-12-06): the report says so.
 
+## 2b. The instructor's board (שחף, in the lab; 11 photos from the user 2026-12-07, transcribed here, not stored: they show people)
+- Overview: part א measure μ of the cart (μ of order 10⁻³), part ב confirm energy conservation, part ג measure μ of the sled. Part א measurements: L_mark, distance between the gates L, speeds v_A, v_B × 4.
+- Part א: W_fric = L·Mgμ, E_k,A = ½Mv_A², E_k,B = ½Mv_B² → μ_i = (v_A,i² − v_B,i²)/(2gL), i = 1…4. μ_tot = ¼Σμ_i. Δμ_tot = √((Δμ_tot^stat)² + (Δμ_tot^inst)²), with Δμ_tot^inst = Δ(¼Σμ_i) = ¼√(ΣΔμ_i²) (indirect error of the mean).
+- Part ב: U_g = mgh, F_fric = μN = μMg, W_fric = F_fric·L = μMgh, E_k = ½Mv² + ½mv² (the full balance; friction is then neglected, §3). Per height, N = 6: v_tot = (1/N)Σv_i, Δv_tot^inst = (1/6)√(ΣΔv_i²), Δv_tot = √((Δv_tot^stat)² + (Δv_tot^inst)²). Fit: h (y) against v² (x). No resolution term on the board (B 1.4.1 asks about it: open, todos 8b).
+- Part ג: x(t) is flat, then a parabola down to its lowest point (the stop), then flat; the fit is the parabolic part. F_fric = μM₀g, F = (M + M₀)a → μ = (M/M₀ + 1)·a/g. The accelerations are averaged: a_tot = Σa_i/3, and μ is computed from a_tot.
+- Instructor question: explain whether and how the "flag spacing" parameter affects the error in the velocity measurement.
+
 ## 3. User decisions (2026-12-06)
 - First part (B part 0): the cart's friction coefficient is measured. Energy part (B part 1): friction work is neglected (m/M = 123.17/529.36 ≈ 0.23 ≫ μ).
 - Two carts (user). Masses from friction.xlsx: energy part 529.36 g (4 readings), sled part 500.931 g; sled 95.465 g. The lab notes' numbers (519.8 / 499.409 / 85.83 g, 80 cm, 84 cm …) are not this data: the Excel is the user's (user, 2026-12-06). Never take a number from the notes.
