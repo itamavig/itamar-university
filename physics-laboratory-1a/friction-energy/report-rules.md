@@ -18,6 +18,7 @@ Sources (staff, Moodle — copied from ~/Downloads 2026-11-30):
 ## 2a. Instructor rulings (שחף, in the lab, as reported by the user 2026-12-06)
 - U_g in the U_g–E_k fit uses g from the experiment (fit 1, h vs v²), not the literature value. The experimental g is compared with the literature value (9.81 ± 0.10 m/s², B p.5) by Nσ.
 - Cart friction coefficient μ ≈ 0.0075 (about 7× B's "order of 10⁻³", B p.3 0.3): approved by שחף in the lab (user, 2026-12-06).
+- Part ב gate position: שחף said in the lab it doesn't matter. Zero set a bit before the gate so the hanger lands before the fence reaches it. The position was not recorded (user, 2026-12-06): the report says so.
 
 ## 3. User decisions (2026-12-06)
 - First part (B part 0): the cart's friction coefficient is measured. Energy part (B part 1): friction work is neglected (m/M = 123.17/529.36 ≈ 0.23 ≫ μ).
@@ -27,3 +28,4 @@ Sources (staff, Moodle — copied from ~/Downloads 2026-11-30):
 - Height error: 3 mm on both the zero reading (79.6 cm) and each release position, the user's estimate for a hand-held release (ruler res 1 mm). The report states it as the user's estimate, with the reason.
 - Mass resolution = the last decimal shown in the Excel (part ב 0.01 g, part ג 0.001 g).
 - Part ג: cart + sled only, no weights on the sled (B 2.1.1 asks for at least one). Sled material unknown: not named in the report.
+- Part א: no string, cart pushed by hand (B 0.3's string remark is a troubleshooting hint). Same cart in parts א and ב. Fence measured with a separate ruler, res 1 mm (user, 2026-12-06).
