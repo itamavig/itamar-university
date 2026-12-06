@@ -129,8 +129,8 @@ W = F\Delta x
 % section alone). Sources: briefing B (equipment p.1, stages pp.2-6, appendices), the data file
 % friction.xlsx (positions, masses, resolutions, repetitions, sonar time step), the user's answers
 % 2026-12-06 (todos.md 5a, 6a). The lab notes' numbers are another station's and are not used.
-% Everything here is Claude's wording (written 2026-12-06): blue until the user approves. The system paragraphs
-% are approved (user, 2026-12-06, black).
+% Everything here is Claude's wording (written 2026-12-06): blue until the user approves. The system paragraphs,
+% the equipment list and the schematic are approved (user, 2026-12-06, black). The procedure is still blue.
 % Part letters א/ב/ג follow the data file and the lab notes; B numbers the same parts 0/1/2.
 \subsection*{מערכת הניסוי}
 מערכת הניסוי מתוארת באיור~\ref{fig:system}. קרונית נעה על מסילת אלומיניום אופקית שלאורכה סרגל מיקום מובנה. על הקרונית של חלקים א׳ ו-ב׳ מותקנת גדר אופטית: לוח שקוף שעליו פסים שחורים במרווחים שווים. השער האופטי שולח קרן אור אל גלאי, והגדר עוברת ביניהם. תוכנת \textenglish{Capstone} רושמת את הזמן בכל פעם שתחילתו של פס שחור חוסמת את הקרן, ומהמרווח בין תחילות הפסים היא מחשבת את מיקום הקרונית כתלות בזמן.
@@ -143,20 +143,20 @@ W = F\Delta x
 % 2026-12-06, todo 6a); sonar: positions to 0.01 m and 0.05 s steps in the part c sheet (the same last-decimal rule).
 % Pulley inertia: B p.1. No stopper (B lists one): not used, the user's choice (2026-12-06). Not listed: the sled weights and their holder (B item 4), unused (user, 2026-12-06).
 \begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
-  \item \added{מסילת אלומיניום באורך $222\U{cm}$ עם סרגל מיקום מובנה, ברזולוציה של $1\U{mm}$, לחלקים א׳ ו-ב׳.}
-  \item \added{מסילה נוספת, לחלק ג׳.}
-  \item \added{קרונית עם גדר אופטית (\textenglish{picket fence}), לחלקים א׳ ו-ב׳ (אותה קרונית בשני החלקים).}
-  \item \added{קרונית נוספת, לחלק ג׳.}
-  \item \added{מנשא ועליו משקולות.}
-  \item \added{שני שערים אופטיים על מעמדים. המהירות המתקבלת מהם בתוכנת \textenglish{Capstone} ברזולוציה של $0.0001\U{m/s}$.}
-  \item \added{מגדל העברת אנרגיה ועליו שלוש גלגלות, שלכל אחת מהן מומנט התמד $I = 1.8\cdot10^{-6}\U{kg\cdot m^2}$.\footnote{תדריך הניסוי, עמ׳ 1.}}
-  \item \added{חוט לא אלסטי.}
-  \item \added{פלס.}
-  \item \added{נגרר חיכוך.}
-  \item \added{מאזניים אלקטרוניים: ברזולוציה של $0.01\U{g}$ בחלק ב׳, וברזולוציה של $0.001\U{g}$ בחלק ג׳.}
-  \item \added{סונאר (חיישן תנועה אולטרה-סוני), המודד את מיקום הקרונית ברזולוציה של $0.01\U{m}$ כל $0.05\U{s}$.}
-  \item \added{סרגל נפרד, ברזולוציה של $1\U{mm}$, למדידת המרווח בין פסי הגדר האופטית.}
-  \item \added{מחשב עם תוכנת \textenglish{Capstone}, שאליו מחוברים השערים האופטיים והסונאר.}
+  \item מסילת אלומיניום באורך $222\U{cm}$ עם סרגל מיקום מובנה, ברזולוציה של $1\U{mm}$, לחלקים א׳ ו-ב׳.
+  \item מסילה נוספת, לחלק ג׳.
+  \item קרונית עם גדר אופטית (\textenglish{picket fence}), לחלקים א׳ ו-ב׳ (אותה קרונית בשני החלקים).
+  \item קרונית נוספת, לחלק ג׳.
+  \item מנשא ועליו משקולות.
+  \item שני שערים אופטיים על מעמדים. המהירות המתקבלת מהם בתוכנת \textenglish{Capstone} ברזולוציה של $0.0001\U{m/s}$.
+  \item מגדל העברת אנרגיה ועליו שלוש גלגלות, שלכל אחת מהן מומנט התמד $I = 1.8\cdot10^{-6}\U{kg\cdot m^2}$.\footnote{תדריך הניסוי, עמ׳ 1.}
+  \item חוט לא אלסטי.
+  \item פלס.
+  \item נגרר חיכוך.
+  \item מאזניים אלקטרוניים: ברזולוציה של $0.01\U{g}$ בחלק ב׳, וברזולוציה של $0.001\U{g}$ בחלק ג׳.
+  \item סונאר (חיישן תנועה אולטרה-סוני), המודד את מיקום הקרונית ברזולוציה של $0.01\U{m}$ כל $0.05\U{s}$.
+  \item סרגל נפרד, ברזולוציה של $1\U{mm}$, למדידת המרווח בין פסי הגדר האופטית.
+  \item מחשב עם תוכנת \textenglish{Capstone}, שאליו מחוברים השערים האופטיים והסונאר.
 \end{enumerate}
 
 % Schematic, Claude's drawing after the briefing's photo (B p.5, part 2 setup). Side views, not to scale.
@@ -216,7 +216,7 @@ W = F\Delta x
     \eqlabel{1.5}{0.3}{2} \eqlabel{5.25}{1.75}{4} \eqlabel{6.95}{1.6}{10} \eqlabel{0.75}{2.05}{12}
   \end{tikzpicture}
   \end{otherlanguage}
-  \caption{\added{תרשים סכמטי של מערכת הניסוי, מבט מהצד (לא בקנה מידה). (א) חלק א׳: הקרונית עם הגדר האופטית נעה בחופשיות דרך שני שערים אופטיים. (ב) חלק ב׳: אותה קרונית מחוברת בחוט, דרך הגלגלות שעל המגדל, אל המנשא המורם לגובה $h$ מעל השולחן, ומהירותה נמדדת בשער אופטי אחד. (ג) חלק ג׳, על מסילה אחרת: קרונית אחרת עם נגרר החיכוך נעה לעבר הסונאר. המספור תואם לרשימת הציוד.}}
+  \caption{תרשים סכמטי של מערכת הניסוי, מבט מהצד (לא בקנה מידה). (א) חלק א׳: הקרונית עם הגדר האופטית נעה בחופשיות דרך שני שערים אופטיים. (ב) חלק ב׳: אותה קרונית מחוברת בחוט, דרך הגלגלות שעל המגדל, אל המנשא המורם לגובה $h$ מעל השולחן, ומהירותה נמדדת בשער אופטי אחד. (ג) חלק ג׳, על מסילה אחרת: קרונית אחרת עם נגרר החיכוך נעה לעבר הסונאר. המספור תואם לרשימת הציוד.}
   \label{fig:system}
 \end{figure}
 
