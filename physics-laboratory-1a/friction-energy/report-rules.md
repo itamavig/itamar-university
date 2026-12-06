@@ -25,7 +25,7 @@ Sources (staff, Moodle — copied from ~/Downloads 2026-11-30):
 - Overview: part א measure μ of the cart (μ of order 10⁻³), part ב confirm energy conservation, part ג measure μ of the sled. Part א measurements: L_mark, distance between the gates L, speeds v_A, v_B × 4.
 - Part א: W_fric = L·Mgμ, E_k,A = ½Mv_A², E_k,B = ½Mv_B² → μ_i = (v_A,i² − v_B,i²)/(2gL), i = 1…4. μ_tot = ¼Σμ_i. Δμ_tot = √((Δμ_tot^stat)² + (Δμ_tot^inst)²), with Δμ_tot^inst = Δ(¼Σμ_i) = ¼√(ΣΔμ_i²) (indirect error of the mean).
 - Part ב: U_g = mgh, F_fric = μN = μMg, W_fric = F_fric·L = μMgh, E_k = ½Mv² + ½mv² (the full balance; friction is then neglected, §3). Per height, N = 6: v_tot = (1/N)Σv_i, Δv_tot^inst = (1/6)√(ΣΔv_i²), Δv_tot = √((Δv_tot^stat)² + (Δv_tot^inst)²). Fit: h (y) against v² (x). No resolution term on the board (B 1.4.1 asks about it: open, todos 8b).
-- Part ג: x(t) is flat, then a parabola down to its lowest point (the stop), then flat; the fit is the parabolic part. F_fric = μM₀g, F = (M + M₀)a → μ = (M/M₀ + 1)·a/g. The accelerations are averaged: a_tot = Σa_i/3, and μ is computed from a_tot.
+- Part ג: x(t) is flat, then a parabola down to its lowest point (the stop), then flat; the fit is the parabolic part. F_fric = μM₀g, F = (M + M₀)a → μ = (M/M₀ + 1)·a/g. Written under the μ box: a_tot = Σa_i/3 (re-checked zoomed, 2026-12-07). The board has no μ_tot: "μ is computed from a_tot" is Claude's reading, and the user remembers the μ values being averaged instead (2026-12-07). Since μ is linear in a with the same M, M₀, g for every run, both give the same mean value (Claude's arithmetic).
 - Instructor question: explain whether and how the "flag spacing" parameter affects the error in the velocity measurement.
 
 ## 3. User decisions (2026-12-06)
