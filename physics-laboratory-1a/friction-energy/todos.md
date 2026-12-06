@@ -39,6 +39,7 @@ Lab done 2026-11-30. Submission: 2026-12-14 (user, 2026-12-06).
 
 ## Notes for the discussion (picked up at todo 10)
 - [ ] D1. The cart is magnetic (user, 2026-12-06): the electronic scale may have been affected, so the cart masses may carry an error beyond the scale's resolution. Which results this reaches: g (energy part, via M) and μ (sled part, via M/M₀)
+- [ ] D2. Part ג's track was supposedly levelled, but its level was not checked during the experiment (user, 2026-12-06). A slope adds or subtracts g·sinθ to the cart's deceleration, so μ of the sled is off by about tanθ (Claude's estimate, to check against the staff theory at todo 10); tie to the part ג result in the discussion.
 
 ## Writing the report (each step waits for the user's go)
 - [x] 6. (2026-12-06) `friction.xlsx` (16,648 B, from the user) in this folder; `DATA` in the Makefile and `XLSX` in analysis/analysis.py set. `make FORMULA_LIMIT=99` reruns analysis.py when the xlsx changes and builds (nothing reads the data yet). Layout:
@@ -56,7 +57,7 @@ Lab done 2026-11-30. Submission: 2026-12-14 (user, 2026-12-06).
   - [x] 7c. Confirmed (user, 2026-12-06): 12 spacings → 12× smaller error. Gates far apart for a smaller error (user) — report says: larger speed difference → smaller relative error in μ (Claude's wording); 120 cm limited by room to push and catch the cart (user). Kept: it answers why the gates weren't spread over the whole 222 cm track (user asked if the reasoning is enough, 2026-12-06)
   - [x] 7d. Cover confirmed (user, 2026-12-06): group 01, sub-group D, station and part empty. Submission date 14.12.2026
   - [x] 7e. Goals wording (user, 2026-12-06): intro now introduces the track (848e9b8). Goal 3 talks about the sled's motion only ("שתנועת הנגרר היא בתאוטה קבועה"): part ג used a different cart, and "קרונית אחרת" was clumsy (user picked dropping the cart)
-  - [ ] 7f. Part ג used a different track (user, 2026-12-06): system, equipment (new item 2, schematic labels renumbered), caption and part ג step 1 rewritten, blue. Open, for the user: (1) was that track levelled too? (red in the PDF; if not, the slope adds to the measured deceleration → discussion, todo 10) (2) goal 3 (approved, black) says "בין נגרר חיכוך למסילה": keep it, or say it's another track?
+  - [x] 7f. Part ג used a different track (user, 2026-12-06): system, equipment (new item 2, schematic labels renumbered), caption and part ג step 1 rewritten, blue. Levelled? "supposedly, but I didn't do it" (user) → step 1 says the level was not checked during the experiment; discussion note D2. Goal 3 kept as is (user)
 - [ ] 8. Analysis plan
   - [ ] 8a. Before writing the U_g–E_k fit into the plan: ask שחף about the slope coming out 1 by construction when U_g uses g from fit 1 (5a Q5). Draft the question in instructor-questions.md; the user sends it
 - [ ] 9. Results
