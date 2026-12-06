@@ -18,6 +18,7 @@ Sources (staff, Moodle — copied from ~/Downloads 2026-11-30):
 ## 2a. Instructor rulings (שחף, in the lab, as reported by the user 2026-12-06)
 - U_g in the U_g–E_k fit uses g from the experiment (fit 1, h vs v²), not the literature value. The experimental g is compared with the literature value (9.81 ± 0.10 m/s², B p.5) by Nσ.
 - Cart friction coefficient μ ≈ 0.0075 (about 7× B's "order of 10⁻³", B p.3 0.3): approved by שחף in the lab (user, 2026-12-06).
+- Part ג: 3 sonar runs, decided by שחף (B p.6 gives no number; user, 2026-12-06).
 - Part ב gate position: שחף said in the lab it doesn't matter. Zero set a bit before the gate so the hanger lands before the fence reaches it. The position was not recorded (user, 2026-12-06): the report says so.
 
 ## 3. User decisions (2026-12-06)
