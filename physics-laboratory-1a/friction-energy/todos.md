@@ -68,8 +68,8 @@ Lab done 2026-11-30. Submission: 2026-12-14 (user, 2026-12-06).
     - [x] (3) goal 1 pass/fail test: deferred by the user to writing the part ב plan (2026-12-07) → picked up in 8c, part ב
     - [x] (4) part ג fit window: start = first sample that moves, end = first sample at the lowest position; then fits with the start shifted later, because the push's duration is unknown and its points must not enter the fit. An exception to the no-refit rule, approved by the user with this reason (2026-12-07: "relatively basic logic"). The criterion for the start to keep is deferred to writing the part ג plan (8c)
     - [x] (5) part ג time error: last decimal 0.01 s, divided by √12 by D(28) (user, 2026-12-06)
-  - [ ] 8c. Write the plan (blue) once 8b is answered. Part ב includes the goal-1 test, decided with the user then (8b-3). Part ג includes the criterion for the shifted start, decided with the user then (8b-4)
-  - [ ] 8d. Instructor question (flag spacing): user said "add to the mail" (2026-12-07) — asked what to ask שחף about it; it is the question the report must answer (שאלת מדריך)
+  - [ ] 8c. DRAFTED 2026-12-07 in report/main.tex (blue), 11/15 formulas, lint 0 problems, 7 pages. Red, waiting for the user: 3 mm = error or resolution / goal-1 test / part ג start criterion. Blue choices to confirm: reason for fit-1 g ("so results rest on the experiment's own measurements", Claude's wording) / time measured from the window start in part ג (gives a0, a1 a meaning) / speed resolution also included in part א (extends 8b-2b). Fit 2 waits for 8a. Originally: Write the plan (blue) once 8b is answered. Part ב includes the goal-1 test, decided with the user then (8b-3). Part ג includes the criterion for the shifted start, decided with the user then (8b-4)
+  - [x] 8d. Instructor question (flag spacing): nothing to ask שחף, it is the report's שאלת מדריך (user, 2026-12-07). Answered in that section at todo 10
 - [ ] 9. Results
 - [ ] 10. Discussion
 - [ ] 11. Checklist pass (../checklist.pdf), cover dates, `make FINAL=1`, submit
