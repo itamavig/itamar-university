@@ -30,3 +30,4 @@ Sources (staff, Moodle — copied from ~/Downloads 2026-11-30):
 - Mass resolution = the last decimal shown in the Excel (part ב 0.01 g, part ג 0.001 g).
 - Part ג: cart + sled only, no weights on the sled (B 2.1.1 asks for at least one). Sled material unknown: not named in the report.
 - Part א: no string, cart pushed by hand (B 0.3's string remark is a troubleshooting hint). Same cart in parts א and ב. Fence measured with a separate ruler, res 1 mm (user, 2026-12-06).
+- Part ג was done on a different track from parts א and ב (user, 2026-12-06), not on the same track with the tower moved aside (B p.6). Its length, material and ruler are not known and not needed: the sonar gives the positions.

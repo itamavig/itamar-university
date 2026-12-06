@@ -56,6 +56,7 @@ Lab done 2026-11-30. Submission: 2026-12-14 (user, 2026-12-06).
   - [x] 7c. Confirmed (user, 2026-12-06): 12 spacings → 12× smaller error. Gates far apart for a smaller error (user) — report says: larger speed difference → smaller relative error in μ (Claude's wording); 120 cm limited by room to push and catch the cart (user). Kept: it answers why the gates weren't spread over the whole 222 cm track (user asked if the reasoning is enough, 2026-12-06)
   - [x] 7d. Cover confirmed (user, 2026-12-06): group 01, sub-group D, station and part empty. Submission date 14.12.2026
   - [x] 7e. Goals wording (user, 2026-12-06): intro now introduces the track (848e9b8). Goal 3 talks about the sled's motion only ("שתנועת הנגרר היא בתאוטה קבועה"): part ג used a different cart, and "קרונית אחרת" was clumsy (user picked dropping the cart)
+  - [ ] 7f. Part ג used a different track (user, 2026-12-06): system, equipment (new item 2, schematic labels renumbered), caption and part ג step 1 rewritten, blue. Open, for the user: (1) was that track levelled too? (red in the PDF; if not, the slope adds to the measured deceleration → discussion, todo 10) (2) goal 3 (approved, black) says "בין נגרר חיכוך למסילה": keep it, or say it's another track?
 - [ ] 8. Analysis plan
   - [ ] 8a. Before writing the U_g–E_k fit into the plan: ask שחף about the slope coming out 1 by construction when U_g uses g from fit 1 (5a Q5). Draft the question in instructor-questions.md; the user sends it
 - [ ] 9. Results
