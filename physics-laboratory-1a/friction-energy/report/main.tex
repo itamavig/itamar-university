@@ -130,7 +130,8 @@ W = F\Delta x
 % friction.xlsx (positions, masses, resolutions, repetitions, sonar time step), the user's answers
 % 2026-12-06 (todos.md 5a, 6a). The lab notes' numbers are another station's and are not used.
 % Everything here is Claude's wording (written 2026-12-06): blue until the user approves. The system paragraphs,
-% the equipment list and the schematic are approved (user, 2026-12-06, black). The procedure is still blue.
+% the equipment list, the schematic and part א of the procedure are approved (user, 2026-12-06, black).
+% Parts ב and ג are still blue.
 % Part letters א/ב/ג follow the data file and the lab notes; B numbers the same parts 0/1/2.
 \subsection*{מערכת הניסוי}
 מערכת הניסוי מתוארת באיור~\ref{fig:system}. קרונית נעה על מסילת אלומיניום אופקית שלאורכה סרגל מיקום מובנה. על הקרונית של חלקים א׳ ו-ב׳ מותקנת גדר אופטית: לוח שקוף שעליו פסים שחורים במרווחים שווים. השער האופטי שולח קרן אור אל גלאי, והגדר עוברת ביניהם. תוכנת \textenglish{Capstone} רושמת את הזמן בכל פעם שתחילתו של פס שחור חוסמת את הקרן, ומהמרווח בין תחילות הפסים היא מחשבת את מיקום הקרונית כתלות בזמן.
@@ -221,19 +222,19 @@ W = F\Delta x
 \end{figure}
 
 \subsection*{שלבי הניסוי}
-\subsubsection*{\added{חלק א׳ -- מדידת מקדם החיכוך בין הקרונית למסילה}}
+\subsubsection*{חלק א׳ -- מדידת מקדם החיכוך בין הקרונית למסילה}
 % Steps 1-3 and 5-6 follow B pp.2-3 (part 0); values from the "parts a,b" sheet. Step 2's "top row" is B's
 % instruction (B p.2), the 120 mm over 12 couples is the user's (todos 5a Q3, sheet A2). Levelling, top row,
 % separate ruler, 12-spacing reason, no string, hand push: confirmed by the user 2026-12-06 (todo 7b/7c).
 % Gate distance: far apart for a smaller error (user, Claude's wording: larger speed difference); 120 cm
 % limited by room to push and catch the cart (user, 2026-12-06): kept, it answers why not the whole 222 cm track.
 \begin{enumerate}
-  \item \added{המסילה פולסה באמצעות הפלס, כך ששיפוע המסילה לא ישנה את מהירות הקרונית.}
-  \item \added{המרווח בין תחילת פס שחור לתחילת הפס השחור הבא נמדד בסרגל על פני 12 זוגות של פס שחור ופס שקוף בשורת הפסים העליונה, ונמצא $120\U{mm}$, כלומר מרווח של $1\U{cm}$ בין פס לפס. מדידה של 12 מרווחים יחד, במקום מרווח בודד, מקטינה פי 12 את השגיאה במרווח הנובעת מרזולוציית הסרגל.}
-  \item \added{המרווח הוזן לתוכנת \textenglish{Capstone} כמרווח השנתות (\textenglish{flag spacing}) של שני השערים האופטיים.}
-  \item \added{שני השערים הוצבו על המסילה במיקומים $50\U{cm}$ ו-$170\U{cm}$ לפי סרגל המסילה, כלומר במרחק $120\U{cm}$ זה מזה. מרחק גדול בין השערים מגדיל את ההפרש בין מהירויות הקרונית בשני השערים, שממנו מחושב מקדם החיכוך, ובכך מקטין את השגיאה היחסית בו. המרחק הוגבל כך שיישאר מקום לדחוף את הקרונית לפני השער הראשון ולתפוס אותה אחרי השער השני.}
-  \item \added{הקרונית נדחפה ביד ועברה דרך שני השערים. מאחר שהדחיפה ביד, הכוח והמהירות ההתחלתית אינם זהים בין המדידות. לכל שער רשמה תוכנת \textenglish{Capstone} את מיקום הקרונית כתלות בזמן, ובתוכנה בוצעה לכל שער התאמה לינארית, ששיפועה ושגיאתו הם מהירות הקרונית בשער ושגיאתה.}
-  \item \added{המדידה בוצעה 4 פעמים, במהירויות התחלתיות שונות.\footnote{תדריך הניסוי, עמ׳ 3.}}
+  \item המסילה פולסה באמצעות הפלס, כך ששיפוע המסילה לא ישנה את מהירות הקרונית.
+  \item המרווח בין תחילת פס שחור לתחילת הפס השחור הבא נמדד בסרגל על פני 12 זוגות של פס שחור ופס שקוף בשורת הפסים העליונה, ונמצא $120\U{mm}$, כלומר מרווח של $1\U{cm}$ בין פס לפס. מדידה של 12 מרווחים יחד, במקום מרווח בודד, מקטינה פי 12 את השגיאה במרווח הנובעת מרזולוציית הסרגל.
+  \item המרווח הוזן לתוכנת \textenglish{Capstone} כמרווח השנתות (\textenglish{flag spacing}) של שני השערים האופטיים.
+  \item שני השערים הוצבו על המסילה במיקומים $50\U{cm}$ ו-$170\U{cm}$ לפי סרגל המסילה, כלומר במרחק $120\U{cm}$ זה מזה. מרחק גדול בין השערים מגדיל את ההפרש בין מהירויות הקרונית בשני השערים, שממנו מחושב מקדם החיכוך, ובכך מקטין את השגיאה היחסית בו. המרחק הוגבל כך שיישאר מקום לדחוף את הקרונית לפני השער הראשון ולתפוס אותה אחרי השער השני.
+  \item הקרונית נדחפה ביד ועברה דרך שני השערים. מאחר שהדחיפה ביד, הכוח והמהירות ההתחלתית אינם זהים בין המדידות. לכל שער רשמה תוכנת \textenglish{Capstone} את מיקום הקרונית כתלות בזמן, ובתוכנה בוצעה לכל שער התאמה לינארית, ששיפועה ושגיאתו הם מהירות הקרונית בשער ושגיאתה.
+  \item המדידה בוצעה 4 פעמים, במהירויות התחלתיות שונות.\footnote{תדריך הניסוי, עמ׳ 3.}
 \end{enumerate}
 
 \subsubsection*{\added{חלק ב׳ -- שימור אנרגיה במעבר מאנרגיה פוטנציאלית לאנרגיה קינטית}}
