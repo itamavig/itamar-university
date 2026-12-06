@@ -32,3 +32,5 @@ Sources (staff, Moodle — copied from ~/Downloads 2026-11-30):
 - Part א: no string, cart pushed by hand (B 0.3's string remark is a troubleshooting hint). Same cart in parts א and ב. Fence measured with a separate ruler, res 1 mm (user, 2026-12-06).
 - Part ג was done on a different track from parts א and ב (user, 2026-12-06), not on the same track with the tower moved aside (B p.6). Its length, material and ruler are not known and not needed: the sonar gives the positions.
 - No stopper: B lists one, the user did not use it (the user's choice, 2026-12-06). Not in the equipment list or the schematic.
+- g: the experimental g from fit 1 is used everywhere g appears (μ in parts א and ג, U_g in fit 2). The literature value 9.81 ± 0.10 m/s² appears only in the Nσ comparison (user, 2026-12-06; extends שחף's U_g ruling, §2a).
+- Part ג time error: the last decimal shown, 0.01 s, by D(28) (user, 2026-12-06).
