@@ -12,7 +12,7 @@ Drafts. Nothing here is sent until the user says so; the user sends it.
 
 תודה,
 
-## Draft 2 — 2026-12-06, ready, not sent (todos.md 6a + 8a + 8e). The user sends it
+## Draft 2 — 2026-12-06, SENT by the user 2026-12-07 (todos.md 6a + 8a + 8e). Waiting for שחף's answer
 
 שלום שחף,
 
