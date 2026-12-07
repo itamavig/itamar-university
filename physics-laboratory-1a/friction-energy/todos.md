@@ -40,7 +40,7 @@ Lab done 2026-11-30. Submission: 2026-12-14 (user, 2026-12-06).
 ## Notes for the discussion (picked up at todo 10)
 - [ ] D1. The cart is magnetic (user, 2026-12-06): the electronic scale may have been affected, so the cart masses may carry an error beyond the scale's resolution. Which results this reaches: g (energy part, via M) and μ (sled part, via M/M₀)
 - [ ] D2. Part ג's track was supposedly levelled, but its level was not checked during the experiment (user, 2026-12-06). A slope adds or subtracts g·sinθ to the cart's deceleration, so μ of the sled is off by about tanθ (Claude's estimate, to check against the staff theory at todo 10); tie to the part ג result in the discussion.
-- D3. Part ג masses: the readings varied by ±1 in the last digit (1 mg) but only one was recorded, so the error is the resolution alone (≈ 0.3 mg by (28)). Relative to M ≈ 500 g and M₀ ≈ 95 g this is ~10⁻⁵, negligible next to Δā/ā (Claude's estimate, check at todo 10)
+- D3. (The report says identical readings, user's choice 2026-12-07; nothing to discuss unless the user reopens it.) Part ג masses: the readings varied by ±1 in the last digit (1 mg) but only one was recorded, so the error is the resolution alone (≈ 0.3 mg by (28)). Relative to M ≈ 500 g and M₀ ≈ 95 g this is ~10⁻⁵, negligible next to Δā/ā (Claude's estimate, check at todo 10)
 
 ## Writing the report (each step waits for the user's go)
 - [x] 6. (2026-12-06) `friction.xlsx` (16,648 B, from the user) in this folder; `DATA` in the Makefile and `XLSX` in analysis/analysis.py set. `make FORMULA_LIMIT=99` reruns analysis.py when the xlsx changes and builds (nothing reads the data yet). Layout:
