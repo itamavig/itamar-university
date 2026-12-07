@@ -37,6 +37,7 @@ Precedence: no fixed order. When two sources conflict (briefing, instructor, M, 
 4c. `[user]` **Anything Claude adds beyond the Doc is blue** (`\added{…}`), until the pair reviews it. Red `\TODO{…}` = still missing. Neither colour may remain in the submitted PDF (user, 2026-10-28).
 4d. `[user]` **Edits made on the partner's suggestions are green** (`\partner{…}`), until reviewed (user, 2026-10-30).
 4e. `[user]` Sub-list labels are (א), (ב)…; in running text a sub-item is referenced as parent number + letter, e.g. "תת-מטרה 1ב" (user, 2026-10-30).
+4f. `[user]` **Cite the instructor only where his word is the reason for a decision** (a choice of method, N, a value, what is neglected). A physical fact is justified by its physics (theory, Newton's laws), never by "כפי שהסביר מדריך הניסוי" (user, 2026-12-07).
 5. `[staff]` (G) Units in text: no brackets — `0.51 MeV`. Units on graph axes and table headers: square brackets — `t [s]`.
 6. `[user]` Lists of numbers in Hebrew text: one math block with commas, no Hebrew joiner like "ו-" before the last item — it splits the block and reads incoherently in RTL (user, 2026-10-28). Applies to lists of three or more. A pair keeps its "ו-", for numbers and symbols alike ("1.8% ו-3.2%", "הפריימים $i-1$ ו-$i+1$"): the comma version read as unreadable (user, 2026-12-03).
 
