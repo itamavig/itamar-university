@@ -43,3 +43,5 @@ Sources (staff, Moodle — copied from ~/Downloads 2026-11-30):
 - Part ג time error: the last decimal shown, 0.01 s, by D(28) (user, 2026-12-06).
 - Part ב speed error per height: stat + inst (board, §2b) and the display resolution 0.0001 m/s by D(28), combined by D(35) (user, 2026-12-07: B 1.4.1 asks for the resolution).
 - Part ג fit start: several fits with the start shifted later, since the push's duration is unknown (user, 2026-12-07). An exception to the booklet-only rule (root rules / memory), approved for this reason. The criterion for which start to keep: decided when the part ג plan is written.
+- Part ב velocity error: written and numbered (eq:dv, (35) with the three sources), so the paragraph listing the sources ends in a formula. The mass error stays in words (plain (28)+(34)+(35)). Lint's booklet check is suppressed on that line (user, 2026-12-07, "velocity only"; root rule 3.9).
+- The 3 mm height error is written as "הערכה של הנסיין" (user, 2026-12-07).
