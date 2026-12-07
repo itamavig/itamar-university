@@ -46,4 +46,4 @@ Sources (staff, Moodle — copied from ~/Downloads 2026-11-30):
 - Part ב velocity error: written and numbered (eq:dv, (35) with the three sources), so the paragraph listing the sources ends in a formula. The mass error stays in words (plain (28)+(34)+(35)). Lint's booklet check is suppressed on that line (user, 2026-12-07, "velocity only"; root rule 3.9).
 - The 3 mm height error is written as "הערכה של הנסיין" (user, 2026-12-07).
 - "תאוצה", never "תאוטה": in part ג the acceleration on the sonar axis is positive (a = 2a₂ > 0) while the velocity is negative, so the text states the sign instead of using a word for slowing down (user, 2026-12-07).
-- Part ג masses: each weighed several times with the same reading, only one reading recorded (user, 2026-12-07). The error is the resolution alone.
+- Part ג masses: each weighed several times, the readings differed by at most 1 in the last digit (1 mg), only one reading recorded (user, 2026-12-07, correcting "±10 µg"). No statistical error can be computed, the error is the resolution by (28). The unrecorded ±1 mg spread goes to the discussion (todos D3).
