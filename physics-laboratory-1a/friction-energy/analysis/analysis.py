@@ -151,14 +151,16 @@ def part_a(g, dg):
         dvA = float(K * np.hypot(evA, display_res(vAC) / SQ12))                        # D(35)
         dvB = float(K * np.hypot(evB, display_res(vBC) / SQ12))
         mu = (vA ** 2 - vB ** 2) / (2 * g * L)                                         # report (7)
-        dmu = np.sqrt(((vA * dvA) ** 2 + (vB * dvB) ** 2) / (g * L) ** 2
-                      + mu ** 2 * ((dg / g) ** 2 + (dL / L) ** 2))
+        # own error only: g and L are shared by all runs, added once to the mean (todo 9i, user 2026-12-08)
+        dmu = np.sqrt((vA * dvA) ** 2 + (vB * dvB) ** 2) / (g * L)                    # report (8)
         mus.append({"vA": vA, "dvA": dvA, "vB": vB, "dvB": dvB, "mu": float(mu), "dmu": float(dmu)})
     mu = np.array([r["mu"] for r in mus])
     stat = float(mu.std(ddof=1) / np.sqrt(len(mu)))
     mi = inst([r["dmu"] for r in mus])
+    shared = float(mu.mean() * np.hypot(dg / g, dL / L))                               # D(43), once: report eq:mubar
     return {"x1": x1, "x2": x2, "L": L, "dL": dL, "runs": mus, "mu": float(mu.mean()),
-            "mu_stat": stat, "mu_inst": mi, "dmu": float(np.hypot(stat, mi))}
+            "mu_stat": stat, "mu_inst": mi, "mu_shared": shared,
+            "dmu": float(np.sqrt(stat ** 2 + mi ** 2 + shared ** 2))}                  # D(35)
 
 
 # ---------------------------------------------------------------- part ג
@@ -261,7 +263,7 @@ def macros(r):
     assert max(pairs.values()) < 3, pairs
     out["MuANsMax"] = n2(max(pairs.values()))
     # the two parts of the mean's error (text: the propagated part is the larger)
-    assert A["mu_inst"] > A["mu_stat"]
+    assert A["mu_inst"] > max(A["mu_stat"], A["mu_shared"])
     out["MuAStat"] = f"{round_2sf(A['mu_stat']):f}"
     out["MuAInst"] = f"{round_2sf(A['mu_inst']):f}"
     out["FricRatio"] = n2(r["friction_ratio"] * 100) + r"\%"
@@ -412,7 +414,7 @@ def tables(r):
         body.append(f"    {k} & ${tex_pm(q['vA'], q['dvA'])}$ & {rel(q['vA'], q['dvA'])} & ${tex_pm(q['vB'], q['dvB'])}$ & "
                     f"{rel(q['vB'], q['dvB'])} & ${tex_pm(q['mu'], q['dmu'])}$ & {rel(q['mu'], q['dmu'])} \\\\ \\hline")
     (REPORT / "table_a.tex").write_text(_table(body, 7,
-        r"המהירויות המתוקנות בשני השערים ומקדם החיכוך בכל אחת מארבע המדידות של חלק א׳, עם שגיאותיהם והשגיאות היחסיות.",
+        r"המהירויות המתוקנות בשני השערים ומקדם החיכוך בכל אחת מארבע המדידות של חלק א׳, עם שגיאותיהם והשגיאות היחסיות. שגיאות מקדם החיכוך אינן כוללות את שגיאות $g$ ו-$L$, המשותפות לכל המדידות (נוסחה \eqref{eq:mui}).",
         "tab:a", "part a per run", small=True), encoding="utf-8")
     # results tables (body): quantity, value with its unit, relative error
     def res_table(rows, caption, label, name):
@@ -424,8 +426,9 @@ def tables(r):
     res_table([("מרווח השנתות שנמדד", "$d$", tex_pm(D_MEAS * 100, DD_MEAS * 100) + r"\U{cm}", pct(D_MEAS, DD_MEAS)),
                ("המרחק בין השערים", "$L$", tex_pm(A["L"], A["dL"]) + r"\U{m}", pct(A["L"], A["dL"])),
                ("מקדם החיכוך הממוצע", r"$\bar{\mu}$", tex_pm(A["mu"], A["dmu"]), pct(A["mu"], A["dmu"])),
-               (r"השגיאה הסטטיסטית של $\bar{\mu}$", "--", f"{round_2sf(A['mu_stat']):f}", "--"),
-               ("השגיאה המועברת משגיאות המדידות", r"$\Delta \bar{\mu}_{inst}$", f"{round_2sf(A['mu_inst']):f}", "--")],
+               (r"השגיאה הסטטיסטית של $\bar{\mu}$", r"$\Delta \bar{\mu}_{stat}$", f"{round_2sf(A['mu_stat']):f}", "--"),
+               ("השגיאה המועברת משגיאות המדידות", r"$\Delta \bar{\mu}_{inst}$", f"{round_2sf(A['mu_inst']):f}", "--"),
+               (r"השגיאה הנובעת משגיאות $g$ ו-$L$", r"$\Delta \bar{\mu}_{g,L}$", f"{round_2sf(A['mu_shared']):f}", "--")],
               r"הגדלים שהתקבלו בחלק א׳ ושגיאותיהם.", "tab:res-a", "res_a.tex")
     fb = B["fit"]
     res_table([("מסת המנשא עם המשקולת", "$m$", tex_pm(B["m"]["mean"] * 1e3, B["m"]["err"] * 1e3) + r"\U{g}", pct(B["m"]["mean"], B["m"]["err"])),
