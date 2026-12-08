@@ -377,20 +377,23 @@ def tables(r):
     (REPORT / "raw_b.tex").write_text(_table(body, 7,
         r"מיקומי השחרור בחלק ב׳ ושש המהירויות בכל מיקום, עם שגיאות ההתאמה שלהן בסוגריים, כפי שהתקבלו מתוכנת \textenglish{Capstone}, לפני התיקון לפי נוסחה \eqref{eq:vcorr}. מיקום האפס הוא $79.6\U{cm}$.",
         "tab:raw-b", "part b raw", small=True), encoding="utf-8")
-    # derived part ב: per height
-    body = [r"    $h\ [\mathrm{cm}]$ & $v\ [\mathrm{m/s}]$ & $v^2\ [\mathrm{m^2/s^2}]$ \\ \hline"]
+    # derived part ב: per height, each value with its relative error
+    rel = lambda v, e: "$" + tex_rel(v, e) + "$"
+    body = [r"    $h\ [\mathrm{cm}]$ & שגיאה יחסית & $v\ [\mathrm{m/s}]$ & שגיאה יחסית & $v^2\ [\mathrm{m^2/s^2}]$ & שגיאה יחסית \\ \hline"]
     for q, x, dx in zip(B["heights"], B["x"], B["dx"]):
-        body.append(f"    ${tex_pm(q['h'] * 100, q['dh'] * 100)}$ & ${tex_pm(q['v'], q['dv'])}$ & ${tex_pm(x, dx)}$ \\\\ \\hline")
-    (REPORT / "table_b.tex").write_text(_table(body, 3,
-        r"הגובה, המהירות המתוקנת הממוצעת וריבועה בכל אחד משמונת הגבהים של חלק ב׳, עם שגיאותיהם.",
-        "tab:b", "part b per height"), encoding="utf-8")
+        body.append(f"    ${tex_pm(q['h'] * 100, q['dh'] * 100)}$ & {rel(q['h'], q['dh'])} & ${tex_pm(q['v'], q['dv'])}$ & "
+                    f"{rel(q['v'], q['dv'])} & ${tex_pm(x, dx)}$ & {rel(x, dx)} \\\\ \\hline")
+    (REPORT / "table_b.tex").write_text(_table(body, 6,
+        r"הגובה, המהירות המתוקנת הממוצעת וריבועה בכל אחד משמונת הגבהים של חלק ב׳, עם שגיאותיהם והשגיאות היחסיות.",
+        "tab:b", "part b per height", small=True), encoding="utf-8")
     # derived part א
-    body = [r"    מדידה & $v_A\ [\mathrm{m/s}]$ & $v_B\ [\mathrm{m/s}]$ & $\mu_i$ \\ \hline"]
+    body = [r"    מדידה & $v_A\ [\mathrm{m/s}]$ & שגיאה יחסית & $v_B\ [\mathrm{m/s}]$ & שגיאה יחסית & $\mu_i$ & שגיאה יחסית \\ \hline"]
     for k, q in enumerate(A["runs"], 1):
-        body.append(f"    {k} & ${tex_pm(q['vA'], q['dvA'])}$ & ${tex_pm(q['vB'], q['dvB'])}$ & ${tex_pm(q['mu'], q['dmu'])}$ \\\\ \\hline")
-    (REPORT / "table_a.tex").write_text(_table(body, 4,
-        r"המהירויות המתוקנות בשני השערים ומקדם החיכוך בכל אחת מארבע המדידות של חלק א׳, עם שגיאותיהם.",
-        "tab:a", "part a per run"), encoding="utf-8")
+        body.append(f"    {k} & ${tex_pm(q['vA'], q['dvA'])}$ & {rel(q['vA'], q['dvA'])} & ${tex_pm(q['vB'], q['dvB'])}$ & "
+                    f"{rel(q['vB'], q['dvB'])} & ${tex_pm(q['mu'], q['dmu'])}$ & {rel(q['mu'], q['dmu'])} \\\\ \\hline")
+    (REPORT / "table_a.tex").write_text(_table(body, 7,
+        r"המהירויות המתוקנות בשני השערים ומקדם החיכוך בכל אחת מארבע המדידות של חלק א׳, עם שגיאותיהם והשגיאות היחסיות.",
+        "tab:a", "part a per run", small=True), encoding="utf-8")
     # results tables (body): quantity, value with its unit, relative error
     def res_table(rows, caption, label, name):
         body = [r"    גודל & ערך & שגיאה יחסית \\ \hline"]
