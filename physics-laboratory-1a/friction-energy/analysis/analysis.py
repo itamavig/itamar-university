@@ -275,6 +275,21 @@ def macros(r):
         out[f"C{k}TStart"] = f"{run['t_start']:.2f}"; out[f"C{k}TEnd"] = f"{run['t_end']:.2f}"
         out[f"C{k}N"] = str(run["n"])
         assert run["dropped"] == 0, "push check now removes samples: fix the results text"
+    # residual facts used in the results text (asserted, so a data change breaks the build, not the text)
+    fb = B["fit"]; xb = np.array(B["x"]); dxb = np.array(B["dx"])
+    dhb = np.array([q["dh"] for q in B["heights"]]); rb = np.array(fb["residuals"])
+    assert np.all(np.abs(rb) < dhb), "fit 1: a residual exceeds its height error: fix the results text"
+    out["BResAbove"] = str(int((rb > 0).sum())); out["BResN"] = str(len(rb))
+    k67 = [q["loc_cm"] for q in B["heights"]].index(67)
+    assert int(np.argmin(rb)) == k67, "fit 1: the 67 cm point is no longer the most negative residual"
+    out["BResLast"] = tex_number(round_2sf(rb[k67] * 100)); out["DhB"] = tex_number(round_2sf(dhb[0] * 100))
+    for k, run in zip(("One", "Two", "Three"), C["runs"]):
+        t = np.array(run["t"]); d = np.array(run["d"]); f = run["fit"]
+        z = residual_z(parab, f["params"], t, np.full_like(t, run["dt"]), d, np.full_like(d, run["dd"]))
+        out[f"C{k}FirstD"] = f"{d[0]:.2f}"
+        out[f"C{k}AZeroNs"] = n2(nsigma(f["params"][0], f["errors"][0], d[0], run["dd"]))
+        out[f"C{k}ZMax"] = n2(np.abs(z).max()); out[f"C{k}ZThree"] = str(int((np.abs(z) > 3).sum()))
+    assert out["COneZThree"] == "0" and out["CThreeZThree"] == "0", "runs 1/3 now have samples beyond 3 errors"
     out["CAccMean"] = tex_pm(C["a"], C["da"]); out["CAccMeanRel"] = tex_rel(C["a"], C["da"])
     out["MuC"] = tex_pm(C["mu"], C["dmu"]); out["MuCRel"] = tex_rel(C["mu"], C["dmu"])
     return out
@@ -372,6 +387,16 @@ def tables(r):
     (REPORT / "table_a.tex").write_text(_table(body, 4,
         r"המהירויות המתוקנות בשני השערים ומקדם החיכוך בכל אחת מארבע המדידות של חלק א׳, עם שגיאותיהם.",
         "tab:a", "part a per run"), encoding="utf-8")
+    # summary of the three parabolic fits (body)
+    body = [r"    מדידה & $a_0\ [\mathrm{m}]$ & $a_1\ [\mathrm{m/s}]$ & $a_2\ [\mathrm{m/s^2}]$ & $\chi^2_{red}$ & \textenglish{p-value} & $a\ [\mathrm{m/s^2}]$ \\ \hline"]
+    for i, run in enumerate(C["runs"], 1):
+        f = run["fit"]
+        cells = [f"${tex_pm(f['params'][j], f['errors'][j])}$" for j in range(3)]
+        cells += [f"${n2(f['chi2red'])}$", f"${n2(f['p'])}$", f"${tex_pm(run['a'], run['da'])}$"]
+        body.append(f"    {i} & " + " & ".join(cells) + r" \\ \hline")
+    (REPORT / "table_c.tex").write_text(_table(body, 7,
+        r"הפרמטרים של שלוש ההתאמות הפרבוליות בחלק ג׳, מדדי טיב ההתאמה שלהן והתאוצה שחולצה מכל אחת לפי נוסחה \eqref{eq:a}.",
+        "tab:c", "part c fits", small=True), encoding="utf-8")
     # raw part ג: the fit-window samples of each run, time from the window start, 4 pairs per row
     for i, run in enumerate(C["runs"], 1):
         pairs = list(zip(run["t"], run["d"]))
