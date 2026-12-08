@@ -13,6 +13,7 @@ Outputs (paths relative to this file):
   ../report/numbers.tex  -- one \\newcommand per reported value, already rounded (once results are written)
   results.json           -- unrounded values
 """
+import itertools
 import json
 import sys
 from pathlib import Path
@@ -249,6 +250,20 @@ def macros(r):
     out["LRel"] = tex_rel(A["L"], A["dL"])
     out["MuA"] = tex_pm(A["mu"], A["dmu"])
     out["MuARel"] = tex_rel(A["mu"], A["dmu"])
+    # per-run relative errors against the 5% threshold (the results text names runs 1-2 above, 3-4 below)
+    rels = [run["dmu"] / run["mu"] for run in A["runs"]]
+    assert [x > 0.05 for x in rels] == [True, True, False, False], rels
+    for k, run in zip(("One", "Two", "Three", "Four"), A["runs"]):
+        out[f"MuA{k}Rel"] = tex_rel(run["mu"], run["dmu"])
+    # consistency of the four runs: N_sigma (51) for every pair; the text reports the largest
+    pairs = {(i, j): nsigma(a["mu"], a["dmu"], b["mu"], b["dmu"])
+             for (i, a), (j, b) in itertools.combinations(enumerate(A["runs"], 1), 2)}
+    assert max(pairs.values()) < 3, pairs
+    out["MuANsMax"] = n2(max(pairs.values()))
+    # the two parts of the mean's error (text: the propagated part is the larger)
+    assert A["mu_inst"] > A["mu_stat"]
+    out["MuAStat"] = f"{round_2sf(A['mu_stat']):f}"
+    out["MuAInst"] = f"{round_2sf(A['mu_inst']):f}"
     out["FricRatio"] = n2(r["friction_ratio"] * 100) + r"\%"
     # part ב
     out["MassHanger"] = tex_pm(B["m"]["mean"] * 1e3, B["m"]["err"] * 1e3)   # g
@@ -407,8 +422,10 @@ def tables(r):
     pct = lambda v, e: "$" + tex_rel(v, e) + "$"
     res_table([(r"מרווח השנתות שנמדד, $d$", tex_pm(D_MEAS * 100, DD_MEAS * 100) + r"\U{cm}", pct(D_MEAS, DD_MEAS)),
                (r"המרחק בין השערים, $L$", tex_pm(A["L"], A["dL"]) + r"\U{m}", pct(A["L"], A["dL"])),
-               (r"מקדם החיכוך הממוצע, $\bar{\mu}$", tex_pm(A["mu"], A["dmu"]), pct(A["mu"], A["dmu"]))],
-              r"הגדלים שהתקבלו בחלק א׳ ושגיאותיהם.", "tab:res-a", "res_a.tex")
+               (r"מקדם החיכוך הממוצע, $\bar{\mu}$", tex_pm(A["mu"], A["dmu"]), pct(A["mu"], A["dmu"])),
+               (r"השגיאה הסטטיסטית של $\bar{\mu}$", f"{round_2sf(A['mu_stat']):f}", pct(A["mu"], A["mu_stat"])),
+               (r"השגיאה המועברת משגיאות המדידות, $\Delta \bar{\mu}_{inst}$", f"{round_2sf(A['mu_inst']):f}", pct(A["mu"], A["mu_inst"]))],
+              r"הגדלים שהתקבלו בחלק א׳ ושגיאותיהם. השגיאות היחסיות של שני חלקי השגיאה של $\bar{\mu}$ הן ביחס ל-$\bar{\mu}$.", "tab:res-a", "res_a.tex")
     fb = B["fit"]
     res_table([(r"מסת המנשא עם המשקולת, $m$", tex_pm(B["m"]["mean"] * 1e3, B["m"]["err"] * 1e3) + r"\U{g}", pct(B["m"]["mean"], B["m"]["err"])),
                (r"מסת הקרונית, $M$", tex_pm(B["M"]["mean"] * 1e3, B["M"]["err"] * 1e3) + r"\U{g}", pct(B["M"]["mean"], B["M"]["err"])),
