@@ -44,7 +44,7 @@ Precedence: no fixed order. When two sources conflict (briefing, instructor, M, 
 ## 3. Formulas (G 6–8, G "which formulas", C, M)
 1. `[staff]` (Moodle, G) Numbered-formula limit per experiment (Moodle). Excludes theory-background formulas (G p.1: "לא כולל הנוסחאות מהרקע התאורטי"; conflict C2 closed 2026-11-22). **Only explicitly written formulas count — citing a D number does not (M 3).**
 2. `[staff]` (G) Non-compact formula → own line + number. Inline unnumbered only if compact AND never referenced later.
-3. `[staff]` (G) Under every formula, define every symbol in it ("כאשר … הוא …").
+3. `[staff]` (G) Under every formula, define every symbol in it ("כאשר … הוא …"). Read literally (user, 2026-12-08): every symbol is defined again under the formula, even if the text above already introduced it (G p.1 item 7 defines F, m, a under its own example).
 4. `[staff]` (G) Reference as "(3)", e.g. "ממשוואות (1) ו-(2)".
 4a. `[user]` No slash fractions for quantities in math (write $\frac{1}{2}g$, not $g/2$); slashes are fine in units like cm/s² (user, 2026-10-28).
 4b. `[user]` Δ is reserved for errors (uncertainties); never use it for a time interval or other difference — name those with their own symbol, e.g. $t_d$ (user, 2026-10-30).
