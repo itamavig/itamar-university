@@ -387,6 +387,30 @@ def tables(r):
     (REPORT / "table_a.tex").write_text(_table(body, 4,
         r"המהירויות המתוקנות בשני השערים ומקדם החיכוך בכל אחת מארבע המדידות של חלק א׳, עם שגיאותיהם.",
         "tab:a", "part a per run"), encoding="utf-8")
+    # results tables (body): quantity, value with its unit, relative error
+    def res_table(rows, caption, label, name):
+        body = [r"    גודל & ערך & שגיאה יחסית \\ \hline"]
+        body += [f"    {q} & ${v}$ & {rel} \\\\ \\hline" for q, v, rel in rows]
+        (REPORT / name).write_text(_table(body, 3, caption, label, name), encoding="utf-8")
+    pct = lambda v, e: "$" + tex_rel(v, e) + "$"
+    res_table([(r"מרווח השנתות שנמדד, $d$", tex_pm(D_MEAS * 100, DD_MEAS * 100) + r"\U{cm}", pct(D_MEAS, DD_MEAS)),
+               (r"המרחק בין השערים, $L$", tex_pm(A["L"], A["dL"]) + r"\U{m}", pct(A["L"], A["dL"])),
+               (r"מקדם החיכוך הממוצע, $\bar{\mu}$", tex_pm(A["mu"], A["dmu"]), pct(A["mu"], A["dmu"]))],
+              r"הגדלים שהתקבלו בחלק א׳ ושגיאותיהם.", "tab:res-a", "res_a.tex")
+    fb = B["fit"]
+    res_table([(r"מסת המנשא עם המשקולת, $m$", tex_pm(B["m"]["mean"] * 1e3, B["m"]["err"] * 1e3) + r"\U{g}", pct(B["m"]["mean"], B["m"]["err"])),
+               (r"מסת הקרונית, $M$", tex_pm(B["M"]["mean"] * 1e3, B["M"]["err"] * 1e3) + r"\U{g}", pct(B["M"]["mean"], B["M"]["err"])),
+               (r"$a_0$", tex_pm(fb["params"][0] * 100, fb["errors"][0] * 100) + r"\U{cm}", pct(fb["params"][0], fb["errors"][0])),
+               (r"$a_1$", tex_pm(fb["params"][1], fb["errors"][1]) + r"\U{s^2/m}", pct(fb["params"][1], fb["errors"][1])),
+               (r"$\chi^2_{red}$", n2(fb["chi2red"]), "--"),
+               (r"\textenglish{p-value}", n2(fb["p"]), "--"),
+               (r"תאוצת הכובד, $g$", tex_pm(B["g"], B["dg"]) + r"\U{m/s^2}", pct(B["g"], B["dg"]))],
+              r"המסות, הפרמטרים של ההתאמה הלינארית, מדדי טיב ההתאמה ותאוצת הכובד שחולצה בחלק ב׳.", "tab:res-b", "res_b.tex")
+    res_table([(r"מסת הקרונית, $M$", tex_pm(C["M"]["mean"] * 1e3, C["M"]["err"] * 1e3) + r"\U{g}", pct(C["M"]["mean"], C["M"]["err"])),
+               (r"מסת הנגרר, $M_0$", tex_pm(C["M0"]["mean"] * 1e3, C["M0"]["err"] * 1e3) + r"\U{g}", pct(C["M0"]["mean"], C["M0"]["err"])),
+               (r"התאוצה הממוצעת, $\bar{a}$", tex_pm(C["a"], C["da"]) + r"\U{m/s^2}", pct(C["a"], C["da"])),
+               (r"מקדם החיכוך של הנגרר, $\mu$", tex_pm(C["mu"], C["dmu"]), pct(C["mu"], C["dmu"]))],
+              r"המסות, התאוצה הממוצעת של שלוש המדידות ומקדם החיכוך של הנגרר בחלק ג׳.", "tab:res-c", "res_c.tex")
     # summary of the three parabolic fits (body)
     body = [r"    מדידה & $a_0\ [\mathrm{m}]$ & $a_1\ [\mathrm{m/s}]$ & $a_2\ [\mathrm{m/s^2}]$ & $\chi^2_{red}$ & \textenglish{p-value} & $a\ [\mathrm{m/s^2}]$ \\ \hline"]
     for i, run in enumerate(C["runs"], 1):
