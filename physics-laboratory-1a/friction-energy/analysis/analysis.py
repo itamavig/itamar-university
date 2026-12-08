@@ -367,15 +367,20 @@ def tables(r):
     (REPORT / "raw_a.tex").write_text(_table(body, 7,
         r"המהירויות בשני השערים בחלק א׳, שגיאות ההתאמה שלהן והשגיאות היחסיות, כפי שהתקבלו מתוכנת \textenglish{Capstone}, לפני התיקון לפי נוסחה \eqref{eq:vcorr}.",
         "tab:raw-a", "part a raw", small=True), encoding="utf-8")
-    # raw part ב: one row per release position, six speeds
+    # raw part ב: two rows per release position (measurements 1-3, then 4-6), each speed with its
+    # fit error and relative error. The position cell spans both rows: no rule under it (\cline{2-7}).
     i0 = next(k for k, q in enumerate(rows) if q[0] == "height / velocity")
     data = [q for q in rows[i0 + 2:] if isinstance(q[0], int) and q[3] is not None]
-    body = [r"    מיקום השחרור $[\mathrm{cm}]$ & \multicolumn{6}{c|}{$v_C\ [\mathrm{m/s}]$ (שגיאת ההתאמה)} \\ \hline"]
+    two = lambda a, b: r"\begin{tabular}{@{}c@{}}" + a + r" \\ " + b + r"\end{tabular}"  # a two-line header cell
+    head = two(r"$v_C \pm \Delta v_C$", r"$[\mathrm{m/s}]$") + " & " + two("שגיאה", "יחסית")
+    body = ["    " + two("מיקום השחרור", r"$[\mathrm{cm}]$") + " & " + " & ".join([head] * 3) + r" \\ \hline"]
     for loc in dict.fromkeys(q[1] for q in data):
-        cells = [f"${_speed(q[3])}\\ ({_raw(q[4])})$" for q in data if q[1] == loc]
-        body.append(f"    {_raw(loc)} & " + " & ".join(cells) + r" \\ \hline")
+        cells = [f"${_speed(q[3])} \\pm {_raw(q[4])}$ & ${tex_rel(q[3], q[4])}$" for q in data if q[1] == loc]
+        assert len(cells) == 6, (loc, len(cells))
+        body.append(f"    {_raw(loc)} & " + " & ".join(cells[:3]) + r" \\ \cline{2-7}")
+        body.append("     & " + " & ".join(cells[3:]) + r" \\ \hline")
     (REPORT / "raw_b.tex").write_text(_table(body, 7,
-        r"מיקומי השחרור בחלק ב׳ ושש המהירויות בכל מיקום, עם שגיאות ההתאמה שלהן בסוגריים, כפי שהתקבלו מתוכנת \textenglish{Capstone}, לפני התיקון לפי נוסחה \eqref{eq:vcorr}. מיקום האפס הוא $79.6\U{cm}$.",
+        r"מיקומי השחרור בחלק ב׳ ושש המהירויות $v_C$ בכל מיקום, עם שגיאות ההתאמה שלהן $\Delta v_C$ והשגיאות היחסיות, כפי שהתקבלו מתוכנת \textenglish{Capstone}, לפני התיקון לפי נוסחה \eqref{eq:vcorr}. בכל מיקום, השורה העליונה מכילה את מדידות 1 עד 3 והתחתונה את מדידות 4 עד 6. מיקום האפס הוא $79.6\U{cm}$.",
         "tab:raw-b", "part b raw", small=True), encoding="utf-8")
     # derived part ב: per height, each value with its relative error
     rel = lambda v, e: "$" + tex_rel(v, e) + "$"
