@@ -24,12 +24,14 @@ Drafts. Nothing here is sent until the user says so; the user sends it.
 
 תודה,
 
-## Draft 3 — 2026-12-07, ready, not sent (todos.md 8g). The user sends it. The push-check question was dropped the same day: the plan now uses the residuals with a 3σ threshold (user)
+## Draft 3 — 2026-12-07, ready, not sent (todos.md 8g). Goal-1 criterion question added 2026-12-08 (user). The user sends it. The push-check question was dropped the same day: the plan now uses the residuals with a 3σ threshold (user)
 
 שלום שחף,
 
 שאלה נוספת על הדו״ח.
 
 בחלק של שימור האנרגיה, בתדריך (סעיף 1.4.3) ההתאמה היא של הגובה h כתלות בריבוע המהירות v². למה בכיוון הזה, ולא ריבוע המהירות כתלות בגובה?
+
+שאלה נוספת, על המטרה הראשונה של הניסוי (הזנחת עבודת כוח החיכוך): לפי מאזן האנרגיה mgh = ½(M+m)v² + μMgh, הזנחת החיכוך מקטינה את g שמתקבל מההתאמה בשבר μM/m. איזה קריטריון צריך לשמש כדי לקבוע שהחיכוך זניח? האם להשוות את השבר הזה לשגיאה היחסית של g, או להשוות את μ ל-m/M בדרך אחרת? אצלי μM/m ≈ 3%, והשגיאה היחסית של g היא כ-0.7%.
 
 תודה,
