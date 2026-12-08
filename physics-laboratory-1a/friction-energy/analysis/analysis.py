@@ -430,7 +430,7 @@ def tables(r):
                (r"השגיאה הסטטיסטית של $\bar{\mu}$", r"$\Delta \bar{\mu}_{stat}$", f"{round_2sf(A['mu_stat']):f}", "--"),
                ("השגיאה המועברת משגיאות המדידות", r"$\Delta \bar{\mu}_{inst}$", f"{round_2sf(A['mu_inst']):f}", "--"),
                (r"השגיאה הנובעת משגיאות $g$ ו-$L$", r"$\Delta \bar{\mu}_{g,L}$", f"{round_2sf(A['mu_shared']):f}", "--")],
-              r"הגדלים שהתקבלו בחלק א׳ ושגיאותיהם.", "tab:res-a", "res_a.tex", approved=True)  # user, 2026-12-08
+              r"מרווח השנתות, המרחק בין השערים ומקדם החיכוך הממוצע בחלק א׳, עם שגיאותיהם, ושלושת חלקי השגיאה של מקדם החיכוך הממוצע.", "tab:res-a", "res_a.tex")
     fb = B["fit"]
     res_table([("מסת המנשא עם המשקולת", "$m$", tex_pm(B["m"]["mean"] * 1e3, B["m"]["err"] * 1e3) + r"\U{g}", pct(B["m"]["mean"], B["m"]["err"])),
                ("מסת הקרונית", "$M$", tex_pm(B["M"]["mean"] * 1e3, B["M"]["err"] * 1e3) + r"\U{g}", pct(B["M"]["mean"], B["M"]["err"])),
