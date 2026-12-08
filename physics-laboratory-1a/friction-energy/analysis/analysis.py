@@ -157,7 +157,7 @@ def window(d):
 
 
 # Recording errors, removed before the window search (G: recording errors are dropped and said so in
-# Results). PENDING the user's OK (2026-12-08): run 1, t = 0.05 s reads 0.83 m between 1.42 and 1.38 m,
+# Results). Approved by the user 2026-12-08: run 1, t = 0.05 s reads 0.83 m between 1.42 and 1.38 m,
 # a 0.55 m jump in 0.05 s and back, before the motion.
 RECORDING_ERRORS = {0: [0.05]}
 
