@@ -93,5 +93,7 @@ Lab done 2026-11-30. Submission: 2026-12-14 (user, 2026-12-06).
     2026-12-08 (user): the 120 mm was a single ruler reading, one end at the ruler's zero, so ΔD = 1 mm/√12 (one resolution error) and Δd = ΔD/12 stand as computed.
   - [ ] 9g. Body references to the raw tables of parts ב and ג (raw_b, raw_c_1-3 are never cited in the Results). Part א done 2026-12-08.
   - [ ] 9h. Tables res-b and res-c show the masses' relative errors as 7.2·10⁻⁴ %, 5.8·10⁻⁵ %, 3.0·10⁻⁴ % (tex_rel switches to scientific notation below 0.001). Decide the format with the user (e.g. 0.00072%).
+  - [ ] 9i. Found 2026-12-08, not fixed (waits for the user): in part א the g and L errors are shared by all four μ_i, but (8) puts them in each Δμ_i and (9) then treats them as independent, which shrinks their share in Δμ̄ by √4 = 2. Adding them once to μ̄ instead: Δμ̄ = 0.00019, not 0.00018. Same question for any shared term (and for the spacing term if 8e goes to the literature g).
+    8e scratch (2026-12-08): with the literature g (9.81 ± 0.10) μ̄ = 0.00525 ± 0.00017 (3.2%), every μ_i × 0.915 (= g_meas/g_lit), relative errors unchanged (8.6/6.3/4.4/2.9%). With g_lit the spacing correction no longer cancels: μ ∝ d², the 2Δd/d term (0.48%) enters. Uncorrected speeds + g_lit would give 0.00756.
 - [ ] 10. Discussion
 - [ ] 11. Checklist pass (../checklist.pdf), cover dates, `make FINAL=1`, submit
