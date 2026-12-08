@@ -383,7 +383,41 @@ a = 2a_2 \pm 2\Delta a_2
 הקשר הלינארי בין $h$ ל-$v^2$ בחלק ב׳, והתאוצה הקבועה בחלק ג׳, ייבחנו באמצעות מדדים אלה. השוואה בין שני ערכים תיעשה באמצעות מדד $N_\sigma$, לפי נוסחה (51) בחוברת, ושני ערכים נחשבים תואמים אם $N_\sigma \le 3$.
 
 \section*{תוצאות}
-\TODO{תוצאות}
+% Layout draft 2026-12-08 (todo 9d): figures and tables placed for review; results text at 9f.
+% Part ג body run = run 1 for now (which run goes in the body: asked 2026-12-08).
+\subsection*{חלק ב׳ -- שימור אנרגיה ותאוצת הכובד}
+\begin{figure}[H]
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/b_fit.pdf}
+    \caption{\added{גובה המנשא $h$ בסנטימטרים כתלות בריבוע המהירות המתוקנת $v^2$ במטר בריבוע לשנייה בריבוע, וההתאמה הלינארית לפי נוסחה~\eqref{eq:lin}. צלבי השגיאה קטנים מכדי להיראות.}}
+    \label{fig:b-fit}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/b_res.pdf}
+    \caption{\added{גרף השארים של ההתאמה הלינארית: ההפרש בין הגובה הנמדד לבין ערך פונקציית ההתאמה, בסנטימטרים, כתלות ב-$v^2$ במטר בריבוע לשנייה בריבוע. צלבי השגיאה האופקיים קטנים מכדי להיראות.}}
+    \label{fig:b-res}
+  \end{minipage}
+\end{figure}
+
+\subsection*{חלק ג׳ -- מקדם החיכוך של נגרר החיכוך}
+\begin{figure}[H]
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/c_fit_1.pdf}
+    \caption{\added{מרחק הקרונית מהסונאר $d$ במטרים כתלות בזמן $t$ בשניות מתחילת תחום ההתאמה, במדידה 1 של חלק ג׳, וההתאמה הפרבולית לפי נוסחה~\eqref{eq:parab}. צלבי השגיאה קטנים מכדי להיראות.}}
+    \label{fig:c-fit-1}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/c_res_1.pdf}
+    \caption{\added{גרף השארים של ההתאמה הפרבולית במדידה 1: ההפרש בין המרחק הנמדד לבין ערך פונקציית ההתאמה, בסנטימטרים, כתלות ב-$t$ בשניות. צלבי השגיאה האופקיים קטנים מכדי להיראות.}}
+    \label{fig:c-res-1}
+  \end{minipage}
+\end{figure}
+
+\TODO{טקסט התוצאות: שלב 9f}
 
 \section*{דיון}
 \subsection*{עמידה במטרות}
@@ -399,6 +433,44 @@ a = 2a_2 \pm 2\Delta a_2
 \TODO{שאלת מדריך}
 
 \section*{נספחים}
-\TODO{נספחים}
+\subsection*{נספח א׳ -- נתונים גולמיים}
+\input{raw_a.tex}
+\input{raw_b.tex}
+\input{raw_c_1.tex}
+\input{raw_c_2.tex}
+\input{raw_c_3.tex}
+\subsection*{נספח ב׳ -- ערכים מחושבים}
+\input{table_a.tex}
+\input{table_b.tex}
+\subsection*{נספח ג׳ -- התאמות נוספות בחלק ג׳}
+\begin{figure}[H]
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/c_fit_2.pdf}
+    \caption{\added{מרחק הקרונית מהסונאר $d$ במטרים כתלות בזמן $t$ בשניות מתחילת תחום ההתאמה, במדידה 2 של חלק ג׳, וההתאמה הפרבולית לפי נוסחה~\eqref{eq:parab}. צלבי השגיאה קטנים מכדי להיראות.}}
+    \label{fig:c-fit-2}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/c_res_2.pdf}
+    \caption{\added{גרף השארים של ההתאמה הפרבולית במדידה 2: ההפרש בין המרחק הנמדד לבין ערך פונקציית ההתאמה, בסנטימטרים, כתלות ב-$t$ בשניות. צלבי השגיאה האופקיים קטנים מכדי להיראות.}}
+    \label{fig:c-res-2}
+  \end{minipage}
+\end{figure}
+\begin{figure}[H]
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/c_fit_3.pdf}
+    \caption{\added{מרחק הקרונית מהסונאר $d$ במטרים כתלות בזמן $t$ בשניות מתחילת תחום ההתאמה, במדידה 3 של חלק ג׳, וההתאמה הפרבולית לפי נוסחה~\eqref{eq:parab}. צלבי השגיאה קטנים מכדי להיראות.}}
+    \label{fig:c-fit-3}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/c_res_3.pdf}
+    \caption{\added{גרף השארים של ההתאמה הפרבולית במדידה 3: ההפרש בין המרחק הנמדד לבין ערך פונקציית ההתאמה, בסנטימטרים, כתלות ב-$t$ בשניות. צלבי השגיאה האופקיים קטנים מכדי להיראות.}}
+    \label{fig:c-res-3}
+  \end{minipage}
+\end{figure}
+
 
 \end{document}
