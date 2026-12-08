@@ -359,14 +359,14 @@ def _speed(v):
 def tables(r):
     A, B, C = r["part_a"], r["part_b"], r["part_c"]
     rows = sheet_rows("parts a,b")
-    # raw part א
+    # raw part א, with the relative fit error of each speed
     j = next(k for k, q in enumerate(rows) if q[0] == "velocity")
-    body = [r"    מדידה & $v_{A,C}\ [\mathrm{m/s}]$ & שגיאת ההתאמה $[\mathrm{m/s}]$ & $v_{B,C}\ [\mathrm{m/s}]$ & שגיאת ההתאמה $[\mathrm{m/s}]$ \\ \hline"]
+    body = [r"    מדידה & $v_{A,C}\ [\mathrm{m/s}]$ & שגיאת ההתאמה $[\mathrm{m/s}]$ & שגיאה יחסית & $v_{B,C}\ [\mathrm{m/s}]$ & שגיאת ההתאמה $[\mathrm{m/s}]$ & שגיאה יחסית \\ \hline"]
     for q in rows[j + 2:j + 6]:
-        body.append(f"    {q[0]} & {_speed(q[1])} & {_raw(q[2])} & {_speed(q[4])} & {_raw(q[5])} \\\\ \\hline")
-    (REPORT / "raw_a.tex").write_text(_table(body, 5,
-        r"המהירויות בשני השערים בחלק א׳ ושגיאות ההתאמה שלהן, כפי שהתקבלו מתוכנת \textenglish{Capstone}, לפני התיקון לפי נוסחה \eqref{eq:vcorr}.",
-        "tab:raw-a", "part a raw"), encoding="utf-8")
+        body.append(f"    {q[0]} & {_speed(q[1])} & {_raw(q[2])} & ${tex_rel(q[1], q[2])}$ & {_speed(q[4])} & {_raw(q[5])} & ${tex_rel(q[4], q[5])}$ \\\\ \\hline")
+    (REPORT / "raw_a.tex").write_text(_table(body, 7,
+        r"המהירויות בשני השערים בחלק א׳, שגיאות ההתאמה שלהן והשגיאות היחסיות, כפי שהתקבלו מתוכנת \textenglish{Capstone}, לפני התיקון לפי נוסחה \eqref{eq:vcorr}.",
+        "tab:raw-a", "part a raw", small=True), encoding="utf-8")
     # raw part ב: one row per release position, six speeds
     i0 = next(k for k, q in enumerate(rows) if q[0] == "height / velocity")
     data = [q for q in rows[i0 + 2:] if isinstance(q[0], int) and q[3] is not None]
