@@ -17,13 +17,16 @@ import json
 import sys
 from pathlib import Path
 
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 import numpy as np
 import openpyxl
 from scipy import stats as sps
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # lab root, for labtools
 from labtools.fit import calc_stats, linear, odr_fit  # noqa: E402
-from labtools.rounding import write_numbers  # noqa: E402
+from labtools.rounding import round_2sf, tex_number, tex_pm, tex_rel, write_numbers  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -211,7 +214,8 @@ def part_c(g, dg):
             t2 = tt[drop:] - tt[drop]
             fit = fit_summary(parab, first["params"], t2, dx[drop:], yy[drop:], dy[drop:])
         a2, da2 = fit["params"][2], fit["errors"][2]
-        runs.append({"start": s, "end": e, "t_start": float(t[s]), "t_end": float(t[e]),
+        runs.append({"t": tt.tolist(), "d": yy.tolist(), "dt": dt, "dd": dd,
+                     "start": s, "end": e, "t_start": float(t[s]), "t_end": float(t[e]),
                      "rest": rest, "n": int(e - s + 1), "z_first": [float(v) for v in z[:5]],
                      "dropped": drop, "fit_full": first, "fit": fit,
                      "a": 2 * a2, "da": 2 * da2})                                 # report (16)
@@ -227,10 +231,152 @@ def part_c(g, dg):
             "mu": float(mu), "dmu": float(dmu)}
 
 
-def macros(results):
-    """Every reported value as LaTeX, already rounded: {macro name (letters only): string}.
-    Filled once the user has reviewed the numbers (todo 9)."""
-    return {}
+# ---------------------------------------------------------------- report outputs
+def n2(v):
+    """Value without error, 2 significant figures (booklet rounding)."""
+    return tex_number(round_2sf(v))
+
+
+def macros(r):
+    """Every reported value as LaTeX, already rounded: {macro name (letters only): string}."""
+    A, B, C = r["part_a"], r["part_b"], r["part_c"]
+    out = {}
+    # flag spacing
+    out["DMeas"] = tex_pm(D_MEAS * 100, DD_MEAS * 100)                 # cm
+    out["DMeasRel"] = tex_rel(D_MEAS, DD_MEAS)
+    # part א
+    out["LVal"] = tex_pm(A["L"], A["dL"])
+    out["LRel"] = tex_rel(A["L"], A["dL"])
+    out["MuA"] = tex_pm(A["mu"], A["dmu"])
+    out["MuARel"] = tex_rel(A["mu"], A["dmu"])
+    out["FricRatio"] = n2(r["friction_ratio"] * 100) + r"\%"
+    # part ב
+    out["MassHanger"] = tex_pm(B["m"]["mean"] * 1e3, B["m"]["err"] * 1e3)   # g
+    out["MassCart"] = tex_pm(B["M"]["mean"] * 1e3, B["M"]["err"] * 1e3)     # g
+    f = B["fit"]
+    out["BAZero"] = tex_pm(f["params"][0] * 100, f["errors"][0] * 100)     # cm
+    out["BAZeroRel"] = tex_rel(f["params"][0], f["errors"][0])
+    out["BAOne"] = tex_pm(f["params"][1], f["errors"][1])                  # s^2/m
+    out["BAOneRel"] = tex_rel(f["params"][1], f["errors"][1])
+    out["BChi"] = n2(f["chi2red"]); out["BP"] = n2(f["p"])
+    out["BAZeroNs"] = n2(abs(f["params"][0]) / f["errors"][0])             # a0 vs 0, D(53)
+    out["GVal"] = tex_pm(B["g"], B["dg"]); out["GRel"] = tex_rel(B["g"], B["dg"])
+    out["GNs"] = n2(B["g_nsigma"])
+    # part ג
+    out["MassCartC"] = tex_pm(C["M"]["mean"] * 1e3, C["M"]["err"] * 1e3)
+    out["MassSled"] = tex_pm(C["M0"]["mean"] * 1e3, C["M0"]["err"] * 1e3)
+    for k, run in zip(("One", "Two", "Three"), C["runs"]):
+        f = run["fit"]
+        for j, name in enumerate(("AZero", "AOne", "ATwo")):
+            out[f"C{k}{name}"] = tex_pm(f["params"][j], f["errors"][j])
+            out[f"C{k}{name}Rel"] = tex_rel(f["params"][j], f["errors"][j])
+        out[f"C{k}Chi"] = n2(f["chi2red"]); out[f"C{k}P"] = n2(f["p"])
+        out[f"C{k}Acc"] = tex_pm(run["a"], run["da"]); out[f"C{k}AccRel"] = tex_rel(run["a"], run["da"])
+        out[f"C{k}TStart"] = f"{run['t_start']:.2f}"; out[f"C{k}TEnd"] = f"{run['t_end']:.2f}"
+        out[f"C{k}N"] = str(run["n"])
+        assert run["dropped"] == 0, "push check now removes samples: fix the results text"
+    out["CAccMean"] = tex_pm(C["a"], C["da"]); out["CAccMeanRel"] = tex_rel(C["a"], C["da"])
+    out["MuC"] = tex_pm(C["mu"], C["dmu"]); out["MuCRel"] = tex_rel(C["mu"], C["dmu"])
+    return out
+
+
+def _errorbar_fig(x, y, dx, dy, xf, yf, xlabel, ylabel, title, path, fit_label):
+    fig, ax = plt.subplots(figsize=(5.5, 3.6))
+    ax.errorbar(x, y, xerr=dx, yerr=dy, fmt=".b", ecolor="gray", label="data")
+    ax.plot(xf, yf, c="r", alpha=0.6, label=fit_label)
+    ax.set_xlabel(xlabel); ax.set_ylabel(ylabel)
+    ax.set_title(title)  # every graph has a title (Tamir's grading, report-rules §6.1)
+    ax.grid(True); ax.legend(); fig.tight_layout(); fig.savefig(path); plt.close(fig)
+
+
+def _residual_fig(x, res, dx, dy, xlabel, ylabel, title, path):
+    fig, ax = plt.subplots(figsize=(5.5, 3.6))
+    ax.errorbar(x, res, xerr=dx, yerr=dy, fmt=".b", ecolor="gray", label="residuals")
+    ax.hlines(0, min(x), max(x), colors="r", linestyles="dashed")
+    ax.set_xlabel(xlabel); ax.set_ylabel(ylabel)
+    ax.set_title(title)
+    ax.grid(True); ax.legend(); fig.tight_layout(); fig.savefig(path); plt.close(fig)
+
+
+def figures(r):
+    B, C = r["part_b"], r["part_c"]
+    x, dx = np.array(B["x"]), np.array(B["dx"])
+    h = np.array([q["h"] for q in B["heights"]]); dh = np.array([q["dh"] for q in B["heights"]])
+    f = B["fit"]; xf = np.linspace(0, x.max() * 1.05, 100)
+    _errorbar_fig(x, h * 100, dx, dh * 100, xf, linear(f["params"], xf) * 100,
+                  r"$v^2$ [m$^2$/s$^2$]", r"$h$ [cm]", "Hanger height vs. squared cart speed",
+                  FIGURES / "b_fit.pdf", "linear fit")
+    _residual_fig(x, np.array(f["residuals"]) * 100, dx, dh * 100, r"$v^2$ [m$^2$/s$^2$]",
+                  r"$h - f(v^2)$ [cm]", "Residuals of the linear fit", FIGURES / "b_res.pdf")
+    for i, run in enumerate(C["runs"], 1):
+        t, d = np.array(run["t"]), np.array(run["d"]); f = run["fit"]
+        tf = np.linspace(0, t.max(), 200)
+        n = np.full_like(t, run["dt"]); m = np.full_like(d, run["dd"])
+        _errorbar_fig(t, d, n, m, tf, parab(f["params"], tf), r"$t$ [s]", r"$d$ [m]",
+                      f"Cart distance from the sonar vs. time (run {i})", FIGURES / f"c_fit_{i}.pdf",
+                      "parabolic fit")
+        _residual_fig(t, np.array(f["residuals"]) * 100, n, m * 100, r"$t$ [s]", r"$d - f(t)$ [cm]",
+                      f"Residuals of the parabolic fit (run {i})", FIGURES / f"c_res_{i}.pdf")
+
+
+def _table(lines_body, cols, caption, label, comment):
+    return "\n".join([f"% Generated by analysis/analysis.py ({comment}) -- do not edit by hand.",
+                      r"\begin{table}[H]", r"  \centering", r"  \renewcommand{\arraystretch}{1.2}",
+                      rf"  \begin{{tabular}}{{|{'|'.join('c' * cols)}|}}", r"    \hline"]
+                     + lines_body + [r"  \end{tabular}", rf"  \caption{{{caption}}}",
+                                     rf"  \label{{{label}}}", r"\end{table}"]) + "\n"
+
+
+def _raw(v):
+    """Raw readings exactly as recorded (raw-data tables are not rounded, report-rules §5)."""
+    return f"{v:g}"
+
+
+def tables(r):
+    A, B, C = r["part_a"], r["part_b"], r["part_c"]
+    rows = sheet_rows("parts a,b")
+    # raw part א
+    j = next(k for k, q in enumerate(rows) if q[0] == "velocity")
+    body = [r"    מדידה & $v_{A,C}\ [\mathrm{m/s}]$ & שגיאת ההתאמה $[\mathrm{m/s}]$ & $v_{B,C}\ [\mathrm{m/s}]$ & שגיאת ההתאמה $[\mathrm{m/s}]$ \\ \hline"]
+    for q in rows[j + 2:j + 6]:
+        body.append(f"    {q[0]} & {_raw(q[1])} & {_raw(q[2])} & {_raw(q[4])} & {_raw(q[5])} \\\\ \\hline")
+    (REPORT / "raw_a.tex").write_text(_table(body, 5,
+        r"המהירויות בשני השערים בחלק א׳ ושגיאות ההתאמה שלהן, כפי שהתקבלו מתוכנת \textenglish{Capstone}, לפני התיקון לפי נוסחה \eqref{eq:vcorr}.",
+        "tab:raw-a", "part a raw"), encoding="utf-8")
+    # raw part ב: one row per release position, six speeds
+    i0 = next(k for k, q in enumerate(rows) if q[0] == "height / velocity")
+    data = [q for q in rows[i0 + 2:] if isinstance(q[0], int) and q[3] is not None]
+    body = [r"    מיקום השחרור $[\mathrm{cm}]$ & \multicolumn{6}{c|}{$v_C\ [\mathrm{m/s}]$ (שגיאת ההתאמה)} \\ \hline"]
+    for loc in dict.fromkeys(q[1] for q in data):
+        cells = [f"${_raw(q[3])}\\ ({_raw(q[4])})$" for q in data if q[1] == loc]
+        body.append(f"    {_raw(loc)} & " + " & ".join(cells) + r" \\ \hline")
+    (REPORT / "raw_b.tex").write_text(_table(body, 7,
+        r"מיקומי השחרור בחלק ב׳ ושש המהירויות בכל מיקום, עם שגיאות ההתאמה שלהן בסוגריים, כפי שהתקבלו מתוכנת \textenglish{Capstone}, לפני התיקון לפי נוסחה \eqref{eq:vcorr}. מיקום האפס הוא $79.6\U{cm}$.",
+        "tab:raw-b", "part b raw"), encoding="utf-8")
+    # derived part ב: per height
+    body = [r"    $h\ [\mathrm{cm}]$ & $v\ [\mathrm{m/s}]$ & $v^2\ [\mathrm{m^2/s^2}]$ \\ \hline"]
+    for q, x, dx in zip(B["heights"], B["x"], B["dx"]):
+        body.append(f"    ${tex_pm(q['h'] * 100, q['dh'] * 100)}$ & ${tex_pm(q['v'], q['dv'])}$ & ${tex_pm(x, dx)}$ \\\\ \\hline")
+    (REPORT / "table_b.tex").write_text(_table(body, 3,
+        r"הגובה, המהירות המתוקנת הממוצעת וריבועה בכל אחד משמונת הגבהים של חלק ב׳, עם שגיאותיהם.",
+        "tab:b", "part b per height"), encoding="utf-8")
+    # derived part א
+    body = [r"    מדידה & $v_A\ [\mathrm{m/s}]$ & $v_B\ [\mathrm{m/s}]$ & $\mu_i$ \\ \hline"]
+    for k, q in enumerate(A["runs"], 1):
+        body.append(f"    {k} & ${tex_pm(q['vA'], q['dvA'])}$ & ${tex_pm(q['vB'], q['dvB'])}$ & ${tex_pm(q['mu'], q['dmu'])}$ \\\\ \\hline")
+    (REPORT / "table_a.tex").write_text(_table(body, 4,
+        r"המהירויות המתוקנות בשני השערים ומקדם החיכוך בכל אחת מארבע המדידות של חלק א׳, עם שגיאותיהם.",
+        "tab:a", "part a per run"), encoding="utf-8")
+    # raw part ג: the fit-window samples of each run, time from the window start, 4 pairs per row
+    for i, run in enumerate(C["runs"], 1):
+        pairs = list(zip(run["t"], run["d"]))
+        body = ["    " + " & ".join([r"$t\ [\mathrm{s}]$ & $d\ [\mathrm{m}]$"] * 4) + r" \\ \hline"]
+        for k in range(0, len(pairs), 4):
+            chunk = pairs[k:k + 4] + [("", "")] * (4 - len(pairs[k:k + 4]))
+            body.append("    " + " & ".join(f"{t:.2f} & {d:.2f}" if t != "" else " & " for t, d in chunk) + r" \\ \hline")
+        (REPORT / f"raw_c_{i}.tex").write_text(_table(body, 8,
+            f"דגימות הסונאר בתחום ההתאמה של מדידה {i} בחלק ג׳. הזמן נמדד מתחילת התחום.",
+            f"tab:raw-c-{i}", f"part c run {i} raw"), encoding="utf-8")
 
 
 def main():
@@ -241,6 +387,8 @@ def main():
     results = {"part_a": A, "part_b": B, "part_c": C,
                "friction_ratio": A["mu"] * B["M"]["mean"] / B["m"]["mean"]}
     write_numbers(macros(results), REPORT / "numbers.tex")
+    figures(results)
+    tables(results)
     (HERE / "results.json").write_text(json.dumps(results, indent=2, ensure_ascii=False))
     return results
 
