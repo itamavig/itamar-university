@@ -416,15 +416,20 @@ def tables(r):
         "tab:a", "part a per run", small=True), encoding="utf-8")
     # results tables (body): quantity, value with its unit, relative error
     def res_table(rows, caption, label, name):
-        body = [r"    גודל & ערך & שגיאה יחסית \\ \hline"]
-        body += [f"    {q} & ${v}$ & {rel} \\\\ \\hline" for q, v, rel in rows]
-        (REPORT / name).write_text(_table(body, 3, caption, label, name), encoding="utf-8")
+        """rows: (quantity, value, rel) or, with a symbol column, (quantity, symbol, value, rel)."""
+        if len(rows[0]) == 4:
+            body = [r"    גודל & סימן & ערך & שגיאה יחסית \\ \hline"]
+            body += [f"    {q} & {sym} & ${v}$ & {rel} \\\\ \\hline" for q, sym, v, rel in rows]
+        else:
+            body = [r"    גודל & ערך & שגיאה יחסית \\ \hline"]
+            body += [f"    {q} & ${v}$ & {rel} \\\\ \\hline" for q, v, rel in rows]
+        (REPORT / name).write_text(_table(body, len(rows[0]), caption, label, name), encoding="utf-8")
     pct = lambda v, e: "$" + tex_rel(v, e) + "$"
-    res_table([(r"מרווח השנתות שנמדד, $d$", tex_pm(D_MEAS * 100, DD_MEAS * 100) + r"\U{cm}", pct(D_MEAS, DD_MEAS)),
-               (r"המרחק בין השערים, $L$", tex_pm(A["L"], A["dL"]) + r"\U{m}", pct(A["L"], A["dL"])),
-               (r"מקדם החיכוך הממוצע, $\bar{\mu}$", tex_pm(A["mu"], A["dmu"]), pct(A["mu"], A["dmu"])),
-               (r"השגיאה הסטטיסטית של $\bar{\mu}$", f"{round_2sf(A['mu_stat']):f}", pct(A["mu"], A["mu_stat"])),
-               (r"השגיאה המועברת משגיאות המדידות, $\Delta \bar{\mu}_{inst}$", f"{round_2sf(A['mu_inst']):f}", pct(A["mu"], A["mu_inst"]))],
+    res_table([("מרווח השנתות שנמדד", "$d$", tex_pm(D_MEAS * 100, DD_MEAS * 100) + r"\U{cm}", pct(D_MEAS, DD_MEAS)),
+               ("המרחק בין השערים", "$L$", tex_pm(A["L"], A["dL"]) + r"\U{m}", pct(A["L"], A["dL"])),
+               ("מקדם החיכוך הממוצע", r"$\bar{\mu}$", tex_pm(A["mu"], A["dmu"]), pct(A["mu"], A["dmu"])),
+               (r"השגיאה הסטטיסטית של $\bar{\mu}$", "--", f"{round_2sf(A['mu_stat']):f}", pct(A["mu"], A["mu_stat"])),
+               ("השגיאה המועברת משגיאות המדידות", r"$\Delta \bar{\mu}_{inst}$", f"{round_2sf(A['mu_inst']):f}", pct(A["mu"], A["mu_inst"]))],
               r"הגדלים שהתקבלו בחלק א׳ ושגיאותיהם. השגיאות היחסיות של שני חלקי השגיאה של $\bar{\mu}$ הן ביחס ל-$\bar{\mu}$.", "tab:res-a", "res_a.tex")
     fb = B["fit"]
     res_table([(r"מסת המנשא עם המשקולת, $m$", tex_pm(B["m"]["mean"] * 1e3, B["m"]["err"] * 1e3) + r"\U{g}", pct(B["m"]["mean"], B["m"]["err"])),
