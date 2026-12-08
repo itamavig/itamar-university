@@ -34,6 +34,21 @@ FIGURES = REPORT / "figures"
 G_LIT, DG_LIT = 9.81, 0.10      # theory section / briefing
 SQ12 = np.sqrt(12)
 
+# Flag spacing (user, 2026-12-08): measured 120 mm over 12 spacings (ruler res 1 mm, D(28)), but
+# 0.012 m was entered in Capstone for parts א and ב. Speeds are corrected by D_MEAS / D_ENT (booklet
+# p.14, a known systematic error corrected after the fact). The ratio is shared by every speed, so its
+# error is not put in each speed's error but in g's, by D(43) (user, option A).
+D_MEAS = 0.120 / 12
+DD_MEAS = (0.001 / SQ12) / 12
+D_ENT = 0.012
+K = D_MEAS / D_ENT
+
+
+def display_res(v):
+    """Capstone showed every speed to 3 significant figures (user, 2026-12-08): the resolution is the
+    last displayed digit (D(28), booklet p.9). Excel drops trailing zeros (1.30 is stored as 1.3)."""
+    return 10.0 ** (np.floor(np.log10(abs(v))) - 2)
+
 
 def combined(values, res):
     """Mean, statistical error D(32)+(34), resolution error D(28), combined D(35)."""
@@ -90,13 +105,13 @@ def part_b():
     heights = []
     for loc in dict.fromkeys(r[1] for r in data):    # keep the measurement order
         d = [r for r in data if r[1] == loc]
-        v = np.array([r[3] for r in d], float)
-        ev = np.array([r[4] for r in d], float)
-        res = d[0][5]
+        vC = np.array([r[3] for r in d], float)            # as displayed by Capstone
+        v = K * vC                                           # corrected speed
+        ev = K * np.array([r[4] for r in d], float)          # Capstone fit errors, corrected
         n = len(v)
         stat = v.std(ddof=1) / np.sqrt(n)
         vi = inst(ev)
-        vres = res / SQ12
+        vres = float(np.sqrt(np.mean([(K * display_res(x) / SQ12) ** 2 for x in vC])))
         dv = float(np.sqrt(stat ** 2 + vi ** 2 + vres ** 2))      # report (10)
         h = x0 - loc / 100                                        # report (9)
         heights.append({"loc_cm": loc, "h": h, "dh": float(np.hypot(dxread, dxread)),
@@ -109,7 +124,7 @@ def part_b():
     a1, da1 = fit["params"][1], fit["errors"][1]
     Mm, mm = M["mean"], m["mean"]
     g = (Mm + mm) / (2 * mm * a1)                                 # report (14)
-    dg = g * np.sqrt((da1 / a1) ** 2 + (M["err"] / (Mm + mm)) ** 2
+    dg = g * np.sqrt((da1 / a1) ** 2 + (2 * DD_MEAS / D_MEAS) ** 2 + (M["err"] / (Mm + mm)) ** 2
                      + (Mm * m["err"] / (mm * (Mm + mm))) ** 2)
     return {"m": m, "M": M, "x0": x0, "heights": heights, "x": x.tolist(), "dx": dx.tolist(),
             "fit": fit, "g": float(g), "dg": float(dg), "g_rel": float(dg / g),
@@ -127,8 +142,10 @@ def part_a(g, dg):
     runs = [r for r in rows[j + 2:j + 6]]
     mus = []
     for r in runs:
-        vA, evA, rA, vB, evB, rB = r[1:7]
-        dvA = float(np.hypot(evA, rA / SQ12)); dvB = float(np.hypot(evB, rB / SQ12))   # D(35)
+        vAC, evA, _, vBC, evB, _ = r[1:7]
+        vA, vB = K * vAC, K * vBC                                                      # corrected
+        dvA = float(K * np.hypot(evA, display_res(vAC) / SQ12))                        # D(35)
+        dvB = float(K * np.hypot(evB, display_res(vBC) / SQ12))
         mu = (vA ** 2 - vB ** 2) / (2 * g * L)                                         # report (7)
         dmu = np.sqrt(((vA * dvA) ** 2 + (vB * dvB) ** 2) / (g * L) ** 2
                       + mu ** 2 * ((dg / g) ** 2 + (dL / L) ** 2))
