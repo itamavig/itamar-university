@@ -163,6 +163,38 @@ def part_a(g, dg):
             "dmu": float(np.sqrt(stat ** 2 + mi ** 2 + shared ** 2))}                  # D(35)
 
 
+# ---------------------------------------------------------------- part ב energies
+def energy(A, B):
+    """Two alternatives, both kept until the user picks (2026-12-10):
+    fit 2 (briefing 1.4.3): E_p vs E_k, linear, E_p with g from fit 1 (the instructor, in the lab);
+    the energy-balance graph (not in the briefing, user 2026-12-10): E_k, W_f and E_k + W_f vs E_p,
+    E_p and W_f with the literature g, so the balance does not hold by construction.
+    Point errors carry only the per-point quantities (h, v). m, M, g and mu are shared by every point
+    and are left out of the point errors, as d is in fit 1."""
+    m, M = B["m"]["mean"], B["M"]["mean"]
+    h = np.array([q["h"] for q in B["heights"]]); dh = np.array([q["dh"] for q in B["heights"]])
+    v = np.array([q["v"] for q in B["heights"]]); dv = np.array([q["dv"] for q in B["heights"]])
+    Ek = 0.5 * (M + m) * v ** 2; dEk = (M + m) * v * dv                 # report eq:Ekin
+    U = m * B["g"] * h; dU = m * B["g"] * dh                             # report eq:Epot, g of fit 1
+    fit = fit_summary(linear, [0.0, 1.0], Ek, dEk, U, dU)
+    f1 = B["fit"]
+    # g comes from fit 1, so fit 2 is fit 1 rescaled: slope 1, same chi2_red and p, residuals m g times
+    # fit 1's. The results text states all three.
+    assert abs(fit["params"][1] - 1) < 1e-4, fit["params"]
+    assert abs(fit["chi2red"] / f1["chi2red"] - 1) < 1e-3 and abs(fit["p"] - f1["p"]) < 1e-3
+    assert np.allclose(fit["residuals"], m * B["g"] * np.array(f1["residuals"]), rtol=1e-3, atol=1e-7)
+    Ul = m * G_LIT * h; dUl = m * G_LIT * dh                             # report eq:Epot, literature g
+    W = A["mu"] * M * G_LIT * h; dW = A["mu"] * M * G_LIT * dh           # report eq:Wf
+    S = Ek + W; dS = np.hypot(dEk, dW)                                   # D(43)
+    # results text: every sum point lies below y = x and none reaches it within its error bars
+    assert np.all(S + dS < Ul - dUl)
+    a0, a1 = fit["params"]; da0, da1 = fit["errors"]
+    return {"h": h.tolist(), "Ek": Ek.tolist(), "dEk": dEk.tolist(), "U": U.tolist(), "dU": dU.tolist(),
+            "fit": fit, "a1_ns": float(abs(a1 - 1) / da1), "a0_ns": float(abs(a0) / da0),   # D(53)
+            "Ul": Ul.tolist(), "dUl": dUl.tolist(), "W": W.tolist(), "dW": dW.tolist(),
+            "S": S.tolist(), "dS": dS.tolist()}
+
+
 # ---------------------------------------------------------------- part ג
 def parab(A, x):
     return A[0] + A[1] * x + A[2] * x ** 2
@@ -267,6 +299,15 @@ def macros(r):
     out["MuAStat"] = f"{round_2sf(A['mu_stat']):f}"
     out["MuAInst"] = f"{round_2sf(A['mu_inst']):f}"
     out["FricRatio"] = n2(r["friction_ratio"] * 100) + r"\%"
+    # fit 2 (E_p vs E_k)
+    f2 = r["energy"]["fit"]
+    out["BTwoAZero"] = tex_pm(f2["params"][0], f2["errors"][0])                 # J
+    out["BTwoAZeroRel"] = tex_rel(f2["params"][0], f2["errors"][0])
+    out["BTwoAOne"] = tex_pm(f2["params"][1], f2["errors"][1])
+    out["BTwoAOneRel"] = tex_rel(f2["params"][1], f2["errors"][1])
+    out["BTwoAOneNs"] = n2(r["energy"]["a1_ns"])
+    out["BTwoAZeroNs"] = n2(r["energy"]["a0_ns"])
+    assert r["energy"]["a0_ns"] < 3 and f2["rel"][0] > 0.05 and f2["rel"][1] < 0.05 and f2["p"] > 0.95
     # goal 1 (user, 2026-12-10): mu M/m << 1 (instructor) judged against g's relative error; the text says "larger"
     assert r["friction_ratio"] > r["part_b"]["dg"] / r["part_b"]["g"]
     # part ב
@@ -342,6 +383,23 @@ def figures(r):
                   FIGURES / "b_fit.pdf", "linear fit")
     _residual_fig(x, np.array(f["residuals"]) * 100, dx, dh * 100, r"$v^2$ [m$^2$/s$^2$]",
                   r"$h - f(v^2)$ [cm]", "Residuals of the linear fit", FIGURES / "b_res.pdf")
+    E = r["energy"]
+    Ek, dEk, U, dU = (np.array(E[k]) for k in ("Ek", "dEk", "U", "dU"))
+    f = E["fit"]; xf = np.linspace(0, Ek.max() * 1.05, 100)
+    _errorbar_fig(Ek, U, dEk, dU, xf, linear(f["params"], xf), r"$E_k$ [J]", r"$E_p$ [J]",
+                  "Potential energy vs. kinetic energy", FIGURES / "b2_fit.pdf", "linear fit")
+    _residual_fig(Ek, np.array(f["residuals"]), dEk, dU, r"$E_k$ [J]", r"$E_p - f(E_k)$ [J]",
+                  "Residuals of the energy fit", FIGURES / "b2_res.pdf")
+    Ul, dUl, W, dW, S, dS = (np.array(E[k]) for k in ("Ul", "dUl", "W", "dW", "S", "dS"))
+    fig, ax = plt.subplots(figsize=(5.5, 3.6))
+    ax.errorbar(Ul, Ek, xerr=dUl, yerr=dEk, fmt="o", ms=3, c="b", ecolor="gray", label=r"$E_k$")
+    ax.errorbar(Ul, W, xerr=dUl, yerr=dW, fmt="s", ms=3, c="g", ecolor="gray", label=r"$W_f$")
+    ax.errorbar(Ul, S, xerr=dUl, yerr=dS, fmt="^", ms=3, c="k", ecolor="gray", label=r"$E_k + W_f$")
+    top = Ul.max() * 1.05
+    ax.plot([0, top], [0, top], "r--", alpha=0.6, label=r"$y = x$")
+    ax.set_xlabel(r"$E_p$ [J]"); ax.set_ylabel("energy [J]")
+    ax.set_title("Energy balance vs. hanger potential energy")
+    ax.grid(True); ax.legend(); fig.tight_layout(); fig.savefig(FIGURES / "b_energy.pdf"); plt.close(fig)
     for i, run in enumerate(C["runs"], 1):
         t, d = np.array(run["t"]), np.array(run["d"]); f = run["fit"]
         tf = np.linspace(0, t.max(), 200)
@@ -442,6 +500,28 @@ def tables(r):
                (r"\textenglish{p-value}", "--", n2(fb["p"]), "--"),
                ("תאוצת הכובד", "$g$", tex_pm(B["g"], B["dg"]) + r"\U{m/s^2}", pct(B["g"], B["dg"]))],
               r"המסות, הפרמטרים של ההתאמה הלינארית, מדדי טיב ההתאמה ותאוצת הכובד שחולצה בחלק ב׳.", "tab:res-b", "res_b.tex")
+    f2 = r["energy"]["fit"]
+    res_table([("האיבר החופשי של ההתאמה", "$a_0$", tex_pm(f2["params"][0], f2["errors"][0]) + r"\U{J}", pct(f2["params"][0], f2["errors"][0])),
+               ("השיפוע של ההתאמה", "$a_1$", tex_pm(f2["params"][1], f2["errors"][1]), pct(f2["params"][1], f2["errors"][1])),
+               ("חי בריבוע המצומצם", r"$\chi^2_{red}$", n2(f2["chi2red"]), "--"),
+               (r"\textenglish{p-value}", "--", n2(f2["p"]), "--")],
+              r"הפרמטרים של ההתאמה השנייה, האנרגיה הפוטנציאלית כתלות באנרגיה הקינטית, ומדדי טיב ההתאמה שלה.", "tab:res-b2", "res_b2.tex")
+    E = r["energy"]
+    body = [r"    $h\ [\mathrm{cm}]$ & $E_k\ [\mathrm{J}]$ & שגיאה יחסית & $E_p\ [\mathrm{J}]$ & שגיאה יחסית \\ \hline"]
+    for k in range(len(E["h"])):
+        body.append(f"    {E['h'][k] * 100:.1f} & ${tex_pm(E['Ek'][k], E['dEk'][k])}$ & {rel(E['Ek'][k], E['dEk'][k])} & "
+                    f"${tex_pm(E['U'][k], E['dU'][k])}$ & {rel(E['U'][k], E['dU'][k])} \\\\ \\hline")
+    (REPORT / "table_e1.tex").write_text(_table(body, 5,
+        r"ההתאמה השנייה: האנרגיה הקינטית לפי נוסחה \eqref{eq:Ekin} והאנרגיה הפוטנציאלית לפי נוסחה \eqref{eq:Epot}, עם תאוצת הכובד מההתאמה הראשונה, בכל אחד משמונת הגבהים, עם שגיאותיהן והשגיאות היחסיות.",
+        "tab:e1", "fit 2 energies", small=True), encoding="utf-8")
+    body = [r"    $h\ [\mathrm{cm}]$ & $E_p\ [\mathrm{J}]$ & שגיאה יחסית & $W_f\ [\mathrm{J}]$ & שגיאה יחסית & $E_k + W_f\ [\mathrm{J}]$ & שגיאה יחסית \\ \hline"]
+    for k in range(len(E["h"])):
+        body.append(f"    {E['h'][k] * 100:.1f} & ${tex_pm(E['Ul'][k], E['dUl'][k])}$ & {rel(E['Ul'][k], E['dUl'][k])} & "
+                    f"${tex_pm(E['W'][k], E['dW'][k])}$ & {rel(E['W'][k], E['dW'][k])} & "
+                    f"${tex_pm(E['S'][k], E['dS'][k])}$ & {rel(E['S'][k], E['dS'][k])} \\\\ \\hline")
+    (REPORT / "table_e2.tex").write_text(_table(body, 7,
+        r"גרף מאזן האנרגיה: האנרגיה הפוטנציאלית לפי נוסחה \eqref{eq:Epot} ועבודת כוח החיכוך לפי נוסחה \eqref{eq:Wf}, שתיהן עם הערך הספרותי של תאוצת הכובד, וסכום האנרגיה הקינטית ועבודת כוח החיכוך, בכל אחד משמונת הגבהים, עם שגיאותיהם והשגיאות היחסיות.",
+        "tab:e2", "energy balance", small=True), encoding="utf-8")
     res_table([("מסת הקרונית", "$M$", tex_pm(C["M"]["mean"] * 1e3, C["M"]["err"] * 1e3) + r"\U{g}", pct(C["M"]["mean"], C["M"]["err"])),
                ("מסת הנגרר", "$M_0$", tex_pm(C["M0"]["mean"] * 1e3, C["M0"]["err"] * 1e3) + r"\U{g}", pct(C["M0"]["mean"], C["M0"]["err"])),
                ("התאוצה הממוצעת", r"$\bar{a}$", tex_pm(C["a"], C["da"]) + r"\U{m/s^2}", pct(C["a"], C["da"])),
@@ -479,7 +559,8 @@ def main():
     B = part_b()
     A = part_a(B["g"], B["dg"])
     C = part_c(B["g"], B["dg"])
-    results = {"part_a": A, "part_b": B, "part_c": C,
+    E = energy(A, B)
+    results = {"part_a": A, "part_b": B, "part_c": C, "energy": E,
                "friction_ratio": A["mu"] * B["M"]["mean"] / B["m"]["mean"]}
     write_numbers(macros(results), REPORT / "numbers.tex")
     figures(results)
