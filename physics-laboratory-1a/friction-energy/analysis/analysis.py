@@ -176,7 +176,7 @@ def energy(A, B):
     # mass errors in the point errors (user 2026-12-10). g's error is not: g comes from fit 1 of these
     # same h and v, so its error is not an independent error of each point.
     Ek = 0.5 * (M + m) * v ** 2                                          # report eq:Ekin
-    dEk = Ek * np.sqrt((dM / (M + m)) ** 2 + (dm / (M + m)) ** 2 + (2 * dv / v) ** 2)   # same value, relative form
+    dEk = np.sqrt((0.5 * v ** 2 * dM) ** 2 + (0.5 * v ** 2 * dm) ** 2 + ((M + m) * v * dv) ** 2)
     U = m * B["g"] * h; dU = U * np.hypot(dm / m, dh / h)               # report eq:Ug, g of fit 1
     fit = fit_summary(linear, [0.0, 1.0], Ek, dEk, U, dU)
     f1 = B["fit"]
