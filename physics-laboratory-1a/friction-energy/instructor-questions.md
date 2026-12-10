@@ -36,7 +36,7 @@ Drafts. Nothing here is sent until the user says so; the user sends it.
 
 תודה,
 
-## Draft 4 — 2026-12-10, ready, not sent. Supersedes drafts 2 and 3: שחף has not answered draft 2 (sent 2026-12-07), and draft 3 was never sent (user, 2026-12-10). Questions 1-3 = draft 2 (resent), 4-5 = draft 3, with the goal-1 numbers updated to the current analysis (μ̄M/m = 2.5%, Δg/g = 0.86%). The user sends it
+## Draft 4 — 2026-12-10, SENT by the user 2026-12-10, waiting for שחף. Supersedes drafts 2 and 3: שחף has not answered draft 2 (sent 2026-12-07), and draft 3 was never sent (user, 2026-12-10). Questions 1-3 = draft 2 (resent), 4-5 = draft 3, with the goal-1 numbers updated to the current analysis (μ̄M/m = 2.5%, Δg/g = 0.86%). The user sends it
 
 שלום שחף,
 
