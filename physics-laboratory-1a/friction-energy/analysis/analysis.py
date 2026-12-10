@@ -165,10 +165,8 @@ def part_a(g, dg):
 
 # ---------------------------------------------------------------- part ב energies
 def energy(A, B):
-    """Two alternatives, both kept until the user picks (2026-12-10):
-    fit 2 (briefing 1.4.3): U_g vs E_k, linear, U_g with g from fit 1 (the instructor, in the lab);
-    the energy-balance graph (not in the briefing, user 2026-12-10): E_k, W_f and E_k + W_f vs U_g,
-    U_g and W_f with the literature g, so the balance does not hold by construction.
+    """Fit 2 (briefing 1.4.3): U_g vs E_k, linear, U_g with g from fit 1 (the instructor, in the lab).
+    The energy-balance graph (E_k, W_f, E_k + W_f vs U_g) was dropped (user 2026-12-10, todo 9k).
     Point errors carry only the per-point quantities (h, v). m, M, g and mu are shared by every point
     and are left out of the point errors, as d is in fit 1."""
     m, M = B["m"]["mean"], B["M"]["mean"]
@@ -183,23 +181,9 @@ def energy(A, B):
     assert abs(fit["params"][1] - 1) < 1e-4, fit["params"]
     assert abs(fit["chi2red"] / f1["chi2red"] - 1) < 1e-3 and abs(fit["p"] - f1["p"]) < 1e-3
     assert np.allclose(fit["residuals"], m * B["g"] * np.array(f1["residuals"]), rtol=1e-3, atol=1e-7)
-    Ul = m * G_LIT * h; dUl = m * G_LIT * dh                             # report eq:Ug, literature g
-    W = A["mu"] * M * G_LIT * h; dW = A["mu"] * M * G_LIT * dh           # report eq:Wf
-    S = Ek + W; dS = np.hypot(dEk, dW)                                   # D(43)
-    # results text: every sum point lies below y = x and none reaches it within its error bars
-    assert np.all(S + dS < Ul - dUl)
-    # trendlines (user 2026-12-10): E_k gets a least-squares line, drawn only, its parameters and
-    # statistics are not reported. W_f / U_g = mu M / m for every point, so W_f's line is exact, and the
-    # sum's line is the sum of the two.
-    trend = fit_summary(linear, [0.0, 1.0], Ul, dUl, Ek, dEk)
-    wslope = A["mu"] * M / m
-    assert np.allclose(W / Ul, wslope)
     a0, a1 = fit["params"]; da0, da1 = fit["errors"]
     return {"h": h.tolist(), "Ek": Ek.tolist(), "dEk": dEk.tolist(), "U": U.tolist(), "dU": dU.tolist(),
-            "fit": fit, "a1_ns": float(abs(a1 - 1) / da1), "a0_ns": float(abs(a0) / da0),   # D(53)
-            "Ul": Ul.tolist(), "dUl": dUl.tolist(), "W": W.tolist(), "dW": dW.tolist(),
-            "S": S.tolist(), "dS": dS.tolist(), "trend": [float(x) for x in trend["params"]],
-            "wslope": float(wslope)}
+            "fit": fit, "a1_ns": float(abs(a1 - 1) / da1), "a0_ns": float(abs(a0) / da0)}   # D(53)
 
 
 # ---------------------------------------------------------------- part ג
@@ -397,18 +381,6 @@ def figures(r):
                   "Potential energy vs. kinetic energy", FIGURES / "b2_fit.pdf", "linear fit")
     _residual_fig(Ek, np.array(f["residuals"]), dEk, dU, r"$E_k$ [J]", r"$U_g - f(E_k)$ [J]",
                   "Residuals of the energy fit", FIGURES / "b2_res.pdf")
-    Ul, dUl, W, dW, S, dS = (np.array(E[k]) for k in ("Ul", "dUl", "W", "dW", "S", "dS"))
-    fig, ax = plt.subplots(figsize=(5.5, 3.6))
-    ax.errorbar(Ul, Ek, xerr=dUl, yerr=dEk, fmt="o", ms=3, c="b", ecolor="gray", label=r"$E_k$")
-    ax.errorbar(Ul, W, xerr=dUl, yerr=dW, fmt="s", ms=3, c="g", ecolor="gray", label=r"$W_f$")
-    ax.errorbar(Ul, S, xerr=dUl, yerr=dS, fmt="^", ms=3, c="k", ecolor="gray", label=r"$E_k + W_f$")
-    top = Ul.max() * 1.05
-    ax.plot([0, top], [0, top], "r--", alpha=0.6, label=r"$y = x$")
-    xs = np.array([0, top]); ek = linear(E["trend"], xs); wf = E["wslope"] * xs
-    ax.plot(xs, ek, "b-", lw=0.8); ax.plot(xs, wf, "g-", lw=0.8); ax.plot(xs, ek + wf, "k-", lw=0.8)
-    ax.set_xlabel(r"$U_g$ [J]"); ax.set_ylabel("energy [J]")
-    ax.set_title("Energy balance vs. hanger potential energy")
-    ax.grid(True); ax.legend(); fig.tight_layout(); fig.savefig(FIGURES / "b_energy.pdf"); plt.close(fig)
     for i, run in enumerate(C["runs"], 1):
         t, d = np.array(run["t"]), np.array(run["d"]); f = run["fit"]
         tf = np.linspace(0, t.max(), 200)
@@ -523,14 +495,6 @@ def tables(r):
     (REPORT / "table_e1.tex").write_text(_table(body, 5,
         r"ההתאמה השנייה: האנרגיה הקינטית לפי נוסחה \eqref{eq:Ekin} והאנרגיה הפוטנציאלית לפי נוסחה \eqref{eq:Ug}, עם תאוצת הכובד מההתאמה הראשונה, בכל אחד משמונת הגבהים, עם שגיאותיהן והשגיאות היחסיות.",
         "tab:e1", "fit 2 energies", small=True), encoding="utf-8")
-    body = [r"    $h\ [\mathrm{cm}]$ & $U_g\ [\mathrm{J}]$ & שגיאה יחסית & $W_f\ [\mathrm{J}]$ & שגיאה יחסית & $E_k + W_f\ [\mathrm{J}]$ & שגיאה יחסית \\ \hline"]
-    for k in range(len(E["h"])):
-        body.append(f"    {E['h'][k] * 100:.1f} & ${tex_pm(E['Ul'][k], E['dUl'][k])}$ & {rel(E['Ul'][k], E['dUl'][k])} & "
-                    f"${tex_pm(E['W'][k], E['dW'][k])}$ & {rel(E['W'][k], E['dW'][k])} & "
-                    f"${tex_pm(E['S'][k], E['dS'][k])}$ & {rel(E['S'][k], E['dS'][k])} \\\\ \\hline")
-    (REPORT / "table_e2.tex").write_text(_table(body, 7,
-        r"גרף מאזן האנרגיה: האנרגיה הפוטנציאלית לפי נוסחה \eqref{eq:Ug} ועבודת כוח החיכוך לפי נוסחה \eqref{eq:Wf}, שתיהן עם הערך הספרותי של תאוצת הכובד, וסכום האנרגיה הקינטית ועבודת כוח החיכוך, בכל אחד משמונת הגבהים, עם שגיאותיהם והשגיאות היחסיות.",
-        "tab:e2", "energy balance", small=True), encoding="utf-8")
     res_table([("מסת הקרונית", "$M$", tex_pm(C["M"]["mean"] * 1e3, C["M"]["err"] * 1e3) + r"\U{g}", pct(C["M"]["mean"], C["M"]["err"])),
                ("מסת הנגרר", "$M_0$", tex_pm(C["M0"]["mean"] * 1e3, C["M0"]["err"] * 1e3) + r"\U{g}", pct(C["M0"]["mean"], C["M0"]["err"])),
                ("התאוצה הממוצעת", r"$\bar{a}$", tex_pm(C["a"], C["da"]) + r"\U{m/s^2}", pct(C["a"], C["da"])),
