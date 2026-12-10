@@ -54,8 +54,9 @@ def tex_pm(v, err):
 
 
 def tex_rel(v, err):
-    """Relative error in percent, 2 significant figures."""
-    return tex_number(round_2sf(abs(err / v) * 100)) + r"\%"
+    """Relative error in percent, 2 significant figures, always in plain decimals: a power of ten
+    before a % sign reads badly, and the booklet makes scientific notation optional (user, 2026-12-10)."""
+    return f"{round_2sf(abs(err / v) * 100):f}" + r"\%"
 
 
 def tex_pm_sci(v, err, exp):

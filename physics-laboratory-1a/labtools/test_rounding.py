@@ -7,7 +7,7 @@ Each case below is copied from booklet Table 3 ("original" -> "rounded").
 """
 import sys
 
-from labtools.rounding import round_2sf, round_pair, tex_number
+from labtools.rounding import round_2sf, round_pair, tex_number, tex_rel
 
 TABLE_3 = [
     # (value, error, expected value, expected error)
@@ -38,6 +38,15 @@ NO_ERROR = [
 ]
 
 
+# Relative errors in percent: 2 significant figures, plain decimals even when tiny (user, 2026-12-10).
+REL = [
+    # (value, error, expected)
+    (529.3575, 0.0038188, r"0.00072\%"),
+    (1.0, 0.0024, r"0.24\%"),
+    (0.28, 0.1372, r"49\%"),
+]
+
+
 def main():
     failures = 0
     for v, e, want_v, want_e in TABLE_3:
@@ -50,6 +59,11 @@ def main():
         ok = got == want
         failures += not ok
         print(f"{'OK ' if ok else 'BAD'} {v:22} booklet={want:18} ours={got}")
+    for v, e, want in REL:
+        got = tex_rel(v, e)
+        ok = got == want
+        failures += not ok
+        print(f"{'OK ' if ok else 'BAD'} rel {v} ± {e:<12} want={want:12} ours={got}")
     print("ROUNDING MATCHES THE BOOKLET" if failures == 0 else f"{failures} MISMATCH(ES)")
     sys.exit(failures != 0)
 
