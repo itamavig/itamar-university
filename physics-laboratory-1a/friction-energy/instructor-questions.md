@@ -53,3 +53,16 @@ Drafts. Nothing here is sent until the user says so; the user sends it.
 5. על המטרה הראשונה של הניסוי (הזנחת עבודת כוח החיכוך): לפי מאזן האנרגיה mgh = ½(M+m)v² + μMgh, הזנחת החיכוך מקטינה את g שמתקבל מההתאמה בשבר μM/m. איזה קריטריון צריך לשמש כדי לקבוע שהחיכוך זניח? האם להשוות את השבר הזה לשגיאה היחסית של g, או להשוות את μ ל-m/M בדרך אחרת? אצלי μM/m ≈ 2.5%, והשגיאה היחסית של g היא כ-0.9%.
 
 תודה,
+
+### Draft 4 as actually sent (user's edits, from the user's screenshot 2026-12-10)
+Same as above except question 2, shortened by the user to: "…ולכן בהתאמה השנייה השיפוע יוצא 1 כמעט בלי תלות במדידות. מה ההתאמה השנייה אמורה לבדוק?" (the synthetic-data sentence and "should we do it at all / how to interpret" were dropped). Closing: "תודה רבה!" and the user's name.
+
+### שחף's answer (received 2026-12-10, user's screenshot), verbatim
+שלום איתמר, מתנצל על העיכוב.
+1. קצב הדגימה לא משנה לכם ולא צריך להתעכב עליו.
+2. זו נקודה טובה. שווה לעשות השוואה הזאת.
+3. תעשו לפי ערך הספרות.
+4. אין סיבה מיוחדת. אתם רשאים להפוך צירים.
+5. ענית על השאלה בעצמך: הקריטריון ל-μ זניח הוא μM/m<<1, כלומר μ<<m/M.
+בהצלחה,
+שחף.
