@@ -267,6 +267,8 @@ def macros(r):
     out["MuAStat"] = f"{round_2sf(A['mu_stat']):f}"
     out["MuAInst"] = f"{round_2sf(A['mu_inst']):f}"
     out["FricRatio"] = n2(r["friction_ratio"] * 100) + r"\%"
+    # goal 1 (user, 2026-12-10): mu M/m << 1 (instructor) judged against g's relative error; the text says "larger"
+    assert r["friction_ratio"] > r["part_b"]["dg"] / r["part_b"]["g"]
     # part ב
     out["MassHanger"] = tex_pm(B["m"]["mean"] * 1e3, B["m"]["err"] * 1e3)   # g
     out["MassCart"] = tex_pm(B["M"]["mean"] * 1e3, B["M"]["err"] * 1e3)     # g
