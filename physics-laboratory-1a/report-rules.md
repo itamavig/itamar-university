@@ -91,6 +91,7 @@ Precedence: no fixed order. When two sources conflict (briefing, instructor, M, 
 3. `[staff]` (G, C) Extraction formula for each physical quantity from the parameters (numbered) + its error.
 4. `[staff]` (G, C) Which statistics are computed and what they mean: χ²_red D(50), p-value D p.19, residual graph, Nσ D(51), relative error D(25).
 5. `[staff]` (staff Colab) Fit tool: course Colab Python ODR code, inputs x, Δx, y, Δy.
+6. `[user]` **Every omitted error term is explained where it is omitted (user, 2026-12-10, friction-energy).** Whenever an error formula leaves out the error of a quantity that enters the value (a shared constant, a fit result such as g, a cancelling mass), the sentence right under that formula says which error is left out and why. Not a paragraph later, not under another formula.
 
 ### 4.5 תוצאות (G, C, M)
 1. `[staff]` (M) **Content per M 2:** fit graph; residual graph; fitted parameters; χ²_red; p-value; the extracted physical quantity; Nσ between it and the theoretical value, **stating the theoretical value used**. Errors, relative errors, units, rounding wherever applicable.

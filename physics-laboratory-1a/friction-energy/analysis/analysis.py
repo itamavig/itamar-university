@@ -176,7 +176,7 @@ def energy(A, B):
     # mass errors in the point errors (user 2026-12-10). g's error is not: g comes from fit 1 of these
     # same h and v, so its error is not an independent error of each point.
     Ek = 0.5 * (M + m) * v ** 2                                          # report eq:Ekin
-    dEk = np.sqrt((0.5 * v ** 2 * dM) ** 2 + (0.5 * v ** 2 * dm) ** 2 + ((M + m) * v * dv) ** 2)
+    dEk = Ek * np.sqrt((dM / (M + m)) ** 2 + (dm / (M + m)) ** 2 + (2 * dv / v) ** 2)   # same value, relative form
     U = m * B["g"] * h; dU = U * np.hypot(dm / m, dh / h)               # report eq:Ug, g of fit 1
     fit = fit_summary(linear, [0.0, 1.0], Ek, dEk, U, dU)
     f1 = B["fit"]
@@ -375,7 +375,7 @@ def figures(r):
     h = np.array([q["h"] for q in B["heights"]]); dh = np.array([q["dh"] for q in B["heights"]])
     f = B["fit"]; xf = np.linspace(0, x.max() * 1.05, 100)
     _errorbar_fig(x, h * 100, dx, dh * 100, xf, linear(f["params"], xf) * 100,
-                  r"$v^2$ [m$^2$/s$^2$]", r"$h$ [cm]", "Hanger height vs. squared cart speed",
+                  r"$v^2$ [m$^2$/s$^2$]", r"$h$ [cm]", "Drop height vs. squared cart speed",
                   FIGURES / "b_fit.pdf", "linear fit")
     _residual_fig(x, np.array(f["residuals"]) * 100, dx, dh * 100, r"$v^2$ [m$^2$/s$^2$]",
                   r"$h - f(v^2)$ [cm]", "Residuals of the linear fit", FIGURES / "b_res.pdf")
@@ -478,7 +478,7 @@ def tables(r):
                (r"השגיאה הנובעת משגיאות $g$ ו-$L$", r"$\Delta \bar{\mu}_{g,L}$", f"{round_2sf(A['mu_shared']):f}", "--")],
               r"מרווח השנתות, המרחק בין השערים ומקדם החיכוך הממוצע בחלק א׳, עם שגיאותיהם, ושלושת חלקי השגיאה של מקדם החיכוך הממוצע.", "tab:res-a", "res_a.tex", approved=True)  # user, 2026-12-08
     fb = B["fit"]
-    res_table([("מסת המנשא עם המשקולת", "$m$", tex_pm(B["m"]["mean"] * 1e3, B["m"]["err"] * 1e3) + r"\U{g}", pct(B["m"]["mean"], B["m"]["err"])),
+    res_table([(r"\added{מסת המשקולת עם המתלה}", "$m$", tex_pm(B["m"]["mean"] * 1e3, B["m"]["err"] * 1e3) + r"\U{g}", pct(B["m"]["mean"], B["m"]["err"])),
                ("מסת הקרונית", "$M$", tex_pm(B["M"]["mean"] * 1e3, B["M"]["err"] * 1e3) + r"\U{g}", pct(B["M"]["mean"], B["M"]["err"])),
                ("האיבר החופשי של ההתאמה", "$a_0$", tex_pm(fb["params"][0] * 100, fb["errors"][0] * 100) + r"\U{cm}", pct(fb["params"][0], fb["errors"][0])),
                ("השיפוע של ההתאמה", "$a_1$", tex_pm(fb["params"][1], fb["errors"][1]) + r"\U{s^2/m}", pct(fb["params"][1], fb["errors"][1])),
