@@ -478,7 +478,7 @@ def tables(r):
                (r"השגיאה הנובעת משגיאות $g$ ו-$L$", r"$\Delta \bar{\mu}_{g,L}$", f"{round_2sf(A['mu_shared']):f}", "--")],
               r"מרווח השנתות, המרחק בין השערים ומקדם החיכוך הממוצע בחלק א׳, עם שגיאותיהם, ושלושת חלקי השגיאה של מקדם החיכוך הממוצע.", "tab:res-a", "res_a.tex", approved=True)  # user, 2026-12-08
     fb = B["fit"]
-    res_table([(r"\added{מסת המשקולת עם המתלה}", "$m$", tex_pm(B["m"]["mean"] * 1e3, B["m"]["err"] * 1e3) + r"\U{g}", pct(B["m"]["mean"], B["m"]["err"])),
+    res_table([("מסת המשקולת עם המתלה", "$m$", tex_pm(B["m"]["mean"] * 1e3, B["m"]["err"] * 1e3) + r"\U{g}", pct(B["m"]["mean"], B["m"]["err"])),
                ("מסת הקרונית", "$M$", tex_pm(B["M"]["mean"] * 1e3, B["M"]["err"] * 1e3) + r"\U{g}", pct(B["M"]["mean"], B["M"]["err"])),
                ("האיבר החופשי של ההתאמה", "$a_0$", tex_pm(fb["params"][0] * 100, fb["errors"][0] * 100) + r"\U{cm}", pct(fb["params"][0], fb["errors"][0])),
                ("השיפוע של ההתאמה", "$a_1$", tex_pm(fb["params"][1], fb["errors"][1]) + r"\U{s^2/m}", pct(fb["params"][1], fb["errors"][1])),
