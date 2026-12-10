@@ -172,14 +172,19 @@ def energy(A, B):
     m, M = B["m"]["mean"], B["M"]["mean"]
     h = np.array([q["h"] for q in B["heights"]]); dh = np.array([q["dh"] for q in B["heights"]])
     v = np.array([q["v"] for q in B["heights"]]); dv = np.array([q["dv"] for q in B["heights"]])
-    Ek = 0.5 * (M + m) * v ** 2; dEk = (M + m) * v * dv                 # report eq:Ekin
-    U = m * B["g"] * h; dU = m * B["g"] * dh                             # report eq:Ug, g of fit 1
+    dm, dM = B["m"]["err"], B["M"]["err"]
+    # mass errors in the point errors (user 2026-12-10). g's error is not: g comes from fit 1 of these
+    # same h and v, so its error is not an independent error of each point.
+    Ek = 0.5 * (M + m) * v ** 2                                          # report eq:Ekin
+    dEk = np.sqrt((0.5 * v ** 2 * dM) ** 2 + (0.5 * v ** 2 * dm) ** 2 + ((M + m) * v * dv) ** 2)
+    U = m * B["g"] * h; dU = U * np.hypot(dm / m, dh / h)               # report eq:Ug, g of fit 1
     fit = fit_summary(linear, [0.0, 1.0], Ek, dEk, U, dU)
     f1 = B["fit"]
-    # g comes from fit 1, so fit 2 is fit 1 rescaled: slope 1, same chi2_red and p, residuals m g times
-    # fit 1's. The results text states all three.
+    # g comes from fit 1, so fit 2 is fit 1 rescaled: slope 1, residuals m g times fit 1's, and the same
+    # chi2_red and p to the reported 2 figures (the mass errors grow the point errors by < 0.2%).
+    # The results text states all three.
     assert abs(fit["params"][1] - 1) < 1e-4, fit["params"]
-    assert abs(fit["chi2red"] / f1["chi2red"] - 1) < 1e-3 and abs(fit["p"] - f1["p"]) < 1e-3
+    assert abs(fit["chi2red"] / f1["chi2red"] - 1) < 1e-2 and abs(fit["p"] - f1["p"]) < 1e-2
     assert np.allclose(fit["residuals"], m * B["g"] * np.array(f1["residuals"]), rtol=1e-3, atol=1e-7)
     a0, a1 = fit["params"]; da0, da1 = fit["errors"]
     return {"h": h.tolist(), "Ek": Ek.tolist(), "dEk": dEk.tolist(), "U": U.tolist(), "dU": dU.tolist(),
