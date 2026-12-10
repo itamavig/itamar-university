@@ -188,11 +188,18 @@ def energy(A, B):
     S = Ek + W; dS = np.hypot(dEk, dW)                                   # D(43)
     # results text: every sum point lies below y = x and none reaches it within its error bars
     assert np.all(S + dS < Ul - dUl)
+    # trendlines (user 2026-12-10): E_k gets a least-squares line, drawn only, its parameters and
+    # statistics are not reported. W_f / U_g = mu M / m for every point, so W_f's line is exact, and the
+    # sum's line is the sum of the two.
+    trend = fit_summary(linear, [0.0, 1.0], Ul, dUl, Ek, dEk)
+    wslope = A["mu"] * M / m
+    assert np.allclose(W / Ul, wslope)
     a0, a1 = fit["params"]; da0, da1 = fit["errors"]
     return {"h": h.tolist(), "Ek": Ek.tolist(), "dEk": dEk.tolist(), "U": U.tolist(), "dU": dU.tolist(),
             "fit": fit, "a1_ns": float(abs(a1 - 1) / da1), "a0_ns": float(abs(a0) / da0),   # D(53)
             "Ul": Ul.tolist(), "dUl": dUl.tolist(), "W": W.tolist(), "dW": dW.tolist(),
-            "S": S.tolist(), "dS": dS.tolist()}
+            "S": S.tolist(), "dS": dS.tolist(), "trend": [float(x) for x in trend["params"]],
+            "wslope": float(wslope)}
 
 
 # ---------------------------------------------------------------- part ג
@@ -397,6 +404,8 @@ def figures(r):
     ax.errorbar(Ul, S, xerr=dUl, yerr=dS, fmt="^", ms=3, c="k", ecolor="gray", label=r"$E_k + W_f$")
     top = Ul.max() * 1.05
     ax.plot([0, top], [0, top], "r--", alpha=0.6, label=r"$y = x$")
+    xs = np.array([0, top]); ek = linear(E["trend"], xs); wf = E["wslope"] * xs
+    ax.plot(xs, ek, "b-", lw=0.8); ax.plot(xs, wf, "g-", lw=0.8); ax.plot(xs, ek + wf, "k-", lw=0.8)
     ax.set_xlabel(r"$U_g$ [J]"); ax.set_ylabel("energy [J]")
     ax.set_title("Energy balance vs. hanger potential energy")
     ax.grid(True); ax.legend(); fig.tight_layout(); fig.savefig(FIGURES / "b_energy.pdf"); plt.close(fig)
