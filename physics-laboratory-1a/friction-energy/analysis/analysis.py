@@ -1,6 +1,10 @@
 """Friction and energy analysis, following the approved plan (report/main.tex, תכנון עיבוד התוצאות).
 
-Part ב first, because g from its fit is used everywhere g appears (plan intro, todo 8e open):
+Error policy (user, 2026-12-12, todo 9m): every point's error carries every quantity in its formula,
+shared ones included (Δd, Δm, ΔM, Δg, ΔL), nothing is left out (שחף: each measurement's error is
+estimated on its own). Literature g (9.81 ± 0.10) in part א and in U_g of fit 2 (שחף), part ג keeps
+fit 1's g (user, 2026-12-10).
+Part ב first, because part ג uses g from its fit:
   masses (mean, D(32)+(34), D(28), D(35)), heights (9), velocity per height (8) + (10),
   linear fit (12) of h on x = v^2 (13), g by (14), N_sigma vs 9.81 +- 0.10 by D(51).
 Part א: L by (6), mu_i by (7), mean with D(32)+(34) and (8), combined by D(35).
@@ -40,8 +44,8 @@ SQ12 = np.sqrt(12)
 
 # Flag spacing (user, 2026-12-08): measured 120 mm over 12 spacings (ruler res 1 mm, D(28)), but
 # 0.012 m was entered in Capstone for parts א and ב. Speeds are corrected by D_MEAS / D_ENT (booklet
-# p.14, a known systematic error corrected after the fact). The ratio is shared by every speed, so its
-# error is not put in each speed's error but in g's, by D(43) (user, option A).
+# p.14, a known systematic error corrected after the fact). Its error enters every corrected speed's
+# error as v * DD_MEAS / D_MEAS (D_ENT is exact: it is the value typed in), user 2026-12-12.
 D_MEAS = 0.120 / 12
 DD_MEAS = (0.001 / SQ12) / 12
 D_ENT = 0.012
@@ -116,11 +120,12 @@ def part_b():
         stat = v.std(ddof=1) / np.sqrt(n)
         vi = inst(ev)
         vres = float(np.sqrt(np.mean([(K * display_res(x) / SQ12) ** 2 for x in vC])))
-        dv = float(np.sqrt(stat ** 2 + vi ** 2 + vres ** 2))      # report (10)
+        vd = float(v.mean() * DD_MEAS / D_MEAS)                   # spacing error of the correction
+        dv = float(np.sqrt(stat ** 2 + vi ** 2 + vres ** 2 + vd ** 2))      # report eq:dv
         h = x0 - loc / 100                                        # report (9)
         heights.append({"loc_cm": loc, "h": h, "dh": float(np.hypot(dxread, dxread)),
                         "v": float(v.mean()), "dv": dv, "v_stat": float(stat), "v_inst": vi,
-                        "v_res": float(vres), "n": n})
+                        "v_res": float(vres), "v_d": vd, "n": n})
     h = np.array([r["h"] for r in heights]); dh = np.array([r["dh"] for r in heights])
     v = np.array([r["v"] for r in heights]); dv = np.array([r["dv"] for r in heights])
     x = v ** 2; dx = 2 * v * dv                                   # report (13)
@@ -128,7 +133,8 @@ def part_b():
     a1, da1 = fit["params"][1], fit["errors"][1]
     Mm, mm = M["mean"], m["mean"]
     g = (Mm + mm) / (2 * mm * a1)                                 # report (14)
-    dg = g * np.sqrt((da1 / a1) ** 2 + (2 * DD_MEAS / D_MEAS) ** 2 + (M["err"] / (Mm + mm)) ** 2
+    # the spacing error is already in every v (eq:dv), so no 2Δd/d term here (user 2026-12-12)
+    dg = g * np.sqrt((da1 / a1) ** 2 + (M["err"] / (Mm + mm)) ** 2
                      + (Mm * m["err"] / (mm * (Mm + mm))) ** 2)
     return {"m": m, "M": M, "x0": x0, "heights": heights, "x": x.tolist(), "dx": dx.tolist(),
             "fit": fit, "g": float(g), "dg": float(dg), "g_rel": float(dg / g),
@@ -148,44 +154,37 @@ def part_a(g, dg):
     for r in runs:
         vAC, evA, _, vBC, evB, _ = r[1:7]
         vA, vB = K * vAC, K * vBC                                                      # corrected
-        dvA = float(K * np.hypot(evA, display_res(vAC) / SQ12))                        # D(35)
-        dvB = float(K * np.hypot(evB, display_res(vBC) / SQ12))
-        mu = (vA ** 2 - vB ** 2) / (2 * g * L)                                         # report (7)
-        # own error only: g and L are shared by all runs, added once to the mean (todo 9i, user 2026-12-08)
-        dmu = np.sqrt((vA * dvA) ** 2 + (vB * dvB) ** 2) / (g * L)                    # report (8)
+        dvA = float(np.sqrt((K * evA) ** 2 + (K * display_res(vAC) / SQ12) ** 2 + (vA * DD_MEAS / D_MEAS) ** 2))  # D(35)
+        dvB = float(np.sqrt((K * evB) ** 2 + (K * display_res(vBC) / SQ12) ** 2 + (vB * DD_MEAS / D_MEAS) ** 2))
+        mu = (vA ** 2 - vB ** 2) / (2 * g * L)                                         # report eq:mui
+        # full error, g and L included (user 2026-12-12, todo 9m)
+        dmu = np.sqrt(((vA * dvA) ** 2 + (vB * dvB) ** 2) / (g * L) ** 2
+                      + mu ** 2 * ((dg / g) ** 2 + (dL / L) ** 2))                     # report eq:mui
         mus.append({"vA": vA, "dvA": dvA, "vB": vB, "dvB": dvB, "mu": float(mu), "dmu": float(dmu)})
     mu = np.array([r["mu"] for r in mus])
     stat = float(mu.std(ddof=1) / np.sqrt(len(mu)))
     mi = inst([r["dmu"] for r in mus])
-    shared = float(mu.mean() * np.hypot(dg / g, dL / L))                               # D(43), once: report eq:mubar
     return {"x1": x1, "x2": x2, "L": L, "dL": dL, "runs": mus, "mu": float(mu.mean()),
-            "mu_stat": stat, "mu_inst": mi, "mu_shared": shared,
-            "dmu": float(np.sqrt(stat ** 2 + mi ** 2 + shared ** 2))}                  # D(35)
+            "mu_stat": stat, "mu_inst": mi, "dmu": float(np.hypot(stat, mi))}         # D(35)
 
 
 # ---------------------------------------------------------------- part ב energies
 def energy(A, B):
-    """Fit 2 (briefing 1.4.3): U_g vs E_k, linear, U_g with g from fit 1 (the instructor, in the lab).
-    The energy-balance graph (E_k, W_f, E_k + W_f vs U_g) was dropped (user 2026-12-10, todo 9k).
-    Point errors carry only the per-point quantities (h, v). m, M, g and mu are shared by every point
-    and are left out of the point errors, as d is in fit 1."""
+    """Fit 2 (briefing 1.4.3): U_g vs E_k, linear, U_g with the literature g (שחף, draft 5 answer 3):
+    the slope is then tested against 1. Every error in both formulas is in the point errors (user 2026-12-12).
+    The energy-balance graph (E_k, W_f, E_k + W_f vs U_g) was dropped (user 2026-12-10, todo 9k)."""
     m, M = B["m"]["mean"], B["M"]["mean"]
     h = np.array([q["h"] for q in B["heights"]]); dh = np.array([q["dh"] for q in B["heights"]])
     v = np.array([q["v"] for q in B["heights"]]); dv = np.array([q["dv"] for q in B["heights"]])
     dm, dM = B["m"]["err"], B["M"]["err"]
-    # mass errors in the point errors (user 2026-12-10). g's error is not: g comes from fit 1 of these
-    # same h and v, so its error is not an independent error of each point.
     Ek = 0.5 * (M + m) * v ** 2                                          # report eq:Ekin
     dEk = np.sqrt((0.5 * v ** 2 * dM) ** 2 + (0.5 * v ** 2 * dm) ** 2 + ((M + m) * v * dv) ** 2)
-    U = m * B["g"] * h; dU = U * np.hypot(dm / m, dh / h)               # report eq:Ug, g of fit 1
+    U = m * G_LIT * h                                                   # report eq:Ug, literature g
+    dU = U * np.sqrt((dm / m) ** 2 + (dh / h) ** 2 + (DG_LIT / G_LIT) ** 2)
     fit = fit_summary(linear, [0.0, 1.0], Ek, dEk, U, dU)
-    f1 = B["fit"]
-    # g comes from fit 1, so fit 2 is fit 1 rescaled: slope 1, residuals m g times fit 1's, and the same
-    # chi2_red and p to the reported 2 figures (the mass errors grow the point errors by < 0.2%).
-    # The results text states all three.
-    assert abs(fit["params"][1] - 1) < 1e-4, fit["params"]
-    assert abs(fit["chi2red"] / f1["chi2red"] - 1) < 1e-2 and abs(fit["p"] - f1["p"]) < 1e-2
-    assert np.allclose(fit["residuals"], m * B["g"] * np.array(f1["residuals"]), rtol=1e-3, atol=1e-7)
+    # U_g is h times a constant and E_k is v^2 times a constant, so the slope is g_lit / g of fit 1
+    # (the results text says so); only the point errors differ from fit 1's, by the shared terms.
+    assert abs(fit["params"][1] / (G_LIT / B["g"]) - 1) < 2e-3, (fit["params"], G_LIT / B["g"])
     a0, a1 = fit["params"]; da0, da1 = fit["errors"]
     return {"h": h.tolist(), "Ek": Ek.tolist(), "dEk": dEk.tolist(), "U": U.tolist(), "dU": dU.tolist(),
             "fit": fit, "a1_ns": float(abs(a1 - 1) / da1), "a0_ns": float(abs(a0) / da0)}   # D(53)
@@ -291,7 +290,7 @@ def macros(r):
     assert max(pairs.values()) < 3, pairs
     out["MuANsMax"] = n2(max(pairs.values()))
     # the two parts of the mean's error (text: the propagated part is the larger)
-    assert A["mu_inst"] > max(A["mu_stat"], A["mu_shared"])
+    assert A["mu_inst"] > A["mu_stat"]
     out["MuAStat"] = f"{round_2sf(A['mu_stat']):f}"
     out["MuAInst"] = f"{round_2sf(A['mu_inst']):f}"
     out["FricRatio"] = n2(r["friction_ratio"] * 100) + r"\%"
@@ -304,6 +303,11 @@ def macros(r):
     out["BTwoAOneNs"] = n2(r["energy"]["a1_ns"])
     out["BTwoAZeroNs"] = n2(r["energy"]["a0_ns"])
     assert r["energy"]["a0_ns"] < 3 and f2["rel"][0] > 0.05 and f2["rel"][1] < 0.05 and f2["p"] > 0.95
+    # results text (2026-12-12): a1 > 3 sigma from 1, chi2_red below fit 1's, every residual inside its
+    # U_g error and with the sign of fit 1's residual at the same height
+    assert r["energy"]["a1_ns"] > 3 and f2["params"][1] > 1 and f2["chi2red"] < r["part_b"]["fit"]["chi2red"]
+    r2, r1 = np.array(f2["residuals"]), np.array(r["part_b"]["fit"]["residuals"])
+    assert np.all(np.sign(r2) == np.sign(r1)) and np.all(np.abs(r2) < np.array(r["energy"]["dU"]))
     # goal 1 (user, 2026-12-10): mu M/m << 1 (instructor) judged against g's relative error; the text says "larger"
     assert r["friction_ratio"] > r["part_b"]["dg"] / r["part_b"]["g"]
     # part ב
@@ -461,7 +465,7 @@ def tables(r):
         body.append(f"    {k} & ${tex_pm(q['vA'], q['dvA'])}$ & {rel(q['vA'], q['dvA'])} & ${tex_pm(q['vB'], q['dvB'])}$ & "
                     f"{rel(q['vB'], q['dvB'])} & ${tex_pm(q['mu'], q['dmu'])}$ & {rel(q['mu'], q['dmu'])} \\\\ \\hline")
     (REPORT / "table_a.tex").write_text(_table(body, 7,
-        r"המהירויות המתוקנות בשני השערים ומקדם החיכוך בכל אחת מארבע המדידות של חלק א׳, עם שגיאותיהם והשגיאות היחסיות. שגיאות מקדם החיכוך אינן כוללות את שגיאות $g$ ו-$L$, המשותפות לכל המדידות (נוסחה \eqref{eq:mui}).",
+        r"המהירויות המתוקנות בשני השערים ומקדם החיכוך בכל אחת מארבע המדידות של חלק א׳, עם שגיאותיהם והשגיאות היחסיות.",
         "tab:a", "part a per run", small=True), encoding="utf-8")
     # results tables (body): quantity, value with its unit, relative error
     def res_table(rows, caption, label, name, approved=False):
@@ -474,9 +478,8 @@ def tables(r):
                ("המרחק בין השערים", "$L$", tex_pm(A["L"], A["dL"]) + r"\U{m}", pct(A["L"], A["dL"])),
                ("מקדם החיכוך הממוצע", r"$\bar{\mu}$", tex_pm(A["mu"], A["dmu"]), pct(A["mu"], A["dmu"])),
                (r"השגיאה הסטטיסטית של $\bar{\mu}$", r"$\Delta \bar{\mu}_{stat}$", f"{round_2sf(A['mu_stat']):f}", "--"),
-               ("השגיאה המועברת משגיאות המדידות", r"$\Delta \bar{\mu}_{inst}$", f"{round_2sf(A['mu_inst']):f}", "--"),
-               (r"השגיאה הנובעת משגיאות $g$ ו-$L$", r"$\Delta \bar{\mu}_{g,L}$", f"{round_2sf(A['mu_shared']):f}", "--")],
-              r"מרווח השנתות, המרחק בין השערים ומקדם החיכוך הממוצע בחלק א׳, עם שגיאותיהם, ושלושת חלקי השגיאה של מקדם החיכוך הממוצע.", "tab:res-a", "res_a.tex", approved=True)  # user, 2026-12-08
+               ("השגיאה המועברת משגיאות המדידות", r"$\Delta \bar{\mu}_{inst}$", f"{round_2sf(A['mu_inst']):f}", "--")],
+              r"מרווח השנתות, המרחק בין השערים ומקדם החיכוך הממוצע בחלק א׳, עם שגיאותיהם, ושני חלקי השגיאה של מקדם החיכוך הממוצע.", "tab:res-a", "res_a.tex")  # changed 2026-12-12 (g,L row gone), blue until approved
     fb = B["fit"]
     res_table([("מסת המשקולת עם המתלה", "$m$", tex_pm(B["m"]["mean"] * 1e3, B["m"]["err"] * 1e3) + r"\U{g}", pct(B["m"]["mean"], B["m"]["err"])),
                ("מסת הקרונית", "$M$", tex_pm(B["M"]["mean"] * 1e3, B["M"]["err"] * 1e3) + r"\U{g}", pct(B["M"]["mean"], B["M"]["err"])),
@@ -498,7 +501,7 @@ def tables(r):
         body.append(f"    {E['h'][k] * 100:.1f} & ${tex_pm(E['Ek'][k], E['dEk'][k])}$ & {rel(E['Ek'][k], E['dEk'][k])} & "
                     f"${tex_pm(E['U'][k], E['dU'][k])}$ & {rel(E['U'][k], E['dU'][k])} \\\\ \\hline")
     (REPORT / "table_e1.tex").write_text(_table(body, 5,
-        r"ההתאמה השנייה: האנרגיה הקינטית לפי נוסחה \eqref{eq:Ekin} והאנרגיה הפוטנציאלית לפי נוסחה \eqref{eq:Ug}, עם תאוצת הכובד מההתאמה הראשונה, בכל אחד משמונת הגבהים, עם שגיאותיהן והשגיאות היחסיות.",
+        r"ההתאמה השנייה: האנרגיה הקינטית לפי נוסחה \eqref{eq:Ekin} והאנרגיה הפוטנציאלית לפי נוסחה \eqref{eq:Ug}, עם הערך הספרותי של תאוצת הכובד, בכל אחד משמונת הגבהים, עם שגיאותיהן והשגיאות היחסיות.",
         "tab:e1", "fit 2 energies", small=True), encoding="utf-8")
     res_table([("מסת הקרונית", "$M$", tex_pm(C["M"]["mean"] * 1e3, C["M"]["err"] * 1e3) + r"\U{g}", pct(C["M"]["mean"], C["M"]["err"])),
                ("מסת הנגרר", "$M_0$", tex_pm(C["M0"]["mean"] * 1e3, C["M0"]["err"] * 1e3) + r"\U{g}", pct(C["M0"]["mean"], C["M0"]["err"])),
@@ -535,7 +538,7 @@ def tables(r):
 def main():
     FIGURES.mkdir(exist_ok=True)
     B = part_b()
-    A = part_a(B["g"], B["dg"])
+    A = part_a(G_LIT, DG_LIT)                 # literature g (שחף, draft 4 answer 3)
     C = part_c(B["g"], B["dg"])
     E = energy(A, B)
     results = {"part_a": A, "part_b": B, "part_c": C, "energy": E,
@@ -552,7 +555,7 @@ if __name__ == "__main__":
     B, A, C = r["part_b"], r["part_a"], r["part_c"]
     print(f"m = {B['m']['mean']*1e3:.3f} ± {B['m']['err']*1e3:.3f} g   M = {B['M']['mean']*1e3:.3f} ± {B['M']['err']*1e3:.4f} g")
     for h in B["heights"]:
-        print(f"  h={h['h']*100:5.1f} cm  v={h['v']:.4f} ± {h['dv']:.4f} (stat {h['v_stat']:.4f}, inst {h['v_inst']:.4f}, res {h['v_res']:.5f})")
+        print(f"  h={h['h']*100:5.1f} cm  v={h['v']:.4f} ± {h['dv']:.4f} (stat {h['v_stat']:.4f}, inst {h['v_inst']:.4f}, res {h['v_res']:.5f}, d {h['v_d']:.5f})")
     f = B["fit"]
     print(f"fit 1: a0 = {f['params'][0]:.5f} ± {f['errors'][0]:.5f}, a1 = {f['params'][1]:.5f} ± {f['errors'][1]:.5f} s²/m, "
           f"chi2red {f['chi2red']:.3f}, p {f['p']:.3f}")
