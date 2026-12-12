@@ -67,7 +67,7 @@ Same as above except question 2, shortened by the user to: "…ולכן בהתא
 בהצלחה,
 שחף.
 
-## Draft 5 — 2026-12-10, not sent (todo 9k). Rewritten 2026-12-10 (user): Q1 asks for room without a number, Q2 without d/d_C (a correction of our own, not in the briefing) and without the report's status, Q3 asks what שחף's answer 2 ("שווה לעשות השוואה הזאת") means. The user sends it
+## Draft 5 — 2026-12-10, SENT by the user (before 2026-12-12, answered 2026-12-12) (todo 9k). Rewritten 2026-12-10 (user): Q1 asks for room without a number, Q2 without d/d_C (a correction of our own, not in the briefing) and without the report's status, Q3 asks what שחף's answer 2 ("שווה לעשות השוואה הזאת") means. The user sends it
 
 שלום שחף,
 
@@ -96,3 +96,13 @@ Same as above except question 2, shortened by the user to: "…ולכן בהתא
 ד. משהו אחר?
 
 תודה,
+
+### Draft 5 as actually sent (user's paste, 2026-12-12)
+Same as above except: "חלופה" → "אופציה" throughout Q2, "הנימוק:" → "ההיגיון מאחורי זה הוא ש", "√n" → "שורש n", "לפי איזו חלופה לעבוד?" → "לפי איזו דרך לעבוד?". Closing: "תודה רבה וסופ״ש נעים!" and the user's name.
+
+### שחף's answer to draft 5 (received 2026-12-12 00:02, user's paste), verbatim
+1. אי אפשר לחרוג ממגבלת הנוסחאות. אתה כן יכול להפחית את מספר הנוסחאות הממוספרות. לדוגמה אתה לא חייב למספר נוסחה אם אתה לא מזכיר אותה בהמשך הדוח.
+2. אני לא מבין את השאלה. תוכל לחדד בבקשה? כעקרון כל מדידה היא בלתי תלויה בשאר המדידות, ולכן גם הערכת השגיאות של מדידה א' צריכה להיות בלתי תלויה בזו של מדידה ב'.
+3. התכוונתי ל-ב'.
+
+Decisions on how to apply each answer: todos.md 9m.
